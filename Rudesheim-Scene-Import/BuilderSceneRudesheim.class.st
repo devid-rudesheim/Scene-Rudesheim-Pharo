@@ -96,7 +96,9 @@ BuilderSceneRudesheim >> motionFor: aManifestMotionEntrySceneRudesheim [
 	|
 
 	file := self manifest parent resolveString: aManifestMotionEntrySceneRudesheim path.
-	sourceMotion := (ReaderSceneRudesheim for: file) readMotion: file entry: aManifestMotionEntrySceneRudesheim.
+	sourceMotion := (ReaderSceneRudesheim for: file)
+		folder: self manifest parent;
+		readMotion: file entry: aManifestMotionEntrySceneRudesheim.
 	sourceMotion
 		name: aManifestMotionEntrySceneRudesheim name;
 		license: aManifestMotionEntrySceneRudesheim license;

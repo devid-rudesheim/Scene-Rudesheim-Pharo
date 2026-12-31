@@ -80,11 +80,14 @@ BoneTrackSceneRudesheim >> rotationAt: aPositionNumber [
 		to
 	|
 
+	"the stored keys are unit quaternions, and the interpolation normalizes its result"
 	index := aPositionNumber floor.
-	from := QuaternionSceneRudesheim normalized: (self values: self rotations width: 4 index: index).
-	to := QuaternionSceneRudesheim normalized: (self values: self rotations width: 4 index: index + 1).
+	from := self values: self rotations width: 4 index: index.
+	to := self values: self rotations width: 4 index: index + 1.
 
-	^ from interpolatedTo: to by: aPositionNumber - index.
+	^ (QuaternionSceneRudesheim x: from first y: from second z: from third w: from fourth)
+		interpolatedTo: (QuaternionSceneRudesheim x: to first y: to second z: to third w: to fourth)
+		by: aPositionNumber - index.
 ]
 
 { #category : 'accessing' }

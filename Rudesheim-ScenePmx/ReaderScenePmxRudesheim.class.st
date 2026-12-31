@@ -113,7 +113,7 @@ ReaderScenePmxRudesheim >> read: aSourceFileReference entry: aSourceManifestEntr
 		sourceModel
 	|
 
-	pmxReader := MikuSurfPmxReader onFile: aSourceFileReference.
+	pmxReader := PmxFileScenePmxRudesheim onFile: aSourceFileReference.
 	pmxModel := pmxReader
 		appliedMaterialMorphNames: aSourceManifestEntrySceneRudesheim appliedMorphNames;
 		read.
@@ -126,17 +126,106 @@ ReaderScenePmxRudesheim >> read: aSourceFileReference entry: aSourceManifestEntr
 			yourself.
 	].
 	sourceModel := SourceModelSceneRudesheim new
-		convention:
-		(
-			ConventionSceneRudesheim new
-				unit: 0.08;
-				basis: (AffineSceneRudesheim scaleX: 1 y: 1 z: -1);
-				yourself
-		);
-		parts: { self partOf: pmxModel textures: textures };
+		convention: self convention;
+		parts: { self partOf: pmxModel textures: textures reader: pmxReader };
 		bones: (self bonesOf: pmxModel);
 		yourself.
 	(PhysicsReaderScenePmxRudesheim on: pmxReader) readInto: sourceModel.
 
 	^ sourceModel.
+]
+
+{ #category : 'reading' }
+ReaderScenePmxRudesheim >> convention [
+	^ self class convention.
+]
+
+{ #category : 'reading' }
+ReaderScenePmxRudesheim class >> convention [
+	^ ConventionSceneRudesheim new
+		unit: 0.08;
+		basis: (AffineSceneRudesheim scaleX: 1 y: 1 z: -1);
+		yourself.
+]
+
+{ #category : 'converting' }
+ReaderScenePmxRudesheim >> partOf: aSourceMikuSurfModel textures: aTextureArray reader: aReaderPmxFileScenePmxRudesheim [
+	^ (self partOf: aSourceMikuSurfModel textures: aTextureArray)
+		edgeScales: (self edgeScalesOf: aSourceMikuSurfModel);
+		sphericalDeform:
+		(
+			SphericalDeformSceneRudesheim new
+				vertexIndices: (BytesSceneRudesheim bytesOfIntegers: aReaderPmxFileScenePmxRudesheim sphericalIndices);
+				parameters: (BytesSceneRudesheim bytesOfFloats: aReaderPmxFileScenePmxRudesheim sphericalParameters);
+				yourself
+		);
+		yourself.
+]
+
+{ #category : 'converting' }
+ReaderScenePmxRudesheim >> edgeScalesOf: aMikuSurfModel [
+	"the ninth number of the 36 byte vertex"
+	|
+		source
+		bytes
+	|
+
+	source := aMikuSurfModel vertexData.
+	bytes := ByteArray new: source size // 9.
+	0 to: bytes size // 4 - 1 do:
+	[ :each |
+		bytes replaceFrom: each * 4 + 1 to: each + 1 * 4 with: source startingAt: each * 36 + 33.
+	].
+
+	^ bytes.
+]
+
+{ #category : 'converting' }
+ReaderScenePmxRudesheim >> rigBoneOf: aMikuSurfBone solvers: aSolverArray [
+	"the head was mirrored by the reader of the viewer"
+	|
+		bone
+	|
+
+	(aMikuSurfBone flags anyMask: 16r80) ifTrue: [ Error signal: 'local append is not supported: ' , aMikuSurfBone name ].
+	bone := RigBoneSceneVmdRudesheim new
+		name: aMikuSurfBone name;
+		parent: aMikuSurfBone parent;
+		rest:
+		(
+			AffineSceneRudesheim rows:
+			{ 1. 0. 0. aMikuSurfBone head first. 0. 1. 0. aMikuSurfBone head second. 0. 0. 1. aMikuSurfBone head third negated }
+		);
+		level: aMikuSurfBone layer;
+		isAfterPhysics: (aMikuSurfBone flags anyMask: 16r1000);
+		inverseKinematics: aSolverArray;
+		yourself.
+	aMikuSurfBone inheritances do:
+	[ :each |
+		bone
+			appendSource: each first;
+			appendRatio: each second;
+			isRotationAppended: (aMikuSurfBone flags anyMask: 16r100);
+			isTranslationAppended: (aMikuSurfBone flags anyMask: 16r200).
+	].
+
+	^ bone.
+]
+
+{ #category : 'reading' }
+ReaderScenePmxRudesheim >> readRig: aFileReference [
+	|
+		pmxReader
+		pmxModel
+	|
+
+	pmxReader := PmxFileScenePmxRudesheim onFile: aFileReference.
+	pmxModel := pmxReader read.
+
+	^ RigSceneVmdRudesheim new
+		bones: (pmxModel bones asArray collectWithIndex:
+			[ :each :index | self rigBoneOf: each solvers: (pmxReader solvers at: index) ]);
+		morphNames: (pmxModel morphs asArray collect: [ :each | each name ]);
+		convention: self convention;
+		yourself.
 ]

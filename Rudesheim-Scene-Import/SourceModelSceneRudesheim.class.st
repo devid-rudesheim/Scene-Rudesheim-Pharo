@@ -154,3 +154,36 @@ SourceModelSceneRudesheim >> joints [
 SourceModelSceneRudesheim >> joints: aJointsPhysicsSceneRudesheim [
 	joints := aJointsPhysicsSceneRudesheim.
 ]
+
+{ #category : 'converting' }
+SourceModelSceneRudesheim >> unusedBoneName [
+	|
+		names
+		name
+		number
+	|
+
+	names := (self bones collect: [ :each | each name ]) asSet.
+	name := 'modelRoot'.
+	number := 1.
+	[ names includes: name ] whileTrue:
+	[
+		number := number + 1.
+		name := 'modelRoot' , number printString.
+	].
+
+	^ name.
+]
+
+{ #category : 'converting' }
+SourceModelSceneRudesheim >> bindUnweightedParts [
+	"so that every vertex follows a bone: parts without weights get one still root bone, added last"
+	|
+		unweighted
+	|
+
+	unweighted := self parts select: [ :each | each jointWeights isEmpty ].
+	unweighted isEmpty ifTrue: [ ^ self ].
+	self bones: self bones asArray , { SourceBoneSceneRudesheim new name: self unusedBoneName; yourself }.
+	unweighted do: [ :each | each bindToBone: self bones size - 1 ].
+]

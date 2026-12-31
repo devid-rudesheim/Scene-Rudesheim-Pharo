@@ -41,5 +41,5 @@ ChannelPathSceneGltfRudesheim class >> valueOf: aDictionary [
 
 { #category : 'sampling' }
 ChannelPathSceneGltfRudesheim class >> interpolate: aValueArray to: aTargetValueArray by: aFractionNumber [
-	^ aValueArray with: aTargetValueArray collect: [ :from :to | from + ((to - from) * aFractionNumber) ].
+	^ aTargetValueArray - aValueArray * aFractionNumber + aValueArray.
 ]

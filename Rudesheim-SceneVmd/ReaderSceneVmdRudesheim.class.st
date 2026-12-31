@@ -1,0 +1,51 @@
+"
+VMD motions. The manifest entry names the model the motion moves with modelPath, relative to the manifest.
+"
+Class {
+	#name : 'ReaderSceneVmdRudesheim',
+	#superclass : 'ReaderSceneRudesheim',
+	#category : 'Rudesheim-SceneVmd-Reading',
+	#package : 'Rudesheim-SceneVmd',
+	#tag : 'Reading'
+}
+
+{ #category : 'testing' }
+ReaderSceneVmdRudesheim class >> canRead: aFileReference [
+	^ 'vmd' = aFileReference extension asLowercase.
+]
+
+{ #category : 'reading' }
+ReaderSceneVmdRudesheim >> read: aSourceFileReference entry: aSourceManifestEntrySceneRudesheim [
+	^ Error signal: 'a VMD file holds no model: ' , aSourceFileReference basename.
+]
+
+{ #category : 'reading' }
+ReaderSceneVmdRudesheim >> rigFor: aSourceManifestMotionEntrySceneRudesheim [
+	|
+		path
+		file
+	|
+
+	path := aSourceManifestMotionEntrySceneRudesheim modelPath.
+	path isEmpty ifTrue: [ Error signal: 'a VMD motion needs modelPath in the manifest' ].
+	file := self folder resolveString: path.
+
+	^ (ReaderSceneRudesheim for: file) readRig: file.
+]
+
+{ #category : 'reading' }
+ReaderSceneVmdRudesheim >> readMotion: aSourceFileReference entry: aSourceManifestMotionEntrySceneRudesheim [
+	|
+		document
+		motion
+	|
+
+	document := DocumentSceneVmdRudesheim on:
+		(aSourceFileReference binaryReadStreamDo: [ :stream | stream upToEnd ]).
+	motion := SourceMotionSceneVmdRudesheim
+		on: document
+		rig: (self rigFor: aSourceManifestMotionEntrySceneRudesheim).
+	motion checkMovesTheRig.
+
+	^ motion.
+]

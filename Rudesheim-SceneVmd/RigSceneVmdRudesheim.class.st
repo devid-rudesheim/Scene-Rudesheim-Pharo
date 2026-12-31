@@ -1,0 +1,60 @@
+"
+What a VMD motion needs of the model it moves: the bones with their constraints, the morph names and the convention of the model file.
+"
+Class {
+	#name : 'RigSceneVmdRudesheim',
+	#superclass : 'Object',
+	#instVars : [
+		'bones',
+		'morphNames',
+		'convention'
+	],
+	#category : 'Rudesheim-SceneVmd-Rig',
+	#package : 'Rudesheim-SceneVmd',
+	#tag : 'Rig'
+}
+
+{ #category : 'defaults' }
+RigSceneVmdRudesheim >> defaultBones [
+	^ #().
+]
+
+{ #category : 'accessing' }
+RigSceneVmdRudesheim >> bones [
+	^ bones ifNil: [ bones := self defaultBones ].
+]
+
+{ #category : 'accessing' }
+RigSceneVmdRudesheim >> bones: anArray [
+	bones := anArray.
+]
+
+{ #category : 'defaults' }
+RigSceneVmdRudesheim >> defaultMorphNames [
+	^ #().
+]
+
+{ #category : 'accessing' }
+RigSceneVmdRudesheim >> morphNames [
+	^ morphNames ifNil: [ morphNames := self defaultMorphNames ].
+]
+
+{ #category : 'accessing' }
+RigSceneVmdRudesheim >> morphNames: anArray [
+	morphNames := anArray.
+]
+
+{ #category : 'defaults' }
+RigSceneVmdRudesheim >> defaultConvention [
+	^ ConventionSceneRudesheim new.
+]
+
+{ #category : 'accessing' }
+RigSceneVmdRudesheim >> convention [
+	^ convention ifNil: [ convention := self defaultConvention ].
+]
+
+{ #category : 'accessing' }
+RigSceneVmdRudesheim >> convention: aConventionSceneRudesheim [
+	convention := aConventionSceneRudesheim.
+]

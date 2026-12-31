@@ -4,6 +4,9 @@ Subclasses read one file format into a SourceModelSceneRudesheim.
 Class {
 	#name : 'ReaderSceneRudesheim',
 	#superclass : 'Object',
+	#instVars : [
+		'folder'
+	],
 	#category : 'Rudesheim-Scene-Import-Build',
 	#package : 'Rudesheim-Scene-Import',
 	#tag : 'Build'
@@ -29,4 +32,24 @@ ReaderSceneRudesheim >> read: aSourceFileReference entry: aSourceManifestEntrySc
 { #category : 'reading' }
 ReaderSceneRudesheim >> readMotion: aSourceFileReference entry: aSourceManifestMotionEntrySceneRudesheim [
 	^ Error signal: 'no motion can be read from ' , aSourceFileReference basename.
+]
+
+{ #category : 'defaults' }
+ReaderSceneRudesheim >> defaultFolder [
+	^ self error: 'folder is not set'.
+]
+
+{ #category : 'accessing' }
+ReaderSceneRudesheim >> folder [
+	^ folder ifNil: [ folder := self defaultFolder ].
+]
+
+{ #category : 'accessing' }
+ReaderSceneRudesheim >> folder: aFileReference [
+	folder := aFileReference.
+]
+
+{ #category : 'reading' }
+ReaderSceneRudesheim >> readRig: aFileReference [
+	^ Error signal: 'no rig can be read from ' , aFileReference basename.
 ]

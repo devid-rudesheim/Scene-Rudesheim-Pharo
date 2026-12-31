@@ -50,22 +50,28 @@ BaselineOfRudesheimScene >> baseline: spec [
 					spec
 						requires:	#( 'Rudesheim-Scene-Import' ).
 				];
-				package:	'Rudesheim-ScenePmx'
+				package:	'Rudesheim-SceneVmd'
 				with:
 				[
 					spec
 						requires:	#( 'Rudesheim-Scene-Import' ).
+				];
+				package:	'Rudesheim-ScenePmx'
+				with:
+				[
+					spec
+						requires:	#( 'Rudesheim-SceneVmd' ).
 				];
 				package:	'Rudesheim-Scene-Tests'
 				with:
 				[
 					spec
-						requires:	#( 'Rudesheim-Scene-Import' ).
+						requires:	#( 'Rudesheim-SceneGltf' 'Rudesheim-SceneVmd' ).
 				];
 				group:	#core
 				with:	#( 'Rudesheim-Scene' );
 				group:	#import
-				with:	#( #core 'Rudesheim-Scene-Import' 'Rudesheim-SceneGltf' );
+				with:	#( #core 'Rudesheim-Scene-Import' 'Rudesheim-SceneGltf' 'Rudesheim-SceneVmd' );
 				group:	#pmx
 				with:	#( #import 'Rudesheim-ScenePmx' );
 				group:	#tests

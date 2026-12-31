@@ -16,6 +16,7 @@ ConverterSceneRudesheim class >> convert: aSourceModelSceneRudesheim [
 		physics
 	|
 
+	aSourceModelSceneRudesheim bindUnweightedParts.
 	geometry := GeometryConverterSceneRudesheim on: aSourceModelSceneRudesheim.
 	physics := PhysicsConverterSceneRudesheim on: aSourceModelSceneRudesheim convention.
 

@@ -262,23 +262,6 @@ ReaderSceneGltfRudesheim >> materialOf: aPrimitiveDictionary size: aSizeInteger 
 ]
 
 { #category : 'converting' }
-ReaderSceneGltfRudesheim >> morphsOf: aPrimitiveDictionary names: aNameArray [
-	^ (aPrimitiveDictionary at: 'targets' ifAbsent: [ #() ]) collectWithIndex:
-	[ :target :index |
-		|
-			deltas
-		|
-
-		deltas := Rudesheim Scene Attribute Position Gltf read: target in: self document.
-		MorphSceneRudesheim new
-			name: (aNameArray at: index);
-			vertexIndices: (BytesSceneRudesheim bytesOfIntegers: (0 to: deltas size // 12 - 1));
-			deltas: deltas;
-			yourself.
-	].
-]
-
-{ #category : 'converting' }
 ReaderSceneGltfRudesheim >> partOf: aPrimitiveDictionary mesh: aMeshDictionary node: aNodeInteger [
 	|
 		part
@@ -316,13 +299,9 @@ ReaderSceneGltfRudesheim >> parts [
 	|
 		parts
 		meshNodes
-		skinnedCount
 	|
 
 	meshNodes := self globals keys asArray sorted select: [ :each | (self nodes at: each + 1) includesKey: 'mesh' ].
-	skinnedCount := meshNodes count: [ :each | (self nodes at: each + 1) includesKey: 'skin' ].
-	(#( 0 ) , { meshNodes size } includes: skinnedCount)
-		ifFalse: [ Error signal: 'skinned and unskinned meshes are mixed' ].
 	parts := OrderedCollection new.
 	meshNodes do:
 	[ :node |
@@ -400,4 +379,34 @@ ReaderSceneGltfRudesheim >> readMotion: aSourceFileReference entry: aSourceManif
 		yourself)
 			checkMovesOnlySkeleton;
 			yourself.
+]
+
+{ #category : 'converting' }
+ReaderSceneGltfRudesheim >> normalDeltasOf: aTargetDictionary [
+	|
+		normal
+	|
+
+	normal := Rudesheim Scene Attribute Normal Gltf.
+	(aTargetDictionary includesKey: normal key) ifFalse: [ ^ ByteArray new ].
+
+	^ normal read: aTargetDictionary in: self document.
+]
+
+{ #category : 'converting' }
+ReaderSceneGltfRudesheim >> morphsOf: aPrimitiveDictionary names: aNameArray [
+	^ (aPrimitiveDictionary at: 'targets' ifAbsent: [ #() ]) collectWithIndex:
+	[ :target :index |
+		|
+			deltas
+		|
+
+		deltas := Rudesheim Scene Attribute Position Gltf read: target in: self document.
+		MorphSceneRudesheim new
+			name: (aNameArray at: index);
+			vertexIndices: (BytesSceneRudesheim bytesOfIntegers: (0 to: deltas size // 12 - 1));
+			deltas: deltas;
+			normalDeltas: (self normalDeltasOf: target);
+			yourself.
+	].
 ]

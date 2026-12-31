@@ -11,7 +11,16 @@ Class {
 
 { #category : 'accessing' }
 BytesSceneRudesheim class >> floats: aSourceByteArray at: anIndexInteger size: aSizeInteger [
-	^ (0 to: aSizeInteger - 1) asArray collect: [ :each | aSourceByteArray float32AtOffset: anIndexInteger * aSizeInteger + each * 4 ].
+	|
+		values
+		start
+	|
+
+	values := Array new: aSizeInteger.
+	start := anIndexInteger * aSizeInteger - 1 * 4.
+	1 to: aSizeInteger do: [ :each | values at: each put: (aSourceByteArray float32AtOffset: each * 4 + start) ].
+
+	^ values.
 ]
 
 { #category : 'accessing' }
