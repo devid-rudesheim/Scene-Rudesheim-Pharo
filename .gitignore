@@ -1,0 +1,7 @@
+# Generated asset databases and model files. Sources of models stay outside the repository.
+*.soil
+*.soil.building
+*.image
+*.changes
+pharo-local/
+.DS_Store

@@ -1,0 +1,161 @@
+"
+Geometry in source coordinates. placement moves it into the space of the whole source model. jointIndices are uint16 x 4 source bone numbers. Material ranges and morph indices count from this part.
+"
+Class {
+	#name : 'SourcePartSceneRudesheim',
+	#superclass : 'Object',
+	#instVars : [
+		'placement',
+		'positions',
+		'normals',
+		'textureCoordinates',
+		'jointIndices',
+		'jointWeights',
+		'indices',
+		'materials',
+		'morphs'
+	],
+	#category : 'Rudesheim-Scene-Import-Source',
+	#package : 'Rudesheim-Scene-Import',
+	#tag : 'Source'
+}
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultPlacement [
+	^ AffineSceneRudesheim identity.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> placement [
+	^ placement ifNil: [ placement := self defaultPlacement ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> placement: anAffineSceneRudesheim [
+	placement := anAffineSceneRudesheim.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultPositions [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> positions [
+	^ positions ifNil: [ positions := self defaultPositions ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> positions: aByteArray [
+	positions := aByteArray.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultNormals [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> normals [
+	^ normals ifNil: [ normals := self defaultNormals ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> normals: aByteArray [
+	normals := aByteArray.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultTextureCoordinates [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> textureCoordinates [
+	^ textureCoordinates ifNil: [ textureCoordinates := self defaultTextureCoordinates ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> textureCoordinates: aByteArray [
+	textureCoordinates := aByteArray.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultJointIndices [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> jointIndices [
+	^ jointIndices ifNil: [ jointIndices := self defaultJointIndices ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> jointIndices: aByteArray [
+	jointIndices := aByteArray.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultJointWeights [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> jointWeights [
+	^ jointWeights ifNil: [ jointWeights := self defaultJointWeights ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> jointWeights: aByteArray [
+	jointWeights := aByteArray.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultIndices [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> indices [
+	^ indices ifNil: [ indices := self defaultIndices ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> indices: aByteArray [
+	indices := aByteArray.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultMaterials [
+	^ #().
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> materials [
+	^ materials ifNil: [ materials := self defaultMaterials ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> materials: anArray [
+	materials := anArray.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultMorphs [
+	^ #().
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> morphs [
+	^ morphs ifNil: [ morphs := self defaultMorphs ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> morphs: anArray [
+	morphs := anArray.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> vertexCount [
+	^ self positions size // 12.
+]

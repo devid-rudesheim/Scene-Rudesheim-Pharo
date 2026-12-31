@@ -1,0 +1,22 @@
+Class {
+	#name : 'SourcePartNormalAttributeSceneRudesheim',
+	#superclass : 'Object',
+	#category : 'Rudesheim-Scene-Import-Attributes',
+	#package : 'Rudesheim-Scene-Import',
+	#tag : 'Attributes'
+}
+
+{ #category : 'reading' }
+SourcePartNormalAttributeSceneRudesheim class >> read: aSourcePartSceneRudesheim [
+	^ aSourcePartSceneRudesheim normals.
+]
+
+{ #category : 'writing' }
+SourcePartNormalAttributeSceneRudesheim class >> write: aByteArray to: aSourcePartSceneRudesheim [
+	aSourcePartSceneRudesheim normals: aByteArray.
+]
+
+{ #category : 'converting' }
+SourcePartNormalAttributeSceneRudesheim class >> convertedBy: aGeometryConverterSceneRudesheim [
+	^ aGeometryConverterSceneRudesheim vectorsOf: NormalAttributeSceneRudesheim with: [ :transform :each | transform transformNormal: each ].
+]

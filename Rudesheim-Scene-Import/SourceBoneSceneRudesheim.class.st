@@ -1,0 +1,60 @@
+"
+rest is the transform of the bone in the space of the whole source model. parent is -1 for a root.
+"
+Class {
+	#name : 'SourceBoneSceneRudesheim',
+	#superclass : 'Object',
+	#instVars : [
+		'name',
+		'parent',
+		'rest'
+	],
+	#category : 'Rudesheim-Scene-Import-Source',
+	#package : 'Rudesheim-Scene-Import',
+	#tag : 'Source'
+}
+
+{ #category : 'defaults' }
+SourceBoneSceneRudesheim >> defaultName [
+	^ ''.
+]
+
+{ #category : 'accessing' }
+SourceBoneSceneRudesheim >> name [
+	^ name ifNil: [ name := self defaultName ].
+]
+
+{ #category : 'accessing' }
+SourceBoneSceneRudesheim >> name: aString [
+	name := aString.
+]
+
+{ #category : 'defaults' }
+SourceBoneSceneRudesheim >> defaultParent [
+	^ -1.
+]
+
+{ #category : 'accessing' }
+SourceBoneSceneRudesheim >> parent [
+	^ parent ifNil: [ parent := self defaultParent ].
+]
+
+{ #category : 'accessing' }
+SourceBoneSceneRudesheim >> parent: anInteger [
+	parent := anInteger.
+]
+
+{ #category : 'defaults' }
+SourceBoneSceneRudesheim >> defaultRest [
+	^ AffineSceneRudesheim identity.
+]
+
+{ #category : 'accessing' }
+SourceBoneSceneRudesheim >> rest [
+	^ rest ifNil: [ rest := self defaultRest ].
+]
+
+{ #category : 'accessing' }
+SourceBoneSceneRudesheim >> rest: anAffineSceneRudesheim [
+	rest := anAffineSceneRudesheim.
+]

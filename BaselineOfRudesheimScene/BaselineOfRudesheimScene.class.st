@@ -1,0 +1,76 @@
+Class {
+	#name : 'BaselineOfRudesheimScene',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfRudesheimScene',
+	#package : 'BaselineOfRudesheimScene'
+}
+
+{ #category : 'baselines' }
+BaselineOfRudesheimScene >> baseline: spec [
+	<baseline>
+
+	spec
+		for:	#common
+		do:
+		[
+			spec
+				baseline:	'RudesheimKernel'
+				with:
+				[
+					spec
+						repository:	'github://devid-rudesheim/Kernel-Rudesheim-Pharo:main'.
+				];
+				baseline:	'RudesheimUtility'
+				with:
+				[
+					spec
+						repository:	'github://devid-rudesheim/Utility-Rudesheim-Pharo:main'.
+				];
+				baseline:	'Soil'
+				with:
+				[
+					spec
+						repository:	'github://ApptiveGrid/Soil:v6/src'.
+				];
+				package:	'Rudesheim-Scene'
+				with:
+				[
+					spec
+						requires:	#( 'Soil' 'RudesheimKernel' 'RudesheimUtility' ).
+				];
+				package:	'Rudesheim-Scene-Import'
+				with:
+				[
+					spec
+						requires:	#( 'Rudesheim-Scene' ).
+				];
+				package:	'Rudesheim-SceneGltf'
+				with:
+				[
+					spec
+						requires:	#( 'Rudesheim-Scene-Import' ).
+				];
+				package:	'Rudesheim-ScenePmx'
+				with:
+				[
+					spec
+						requires:	#( 'Rudesheim-Scene-Import' ).
+				];
+				package:	'Rudesheim-Scene-Tests'
+				with:
+				[
+					spec
+						requires:	#( 'Rudesheim-Scene-Import' ).
+				];
+				group:	#core
+				with:	#( 'Rudesheim-Scene' );
+				group:	#import
+				with:	#( #core 'Rudesheim-Scene-Import' 'Rudesheim-SceneGltf' );
+				group:	#pmx
+				with:	#( #import 'Rudesheim-ScenePmx' );
+				group:	#tests
+				with:	#( #core 'Rudesheim-Scene-Tests' );
+				group:	#default
+				with:	#( #core ).
+		].
+]

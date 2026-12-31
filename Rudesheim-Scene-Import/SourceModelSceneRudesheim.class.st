@@ -1,0 +1,156 @@
+"
+What a reader answers: everything in the coordinates of the file.
+"
+Class {
+	#name : 'SourceModelSceneRudesheim',
+	#superclass : 'Object',
+	#instVars : [
+		'name',
+		'source',
+		'license',
+		'contentHash',
+		'convention',
+		'parts',
+		'bones',
+		'bodies',
+		'joints'
+	],
+	#category : 'Rudesheim-Scene-Import-Source',
+	#package : 'Rudesheim-Scene-Import',
+	#tag : 'Source'
+}
+
+{ #category : 'defaults' }
+SourceModelSceneRudesheim >> defaultName [
+	^ ''.
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> name [
+	^ name ifNil: [ name := self defaultName ].
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> name: aString [
+	name := aString.
+]
+
+{ #category : 'defaults' }
+SourceModelSceneRudesheim >> defaultSource [
+	^ ''.
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> source [
+	^ source ifNil: [ source := self defaultSource ].
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> source: aString [
+	source := aString.
+]
+
+{ #category : 'defaults' }
+SourceModelSceneRudesheim >> defaultLicense [
+	^ ''.
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> license [
+	^ license ifNil: [ license := self defaultLicense ].
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> license: aString [
+	license := aString.
+]
+
+{ #category : 'defaults' }
+SourceModelSceneRudesheim >> defaultContentHash [
+	^ ''.
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> contentHash [
+	^ contentHash ifNil: [ contentHash := self defaultContentHash ].
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> contentHash: aString [
+	contentHash := aString.
+]
+
+{ #category : 'defaults' }
+SourceModelSceneRudesheim >> defaultConvention [
+	^ ConventionSceneRudesheim new.
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> convention [
+	^ convention ifNil: [ convention := self defaultConvention ].
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> convention: aConventionSceneRudesheim [
+	convention := aConventionSceneRudesheim.
+]
+
+{ #category : 'defaults' }
+SourceModelSceneRudesheim >> defaultParts [
+	^ #().
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> parts [
+	^ parts ifNil: [ parts := self defaultParts ].
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> parts: anArray [
+	parts := anArray.
+]
+
+{ #category : 'defaults' }
+SourceModelSceneRudesheim >> defaultBones [
+	^ #().
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> bones [
+	^ bones ifNil: [ bones := self defaultBones ].
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> bones: anArray [
+	bones := anArray.
+]
+
+{ #category : 'defaults' }
+SourceModelSceneRudesheim >> defaultBodies [
+	^ BodiesPhysicsSceneRudesheim new.
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> bodies [
+	^ bodies ifNil: [ bodies := self defaultBodies ].
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> bodies: aBodiesPhysicsSceneRudesheim [
+	bodies := aBodiesPhysicsSceneRudesheim.
+]
+
+{ #category : 'defaults' }
+SourceModelSceneRudesheim >> defaultJoints [
+	^ JointsPhysicsSceneRudesheim new.
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> joints [
+	^ joints ifNil: [ joints := self defaultJoints ].
+]
+
+{ #category : 'accessing' }
+SourceModelSceneRudesheim >> joints: aJointsPhysicsSceneRudesheim [
+	joints := aJointsPhysicsSceneRudesheim.
+]

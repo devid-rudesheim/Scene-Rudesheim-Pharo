@@ -1,0 +1,235 @@
+"
+A rotation as x y z w.
+"
+Class {
+	#name : 'QuaternionSceneRudesheim',
+	#superclass : 'Object',
+	#instVars : [
+		'x',
+		'y',
+		'z',
+		'w'
+	],
+	#category : 'Rudesheim-Scene-Math',
+	#package : 'Rudesheim-Scene',
+	#tag : 'Math'
+}
+
+{ #category : 'defaults' }
+QuaternionSceneRudesheim >> defaultX [
+	^ 0.
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> x [
+	^ x ifNil: [ x := self defaultX ].
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> x: aNumber [
+	x := aNumber.
+]
+
+{ #category : 'defaults' }
+QuaternionSceneRudesheim >> defaultY [
+	^ 0.
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> y [
+	^ y ifNil: [ y := self defaultY ].
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> y: aNumber [
+	y := aNumber.
+]
+
+{ #category : 'defaults' }
+QuaternionSceneRudesheim >> defaultZ [
+	^ 0.
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> z [
+	^ z ifNil: [ z := self defaultZ ].
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> z: aNumber [
+	z := aNumber.
+]
+
+{ #category : 'defaults' }
+QuaternionSceneRudesheim >> defaultW [
+	^ 1.
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> w [
+	^ w ifNil: [ w := self defaultW ].
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> w: aNumber [
+	w := aNumber.
+]
+
+{ #category : 'instance creation' }
+QuaternionSceneRudesheim class >> x: anXNumber y: aYNumber z: aZNumber w: aWNumber [
+	^ self new
+		x: anXNumber;
+		y: aYNumber;
+		z: aZNumber;
+		w: aWNumber;
+		yourself.
+]
+
+{ #category : 'instance creation' }
+QuaternionSceneRudesheim class >> rotationOf: anAffineSceneRudesheim [
+	|
+		diagonal
+		values
+		largest
+		difference
+		sum
+	|
+
+	diagonal := #( 1 2 3 ) collect: [ :each | anAffineSceneRudesheim atRow: each column: each ].
+	values :=
+	{
+		1 + diagonal first - diagonal second - diagonal third.
+		1 - diagonal first + diagonal second - diagonal third.
+		1 - diagonal first - diagonal second + diagonal third.
+		1 + diagonal first + diagonal second + diagonal third.
+	}.
+	largest := values indexOf: values max.
+	difference := [ :row :column | (anAffineSceneRudesheim atRow: row column: column) - (anAffineSceneRudesheim atRow: column column: row) ].
+	sum := [ :row :column | (anAffineSceneRudesheim atRow: row column: column) + (anAffineSceneRudesheim atRow: column column: row) ].
+
+	^ self
+		normalized:
+		(
+			{
+				[ { values first. sum value: 1 value: 2. sum value: 1 value: 3. difference value: 3 value: 2 } ].
+				[ { sum value: 1 value: 2. values second. sum value: 2 value: 3. difference value: 1 value: 3 } ].
+				[ { sum value: 1 value: 3. sum value: 2 value: 3. values third. difference value: 2 value: 1 } ].
+				[ { difference value: 3 value: 2. difference value: 1 value: 3. difference value: 2 value: 1. values fourth } ].
+			} at: largest
+		) value.
+]
+
+{ #category : 'instance creation' }
+QuaternionSceneRudesheim class >> normalized: anArray [
+	|
+		length
+	|
+
+	length := (anArray inject: 0 into: [ :sum :each | sum + (each * each) ]) sqrt.
+
+	^ self
+		x: anArray first / length
+		y: anArray second / length
+		z: anArray third / length
+		w: anArray fourth / length.
+]
+
+{ #category : 'converting' }
+QuaternionSceneRudesheim >> asArray [
+	^ { self x. self y. self z. self w }.
+]
+
+{ #category : 'transforming' }
+QuaternionSceneRudesheim >> * aQuaternionSceneRudesheim [
+	|
+		other
+	|
+
+	other := aQuaternionSceneRudesheim.
+
+	^ self class
+		x: (self w * other x) + (self x * other w) + (self y * other z) - (self z * other y)
+		y: (self w * other y) - (self x * other z) + (self y * other w) + (self z * other x)
+		z: (self w * other z) + (self x * other y) - (self y * other x) + (self z * other w)
+		w: (self w * other w) - (self x * other x) - (self y * other y) - (self z * other z).
+]
+
+{ #category : 'transforming' }
+QuaternionSceneRudesheim >> changedBy: anAffineSceneRudesheim [
+	|
+		vector
+		sign
+	|
+
+	sign := anAffineSceneRudesheim determinant sign.
+	vector := anAffineSceneRudesheim transformVector: { self x. self y. self z }.
+
+	^ self class
+		x: sign * vector first
+		y: sign * vector second
+		z: sign * vector third
+		w: self w.
+]
+
+{ #category : 'converting' }
+QuaternionSceneRudesheim >> asAffineWithTranslation: anArray [
+	|
+		xx yy zz xy xz yz wx wy wz
+	|
+
+	xx := self x * self x.
+	yy := self y * self y.
+	zz := self z * self z.
+	xy := self x * self y.
+	xz := self x * self z.
+	yz := self y * self z.
+	wx := self w * self x.
+	wy := self w * self y.
+	wz := self w * self z.
+
+	^ AffineSceneRudesheim rows:
+	{
+		1 - (2 * (yy + zz)). 2 * (xy - wz). 2 * (xz + wy). anArray first.
+		2 * (xy + wz). 1 - (2 * (xx + zz)). 2 * (yz - wx). anArray second.
+		2 * (xz - wy). 2 * (yz + wx). 1 - (2 * (xx + yy)). anArray third.
+	}.
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> conjugate [
+	^ self class
+		x: self x negated
+		y: self y negated
+		z: self z negated
+		w: self w.
+]
+
+{ #category : 'transforming' }
+QuaternionSceneRudesheim >> alignedTo: aReferenceQuaternionSceneRudesheim [
+	|
+		products
+	|
+
+	"q and its negation are the same rotation: take the one on the side of the reference"
+	products := self asArray with: aReferenceQuaternionSceneRudesheim asArray collect: [ :mine :theirs | mine * theirs ].
+	products sum < 0 ifFalse: [ ^ self ].
+
+	^ self class
+		x: self x negated
+		y: self y negated
+		z: self z negated
+		w: self w negated.
+]
+
+{ #category : 'transforming' }
+QuaternionSceneRudesheim >> interpolatedTo: aTargetQuaternionSceneRudesheim by: aFractionNumber [
+	^ self class normalized:
+		(self asArray
+			with:	(aTargetQuaternionSceneRudesheim alignedTo: self) asArray
+			collect:	[ :from :to | from + ((to - from) * aFractionNumber) ]).
+]
+
+{ #category : 'transforming' }
+QuaternionSceneRudesheim >> rotate: anArray [
+	^ (self asAffineWithTranslation: #( 0 0 0 )) transformVector: anArray.
+]
