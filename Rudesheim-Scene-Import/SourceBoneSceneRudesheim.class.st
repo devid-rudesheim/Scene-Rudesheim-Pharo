@@ -21,7 +21,11 @@ SourceBoneSceneRudesheim >> defaultName [
 
 { #category : 'accessing' }
 SourceBoneSceneRudesheim >> name [
-	^ name ifNil: [ name := self defaultName ].
+	^ name
+		ifNil:
+		[
+			name := self defaultName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -36,7 +40,11 @@ SourceBoneSceneRudesheim >> defaultParent [
 
 { #category : 'accessing' }
 SourceBoneSceneRudesheim >> parent [
-	^ parent ifNil: [ parent := self defaultParent ].
+	^ parent
+		ifNil:
+		[
+			parent := self defaultParent.
+		].
 ]
 
 { #category : 'accessing' }
@@ -46,15 +54,51 @@ SourceBoneSceneRudesheim >> parent: anInteger [
 
 { #category : 'defaults' }
 SourceBoneSceneRudesheim >> defaultRest [
-	^ AffineSceneRudesheim identity.
+	^ Rudesheim Scene Affine identity.
 ]
 
 { #category : 'accessing' }
 SourceBoneSceneRudesheim >> rest [
-	^ rest ifNil: [ rest := self defaultRest ].
+	^ rest
+		ifNil:
+		[
+			rest := self defaultRest.
+		].
 ]
 
 { #category : 'accessing' }
 SourceBoneSceneRudesheim >> rest: anAffineSceneRudesheim [
 	rest := anAffineSceneRudesheim.
+]
+
+{ #category : 'instance creation' }
+SourceBoneSceneRudesheim class >> name: aNameString
+parent: aParentInteger
+rest: aRestAffineSceneRudesheim [
+	^ self new
+		setName:	aNameString
+		parent:	aParentInteger
+		rest:	aRestAffineSceneRudesheim;
+		yourself.
+]
+
+{ #category : 'instance creation' }
+SourceBoneSceneRudesheim class >> named: aNameString [
+	^ self new
+		setName:	aNameString;
+		yourself.
+]
+
+{ #category : 'initialization' }
+SourceBoneSceneRudesheim >> setName: aNameString
+parent: aParentInteger
+rest: aRestAffineSceneRudesheim [
+	name := aNameString.
+	parent := aParentInteger.
+	rest := aRestAffineSceneRudesheim.
+]
+
+{ #category : 'initialization' }
+SourceBoneSceneRudesheim >> setName: aNameString [
+	name := aNameString.
 ]

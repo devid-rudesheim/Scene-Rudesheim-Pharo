@@ -23,7 +23,11 @@ TextureSceneRudesheim >> defaultExtent [
 
 { #category : 'accessing' }
 TextureSceneRudesheim >> extent [
-	^ extent ifNil: [ extent := self defaultExtent ].
+	^ extent
+		ifNil:
+		[
+			extent := self defaultExtent.
+		].
 ]
 
 { #category : 'accessing' }
@@ -38,7 +42,11 @@ TextureSceneRudesheim >> defaultPixels [
 
 { #category : 'accessing' }
 TextureSceneRudesheim >> pixels [
-	^ pixels ifNil: [ pixels := self defaultPixels ].
+	^ pixels
+		ifNil:
+		[
+			pixels := self defaultPixels.
+		].
 ]
 
 { #category : 'accessing' }
@@ -53,12 +61,11 @@ TextureSceneRudesheim >> defaultIsClamped [
 
 { #category : 'accessing' }
 TextureSceneRudesheim >> isClamped [
-	^ isClamped ifNil: [ isClamped := self defaultIsClamped ].
-]
-
-{ #category : 'accessing' }
-TextureSceneRudesheim >> isClamped: aBoolean [
-	isClamped := aBoolean.
+	^ isClamped
+		ifNil:
+		[
+			isClamped := self defaultIsClamped.
+		].
 ]
 
 { #category : 'defaults' }
@@ -68,22 +75,29 @@ TextureSceneRudesheim >> defaultIsMipmapped [
 
 { #category : 'accessing' }
 TextureSceneRudesheim >> isMipmapped [
-	^ isMipmapped ifNil: [ isMipmapped := self defaultIsMipmapped ].
-]
-
-{ #category : 'accessing' }
-TextureSceneRudesheim >> isMipmapped: aBoolean [
-	isMipmapped := aBoolean.
+	^ isMipmapped
+		ifNil:
+		[
+			isMipmapped := self defaultIsMipmapped.
+		].
 ]
 
 { #category : 'defaults' }
 TextureSceneRudesheim >> defaultContentHash [
-	^ (SHA256 hashMessage: self pixels) hex.
+	^
+	(
+		SHA256
+			hashMessage:	self pixels
+	) hex.
 ]
 
 { #category : 'accessing' }
 TextureSceneRudesheim >> contentHash [
-	^ contentHash ifNil: [ contentHash := self defaultContentHash ].
+	^ contentHash
+		ifNil:
+		[
+			contentHash := self defaultContentHash.
+		].
 ]
 
 { #category : 'accessing' }

@@ -16,17 +16,17 @@ Class {
 
 { #category : 'defaults' }
 GeometryConverterSceneRudesheim >> defaultSourceModel [
-	^ self error: 'sourceModel is not set'.
+	^ self
+		error:	'sourceModel is not set'.
 ]
 
 { #category : 'accessing' }
 GeometryConverterSceneRudesheim >> sourceModel [
-	^ sourceModel ifNil: [ sourceModel := self defaultSourceModel ].
-]
-
-{ #category : 'accessing' }
-GeometryConverterSceneRudesheim >> sourceModel: aSourceModelSceneRudesheim [
-	sourceModel := aSourceModelSceneRudesheim.
+	^ sourceModel
+		ifNil:
+		[
+			sourceModel := self defaultSourceModel.
+		].
 ]
 
 { #category : 'defaults' }
@@ -36,7 +36,11 @@ GeometryConverterSceneRudesheim >> defaultUsedBones [
 
 { #category : 'accessing' }
 GeometryConverterSceneRudesheim >> usedBones [
-	^ usedBones ifNil: [ usedBones := self defaultUsedBones ].
+	^ usedBones
+		ifNil:
+		[
+			usedBones := self defaultUsedBones.
+		].
 ]
 
 { #category : 'defaults' }
@@ -46,13 +50,17 @@ GeometryConverterSceneRudesheim >> defaultSlotsByBone [
 
 { #category : 'accessing' }
 GeometryConverterSceneRudesheim >> slotsByBone [
-	^ slotsByBone ifNil: [ slotsByBone := self defaultSlotsByBone ].
+	^ slotsByBone
+		ifNil:
+		[
+			slotsByBone := self defaultSlotsByBone.
+		].
 ]
 
 { #category : 'instance creation' }
 GeometryConverterSceneRudesheim class >> on: aSourceModelSceneRudesheim [
 	^ self new
-		sourceModel: aSourceModelSceneRudesheim;
+		setSourceModel:	aSourceModelSceneRudesheim;
 		yourself.
 ]
 
@@ -60,17 +68,41 @@ GeometryConverterSceneRudesheim class >> on: aSourceModelSceneRudesheim [
 GeometryConverterSceneRudesheim >> collectUsedBones [
 	|
 		used
+		bytesClass
 	|
 
-	used := Set new.
-	self sourceModel parts do:
-	[ :part |
-		0 to: part jointWeights size // 4 - 1 do:
-		[ :index |
-			0 < (part jointWeights float32AtOffset: index * 4)
-				ifTrue: [ used add: (part jointIndices unsignedShortAt: index * 2 + 1) ].
-		].
-	].
+	bytesClass := Rudesheim Scene Bytes.
+
+	used :=
+	(
+		self sourceModel parts
+			flatCollect:
+			[ :part |
+				(
+					(
+						bytesClass
+							floatsOf:	part jointWeights
+					)
+						with:
+						(
+							bytesClass
+								unsignedShortsOf:	part jointIndices
+						)
+						collect:
+						[ :weight :joint |
+							weight -> joint.
+						]
+				)
+					select:
+					[ :each |
+						0 < each key.
+					]
+					thenCollect:
+					[ :each |
+						each value.
+					].
+			]
+	) asSet.
 
 	^ used asArray sorted.
 ]
@@ -78,75 +110,138 @@ GeometryConverterSceneRudesheim >> collectUsedBones [
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> collectSlots [
 	|
-		slots
+		bones
 	|
 
-	slots := Dictionary new.
-	self usedBones doWithIndex: [ :each :index | slots at: each put: index - 1 ].
+	bones := self usedBones.
 
-	^ slots.
+	^ Dictionary
+		newFromKeys:	bones
+		andValues:
+		(
+			0
+				to:	bones size - 1
+		) asArray.
 ]
 
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> transformOf: aSourcePartSceneRudesheim [
-	^ self sourceModel convention conversion composedWith: aSourcePartSceneRudesheim placement.
+	^ self sourceModel convention conversion
+		composedWith:	aSourcePartSceneRudesheim placement.
 ]
 
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> attributeOf: anAttributeSceneRudesheim [
-	^ ByteArray streamContents:
-	[ :stream |
-		self sourceModel parts do: [ :each | stream nextPutAll: (anAttributeSceneRudesheim SourcePart read: each) ].
-	].
+	^ ByteArray
+		streamContents:
+		[ :stream |
+			self sourceModel parts
+				do:
+				[ :each |
+					stream
+						nextPutAll:
+						(
+							anAttributeSceneRudesheim SourcePart
+								read:	each
+						).
+				].
+		].
 ]
 
 { #category : 'converting' }
-GeometryConverterSceneRudesheim >> vectorsOf: anAttributeSceneRudesheim with: aTransformBlockClosure [
-	^ ByteArray streamContents:
-	[ :stream |
-		self sourceModel parts do:
-		[ :part |
-			|
-				bytes
-				transform
-			|
+GeometryConverterSceneRudesheim >> vectorsOf: anAttributeSceneRudesheim
+with: aTransformBlockClosure [
+	|
+		bytesClass
+	|
 
-			bytes := (anAttributeSceneRudesheim SourcePart read: part) copy.
-			transform := self transformOf: part.
-			0 to: bytes size // 12 - 1 do:
-			[ :index |
-				BytesSceneRudesheim
-					floats:	bytes
-					at:	index
-					put:	(aTransformBlockClosure value: transform value: (BytesSceneRudesheim floats: bytes at: index size: 3)).
-			].
-			stream nextPutAll: bytes.
-		].
-	].
+	bytesClass := Rudesheim Scene Bytes.
+
+	^ bytesClass
+		bytesOfFloats:
+		(
+			self sourceModel parts asArray
+				flatCollect:
+				[ :part |
+					|
+						transform
+					|
+
+					transform :=
+						self
+							transformOf:	part.
+
+					(
+						bytesClass
+							vectorsOf:
+							(
+								anAttributeSceneRudesheim SourcePart
+									read:	part
+							)
+							size:	3
+					)
+						flatCollect:
+						[ :each |
+							aTransformBlockClosure
+								value:	transform
+								value:	each.
+						].
+				]
+		).
 ]
 
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> jointIndices [
 	|
-		bytes
+		joints
 		weights
+		bytesClass
+		attributeClass
 	|
 
-	bytes := self attributeOf: Rudesheim Scene Attribute JointIndex.
-	weights := self attributeOf: Rudesheim Scene Attribute JointWeight.
-	0 to: bytes size // 2 - 1 do:
-	[ :index |
-		|
-			slot
-		|
+	bytesClass := Rudesheim Scene Bytes.
+	attributeClass := Rudesheim Scene Attribute.
 
-		slot := 0.
-		0 < (weights float32AtOffset: index * 4)
-			ifTrue: [ slot := self slotsByBone at: (bytes unsignedShortAt: index * 2 + 1) ].
-		bytes unsignedShortAt: index * 2 + 1 put: slot.
-	].
+	joints :=
+		bytesClass
+			unsignedShortsOf:
+			(
+				self
+					attributeOf:	attributeClass JointIndex
+			).
 
-	^ bytes.
+	weights :=
+		bytesClass
+			floatsOf:
+			(
+				self
+					attributeOf:	attributeClass JointWeight
+			).
+
+	^ bytesClass
+		bytesOfShorts:
+		(
+			joints
+				with:	weights
+				collect:
+				[ :joint :weight |
+					|
+						slot
+					|
+
+					slot := 0.
+
+					0 < weight
+						ifTrue:
+						[
+							slot :=
+								self slotsByBone
+									at:	joint.
+						].
+
+					slot.
+				]
+		).
 ]
 
 { #category : 'converting' }
@@ -155,46 +250,84 @@ GeometryConverterSceneRudesheim >> vertices [
 		vertices
 	|
 
-	vertices := VerticesSceneRudesheim new
-		count: (self sourceModel parts inject: 0 into: [ :sum :each | sum + each vertexCount ]);
-		yourself.
-	Rudesheim Scene Attribute all do:
-	[ :each |
-		each Vertices write: (each SourcePart convertedBy: self) to: vertices.
-	].
+	vertices :=
+		Rudesheim Scene Vertices
+			count:
+			(
+				self sourceModel parts
+					inject:	0
+					into:
+					[ :sum :each |
+						sum + each vertexCount.
+					]
+			)
+			edgeScales:	self edgeScales
+			sphericalDeform:	self sphericalDeform.
+
+	Rudesheim Scene Attribute all
+		do:
+		[ :each |
+			each Vertices
+				write:
+				(
+					each SourcePart
+						convertedBy:	self
+				)
+				to:	vertices.
+		].
 
 	^ vertices.
 ]
 
 { #category : 'converting' }
-GeometryConverterSceneRudesheim >> indicesOf: aSourcePartSceneRudesheim from: aFirstVertexInteger [
+GeometryConverterSceneRudesheim >> indicesOf: aSourcePartSceneRudesheim
+from: aFirstVertexInteger [
 	|
-		bytes
+		indices
 		isFlipped
+		bytesClass
 	|
 
-	isFlipped := (self transformOf: aSourcePartSceneRudesheim) determinant < 0.
-	self sourceModel convention isFrontClockwise ifTrue: [ isFlipped := isFlipped not ].
-	bytes := aSourcePartSceneRudesheim indices copy.
-	0 to: bytes size // 4 - 1 do:
-	[ :index |
-		bytes
-			unsignedLongAt:	index * 4 + 1
-			put:	(bytes unsignedLongAt: index * 4 + 1) + aFirstVertexInteger.
-	].
-	isFlipped ifFalse: [ ^ bytes ].
-	0 to: bytes size // 12 - 1 do:
-	[ :index |
-		|
-			second
-		|
+	bytesClass := Rudesheim Scene Bytes.
 
-		second := bytes unsignedLongAt: index * 12 + 5.
-		bytes unsignedLongAt: index * 12 + 5 put: (bytes unsignedLongAt: index * 12 + 9).
-		bytes unsignedLongAt: index * 12 + 9 put: second.
-	].
+	isFlipped :=
+	(
+		self
+			transformOf:	aSourcePartSceneRudesheim
+	) determinant < 0.
 
-	^ bytes.
+	self sourceModel convention isFrontClockwise
+		ifTrue:
+		[
+			isFlipped := isFlipped not.
+		].
+
+	indices :=
+	(
+		bytesClass
+			unsignedLongsOf:	aSourcePartSceneRudesheim indices
+	)
+		collect:
+		[ :each |
+			each + aFirstVertexInteger.
+		].
+
+	isFlipped
+		ifTrue:
+		[
+			1
+				to:	indices size
+				by:	3
+				do:
+				[ :index |
+					indices
+						swap:	index + 1
+						with:	index + 2.
+				].
+		].
+
+	^ bytesClass
+		bytesOfIntegers:	indices.
 ]
 
 { #category : 'converting' }
@@ -205,42 +338,46 @@ GeometryConverterSceneRudesheim >> indices [
 
 	firstVertex := 0.
 
-	^ ByteArray streamContents:
-	[ :stream |
-		self sourceModel parts do:
-		[ :part |
-			stream nextPutAll: (self indicesOf: part from: firstVertex).
-			firstVertex := firstVertex + part vertexCount.
+	^ ByteArray
+		streamContents:
+		[ :stream |
+			self sourceModel parts
+				do:
+				[ :part |
+					stream
+						nextPutAll:
+						(
+							self
+								indicesOf:	part
+								from:	firstVertex
+						).
+
+					firstVertex := firstVertex + part vertexCount.
+				].
 		].
-	].
 ]
 
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> texturesOf: anArray [
-	^ self class texturesOf: anArray.
+	^ self class
+		texturesOf:	anArray.
 ]
 
 { #category : 'converting' }
 GeometryConverterSceneRudesheim class >> texturesOf: anArray [
-	^ anArray collect: [ :each | each asTextureSceneRudesheim ].
+	^ anArray
+		collect:
+		[ :each |
+			each asTextureSceneRudesheim.
+		].
 ]
 
 { #category : 'converting' }
-GeometryConverterSceneRudesheim >> materialOf: aSourceMaterialSceneRudesheim from: aFirstIndexInteger [
-	|
-		convention
-	|
-
-	convention := self sourceModel convention.
-
+GeometryConverterSceneRudesheim >> materialOf: aSourceMaterialSceneRudesheim
+from: aFirstIndexInteger [
 	^ aSourceMaterialSceneRudesheim copy
-		indexStart: aSourceMaterialSceneRudesheim indexStart + aFirstIndexInteger;
-		diffuse: (convention color: aSourceMaterialSceneRudesheim diffuse);
-		edgeColor: (convention color: aSourceMaterialSceneRudesheim edgeColor);
-		edgeWidth: aSourceMaterialSceneRudesheim edgeWidth * convention unit;
-		baseTextures: (self texturesOf: aSourceMaterialSceneRudesheim baseTextures);
-		sphereTextures: (self texturesOf: aSourceMaterialSceneRudesheim sphereTextures);
-		toonTextures: (self texturesOf: aSourceMaterialSceneRudesheim toonTextures);
+		setConvertedBy:	self
+		from:	aFirstIndexInteger;
 		yourself.
 ]
 
@@ -248,66 +385,371 @@ GeometryConverterSceneRudesheim >> materialOf: aSourceMaterialSceneRudesheim fro
 GeometryConverterSceneRudesheim >> materials [
 	|
 		firstIndex
-		materials
 	|
 
 	firstIndex := 0.
-	materials := OrderedCollection new.
-	self sourceModel parts do:
-	[ :part |
-		part materials do: [ :each | materials add: (self materialOf: each from: firstIndex) ].
-		firstIndex := firstIndex + (part indices size // 4).
-	].
 
-	^ materials asArray.
+	^ self sourceModel parts asArray
+		flatCollect:
+		[ :part |
+			|
+				materials
+			|
+
+			materials :=
+				part materials asArray
+					collect:
+					[ :each |
+						self
+							materialOf:	each
+							from:	firstIndex.
+					].
+
+			firstIndex := firstIndex + ( part indices size // 4 ).
+			materials.
+		].
+]
+
+{ #category : 'converting' }
+GeometryConverterSceneRudesheim >> edgeScales [
+	"empty when no part has them; a part without them counts as one"
+	(
+		self sourceModel parts
+			allSatisfy:
+			[ :each |
+				each edgeScales isEmpty.
+			]
+	)
+		ifTrue:
+		[
+			^ ByteArray new.
+		].
+
+	^ ByteArray
+		streamContents:
+		[ :stream |
+			self sourceModel parts
+				do:
+				[ :each |
+					stream
+						nextPutAll:
+						(
+							self
+								edgeScalesOf:	each
+						).
+				].
+		].
+]
+
+{ #category : 'converting' }
+GeometryConverterSceneRudesheim >> edgeScalesOf: aSourcePartSceneRudesheim [
+	aSourcePartSceneRudesheim edgeScales isEmpty
+		ifFalse:
+		[
+			^ aSourcePartSceneRudesheim edgeScales.
+		].
+
+	^ Rudesheim Scene Bytes
+		bytesOfFloats:
+		(
+			Array
+				new:	aSourcePartSceneRudesheim vertexCount
+				withAll:	1
+		).
+]
+
+{ #category : 'converting' }
+GeometryConverterSceneRudesheim >> sphericalDeform [
+	|
+		indices
+		parameters
+		bytesClass
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+
+	indices :=
+		self
+			flatCollectParts:
+			[ :part :firstVertex |
+				|
+					deform
+				|
+
+				deform := part sphericalDeform.
+
+				(
+					bytesClass
+						unsignedLongsOf:	deform vertexIndices
+				)
+					collect:
+					[ :each |
+						each + firstVertex.
+					].
+			].
+
+	parameters :=
+		self sourceModel parts asArray
+			flatCollect:
+			[ :part |
+				|
+					deform
+					transform
+				|
+
+				deform := part sphericalDeform.
+
+				transform :=
+					self
+						transformOf:	part.
+
+				(
+					bytesClass
+						vectorsOf:	deform parameters
+						size:	3
+				)
+					flatCollect:
+					[ :each |
+						transform
+							transformPoint:	each.
+					].
+			].
+
+	^ sceneNamespace SphericalDeform
+		vertexIndices:
+		(
+			bytesClass
+				bytesOfIntegers:	indices
+		)
+		parameters:
+		(
+			bytesClass
+				bytesOfFloats:	parameters
+		).
+]
+
+{ #category : 'converting' }
+GeometryConverterSceneRudesheim >> normalDeltasOf: aMorphSceneRudesheim
+at: anIndexInteger
+by: anAffineSceneRudesheim [
+	"turned like the normals. A uniform scale is taken out: a difference of unit normals has no unit."
+	|
+		moved
+	|
+
+	aMorphSceneRudesheim normalDeltas isEmpty
+		ifTrue:
+		[
+			^ #( 0 0 0 ).
+		].
+
+	moved :=
+		anAffineSceneRudesheim
+			transformVector:
+			(
+				Rudesheim Scene Bytes
+					floats:	aMorphSceneRudesheim normalDeltas
+					at:	anIndexInteger
+					size:	3
+			).
+
+	^ moved /
+	(
+		anAffineSceneRudesheim determinant abs
+			raisedTo:	1 / 3
+	).
 ]
 
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> morphs [
 	|
-		collected
-		firstVertex
-		morphs
+		occurrences
 	|
 
-	collected := OrderedDictionary new.
-	firstVertex := 0.
-	self sourceModel parts do:
-	[ :part |
-		|
-			transform
-		|
+	occurrences :=
+		self
+			flatCollectParts:
+			[ :part :firstVertex |
+				|
+					transform
+				|
 
-		transform := self transformOf: part.
-		part morphs do:
-		[ :morph |
-			|
-				lists
-			|
+				transform :=
+					self
+						transformOf:	part.
 
-			lists := collected at: morph name ifAbsentPut: [ { OrderedCollection new. OrderedCollection new } ].
-			0 to: morph vertexIndices size // 4 - 1 do:
-			[ :index |
-				lists first add: (morph vertexIndices unsignedLongAt: index * 4 + 1) + firstVertex.
-				lists second addAll: (transform transformVector: (BytesSceneRudesheim floats: morph deltas at: index size: 3)).
+				part morphs asArray
+					collect:
+					[ :each |
+						{
+							each.
+							transform.
+							firstVertex
+						}.
+					].
 			].
-		].
-		firstVertex := firstVertex + part vertexCount.
-	].
-	morphs := Dictionary new.
-	collected keysAndValuesDo:
-	[ :name :lists |
-		morphs
-			at:	name
-			put:
-			(
-				MorphSceneRudesheim new
-					name: name;
-					vertexIndices: (BytesSceneRudesheim bytesOfIntegers: lists first);
-					deltas: (BytesSceneRudesheim bytesOfFloats: lists second);
-					yourself
-			).
-	].
 
-	^ morphs.
+	^
+	(
+		(
+			occurrences
+				groupedBy:
+				[ :each |
+					each first name.
+				]
+		) associations
+			collect:
+			[ :each |
+				each key ->
+				(
+					self
+						morphNamed:	each key
+						from:	each value
+				).
+			]
+	) asDictionary.
+]
+
+{ #category : 'converting' }
+GeometryConverterSceneRudesheim >> flatCollectParts: aBlockClosure [
+	"like flatCollect:, the block also getting the number of vertices in the parts before"
+	|
+		firstVertex
+	|
+
+	firstVertex := 0.
+
+	^ self sourceModel parts asArray
+		flatCollect:
+		[ :part |
+			|
+				collected
+			|
+
+			collected :=
+				aBlockClosure
+					value:	part
+					value:	firstVertex.
+
+			firstVertex := firstVertex + part vertexCount.
+			collected.
+		].
+]
+
+{ #category : 'converting' }
+GeometryConverterSceneRudesheim >> morphNamed: aNameString
+from: anOccurrenceArray [
+	"one morph of the model from the same-named morphs of its parts, each given as {morph. transform. first vertex}"
+	|
+		indices
+		deltas
+		normalDeltas
+		morph
+		bytesClass
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+
+	indices :=
+		anOccurrenceArray
+			flatCollect:
+			[ :each |
+				|
+					firstVertex
+				|
+
+				firstVertex := each third.
+
+				(
+					bytesClass
+						unsignedLongsOf:	each first vertexIndices
+				)
+					collect:
+					[ :vertex |
+						vertex + firstVertex.
+					].
+			].
+
+	deltas :=
+		anOccurrenceArray
+			flatCollect:
+			[ :each |
+				|
+					transform
+				|
+
+				transform := each second.
+
+				(
+					bytesClass
+						vectorsOf:	each first deltas
+						size:	3
+				)
+					flatCollect:
+					[ :delta |
+						transform
+							transformVector:	delta.
+					].
+			].
+
+	morph :=
+		sceneNamespace Morph
+			name:	aNameString
+			vertexIndices:
+			(
+				bytesClass
+					bytesOfIntegers:	indices
+			)
+			deltas:
+			(
+				bytesClass
+					bytesOfFloats:	deltas
+			).
+
+	(
+		anOccurrenceArray
+			allSatisfy:
+			[ :each |
+				each first normalDeltas isEmpty.
+			]
+	)
+		ifTrue:
+		[
+			^ morph.
+		].
+
+	normalDeltas :=
+		anOccurrenceArray
+			flatCollect:
+			[ :each |
+				(
+					0
+						to:	each first vertexIndices size // 4 - 1
+				)
+					flatCollect:
+					[ :index |
+						self
+							normalDeltasOf:	each first
+							at:	index
+							by:	each second.
+					].
+			].
+
+	morph
+		normalDeltas:
+		(
+			bytesClass
+				bytesOfFloats:	normalDeltas
+		).
+
+	^ morph.
+]
+
+{ #category : 'initialization' }
+GeometryConverterSceneRudesheim >> setSourceModel: aSourceModelSceneRudesheim [
+	sourceModel := aSourceModelSceneRudesheim.
 ]

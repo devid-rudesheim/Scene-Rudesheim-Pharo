@@ -12,13 +12,15 @@ Metacello new
 | group | packages | use |
 |---|---|---|
 | `core` (default) | Rudesheim-Scene | asset classes, catalog, store, posing. Needed at run time |
-| `import` | + Rudesheim-Scene-Import, Rudesheim-SceneGltf | building a database from glTF files |
+| `import` | + Rudesheim-Scene-Import, Rudesheim-SceneGltf, Rudesheim-SceneVmd | building a database from glTF files and VMD motions |
 | `pmx` | + Rudesheim-ScenePmx | PMX files. Needs the `MikuSurf` package (`MikuSurfPmxReader`), which is not part of this repository: load it first |
-| `tests` | core, Rudesheim-Scene-Import, Rudesheim-Scene-Tests | |
+| `tests` | core, Rudesheim-Scene-Import, Rudesheim-SceneGltf, Rudesheim-SceneVmd, Rudesheim-Scene-Tests | |
 
-## Building a database
+## Converting: building a database
 
-A manifest (STON) lists the sources. Paths are relative to the manifest.
+Done once, on the development side, with the `import` group (`pmx` for PMX files).
+
+A manifest (STON) lists the sources. Paths are relative to the manifest. The manifest is data, so it names the entry classes directly: STON cannot go through the namespace.
 
 ```smalltalk
 [
@@ -37,14 +39,73 @@ A manifest (STON) lists the sources. Paths are relative to the manifest.
 ]
 ```
 
+Smalltalk code reaches the classes through `Rudesheim Scene`. With `manifest.ston` and `CesiumMan.glb` in one folder:
+
 ```smalltalk
-(BuilderSceneRudesheim onManifest: aFolder / 'manifest.ston') buildInto: aFolder / 'assets.soil'.
-(StoreSceneRudesheim onPath: aFolder / 'assets.soil') readDo:
-[ :catalog |
-	| model |
-	model := catalog graphicsModelNamed: 'CesiumMan'.
-	(PoseSceneRudesheim skeleton: model skeleton motion: (catalog motionNamed: 'CesiumMan walk')) paletteAt: 0.5.
-].
+| folder catalog |
+folder := 'assets' asFileReference.
+catalog := (Rudesheim Scene Builder onManifest: folder / 'manifest.ston') buildInto: folder / 'assets.soil'.
+catalog graphicsModelNames. "#('CesiumMan')"
+catalog motionNames. "#('CesiumMan walk')"
 ```
+
+### VMD motions
+
+A VMD motion names the model it moves with `modelPath` (needs the `pmx` group to read that model):
+
+```smalltalk
+ManifestMotionEntrySceneRudesheim {
+	#name : 'dance',
+	#path : 'dance.vmd',
+	#modelPath : 'model.pmx',
+	#license : '...'
+}
+```
+
+Inverse kinematics and appended (付与) transforms are solved while importing and baked into the motion, so playback needs neither. Bones that physics drives get the inverse kinematics result; a physics simulation at run time replaces it. Local append is rejected; camera and light keys, external parents and fixed or local bone axes are not read.
+
+## Drawing: reading a database
+
+The `core` group is enough. Read what is drawn inside `readDo:`; parts of a model stored as shared objects are loaded when first touched, so touch them there.
+
+```smalltalk
+| model motion pose |
+(Rudesheim Scene Store onPath: 'assets/assets.soil' asFileReference) readDo: [ :catalog |
+	model := (catalog graphicsModelNamed: 'CesiumMan') yourself.
+	motion := (catalog motionNamed: 'CesiumMan walk') yourself.
+	pose := Rudesheim Scene Pose skeleton: model skeleton yourself motion: motion.
+	model textures.
+	pose paletteAt: 0 ].
+```
+
+Once, when setting up the GPU buffers. Every column is a `ByteArray` to upload as it is:
+
+```smalltalk
+| vertices |
+vertices := model vertices.
+vertices positions. "float32 x 3 per vertex"
+vertices normals. "float32 x 3"
+vertices textureCoordinates. "float32 x 2"
+vertices jointIndices. "uint16 x 4"
+vertices jointWeights. "float32 x 4"
+model indices. "uint32, three per triangle"
+model materials do: [ :material |
+	material indexStart. "first index of the range to draw"
+	material indexCount.
+	material diffuse. "RGBA"
+	material baseTextures do: [ :texture | "empty or one element"
+		texture extent.
+		texture pixels ] ]. "RGBA8"
+```
+
+Every frame:
+
+```smalltalk
+| palette weights |
+palette := pose paletteAt: seconds. "float32 3 x 4 rows, one matrix per joint of model skeleton"
+weights := motion morphWeightsAt: seconds. "morph name -> weight, for the morphs of model morphs"
+```
+
+`paletteAt:` moves the joints only; applying the morph weights to the vertices is left to the renderer.
 
 The database is generated from the source files and is rebuilt as a whole. Do not commit it.

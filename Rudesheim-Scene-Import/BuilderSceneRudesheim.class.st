@@ -14,29 +14,34 @@ Class {
 
 { #category : 'defaults' }
 BuilderSceneRudesheim >> defaultManifest [
-	^ self error: 'manifest is not set'.
+	^ self
+		error:	'manifest is not set'.
 ]
 
 { #category : 'accessing' }
 BuilderSceneRudesheim >> manifest [
-	^ manifest ifNil: [ manifest := self defaultManifest ].
-]
-
-{ #category : 'accessing' }
-BuilderSceneRudesheim >> manifest: aFileReference [
-	manifest := aFileReference.
+	^ manifest
+		ifNil:
+		[
+			manifest := self defaultManifest.
+		].
 ]
 
 { #category : 'instance creation' }
 BuilderSceneRudesheim class >> onManifest: aFileReference [
 	^ self new
-		manifest: aFileReference;
+		setManifest:	aFileReference;
 		yourself.
 ]
 
 { #category : 'accessing' }
 BuilderSceneRudesheim >> entries [
-	^ self manifest readStreamDo: [ :stream | STON fromStream: stream ].
+	^ self manifest
+		readStreamDo:
+		[ :stream |
+			STON
+				fromStream:	stream.
+		].
 ]
 
 { #category : 'building' }
@@ -45,17 +50,33 @@ BuilderSceneRudesheim >> graphicsModelFor: aManifestEntrySceneRudesheim [
 		file
 		sourceModel
 		graphicsModel
+		sceneNamespace
 	|
 
-	file := self manifest parent resolveString: aManifestEntrySceneRudesheim path.
-	sourceModel := (ReaderSceneRudesheim for: file) read: file entry: aManifestEntrySceneRudesheim.
+	sceneNamespace := Rudesheim Scene.
+
+	file :=
+		self manifest parent
+			resolveString:	aManifestEntrySceneRudesheim path.
+
+	sourceModel :=
+	(
+		sceneNamespace Reader
+			for:	file
+	)
+		read:	file
+		entry:	aManifestEntrySceneRudesheim.
+
 	sourceModel
-		name: aManifestEntrySceneRudesheim name;
-		license: aManifestEntrySceneRudesheim license;
-		source: aManifestEntrySceneRudesheim path;
-		contentHash: (self contentHashOf: file).
-	graphicsModel := ConverterSceneRudesheim convert: sourceModel.
-	ValidatorSceneRudesheim validate: graphicsModel.
+		setDescriptionBy:	aManifestEntrySceneRudesheim
+		file:	file.
+
+	graphicsModel :=
+		sceneNamespace Converter
+			convert:	sourceModel.
+
+	sceneNamespace Validator
+		validate:	graphicsModel.
 
 	^ graphicsModel.
 ]
@@ -65,27 +86,51 @@ BuilderSceneRudesheim >> buildInto: aFileReference [
 	|
 		catalog
 		building
+		sceneNamespace
 	|
 
-	catalog := CatalogSceneRudesheim new.
-	self entries do: [ :each | each addTo: catalog from: self ].
-	building := aFileReference parent / (aFileReference basename , '.building').
+	sceneNamespace := Rudesheim Scene.
+	catalog := sceneNamespace Catalog new.
+
+	self entries
+		do:
+		[ :each |
+			each
+				addTo:	catalog
+				from:	self.
+		].
+
+	building := aFileReference parent / ( aFileReference basename , '.building' ).
 	building ensureDeleteAll.
-	(StoreSceneRudesheim onPath: building) write: catalog.
+
+	(
+		sceneNamespace Store
+			onPath:	building
+	)
+		write:	catalog.
+
 	aFileReference ensureDeleteAll.
-	building renameTo: aFileReference basename.
+
+	building
+		renameTo:	aFileReference basename.
 
 	^ catalog.
 ]
 
 { #category : 'building' }
-BuilderSceneRudesheim >> contentHashOf: aFileReference [
-	^ self class contentHashOf: aFileReference.
-]
-
-{ #category : 'building' }
 BuilderSceneRudesheim class >> contentHashOf: aFileReference [
-	^ (SHA256 hashMessage: (aFileReference binaryReadStreamDo: [ :stream | stream upToEnd ])) hex.
+	^
+	(
+		SHA256
+			hashMessage:
+			(
+				aFileReference
+					binaryReadStreamDo:
+					[ :stream |
+						stream upToEnd.
+					]
+			)
+	) hex.
 ]
 
 { #category : 'building' }
@@ -93,17 +138,33 @@ BuilderSceneRudesheim >> motionFor: aManifestMotionEntrySceneRudesheim [
 	|
 		file
 		sourceMotion
+		sceneNamespace
 	|
 
-	file := self manifest parent resolveString: aManifestMotionEntrySceneRudesheim path.
-	sourceMotion := (ReaderSceneRudesheim for: file) readMotion: file entry: aManifestMotionEntrySceneRudesheim.
-	sourceMotion
-		name: aManifestMotionEntrySceneRudesheim name;
-		license: aManifestMotionEntrySceneRudesheim license;
-		source: aManifestMotionEntrySceneRudesheim path;
-		contentHash: (self contentHashOf: file);
-		frameRate: aManifestMotionEntrySceneRudesheim frameRate;
-		isLooping: aManifestMotionEntrySceneRudesheim isLooping.
+	sceneNamespace := Rudesheim Scene.
 
-	^ MotionConverterSceneRudesheim convert: sourceMotion.
+	file :=
+		self manifest parent
+			resolveString:	aManifestMotionEntrySceneRudesheim path.
+
+	sourceMotion :=
+	(
+		sceneNamespace Reader
+			for:	file
+	)
+		folder:	self manifest parent;
+		readMotion:	file
+		entry:	aManifestMotionEntrySceneRudesheim.
+
+	sourceMotion
+		setDescriptionBy:	aManifestMotionEntrySceneRudesheim
+		file:	file.
+
+	^ sceneNamespace MotionConverter
+		convert:	sourceMotion.
+]
+
+{ #category : 'initialization' }
+BuilderSceneRudesheim >> setManifest: aFileReference [
+	manifest := aFileReference.
 ]

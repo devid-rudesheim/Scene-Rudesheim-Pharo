@@ -17,8 +17,26 @@ RotationPathSceneGltfRudesheim class >> defaultValue [
 ]
 
 { #category : 'sampling' }
-RotationPathSceneGltfRudesheim class >> interpolate: aValueArray to: aTargetValueArray by: aFractionNumber [
-	^ ((QuaternionSceneRudesheim normalized: aValueArray)
-		interpolatedTo: (QuaternionSceneRudesheim normalized: aTargetValueArray)
-		by: aFractionNumber) asArray.
+RotationPathSceneGltfRudesheim class >> interpolate: aValueArray
+to: aTargetValueArray
+by: aFractionNumber [
+	|
+		quaternionClass
+	|
+
+	quaternionClass := Rudesheim Scene Quaternion.
+
+	^
+	(
+		(
+			quaternionClass
+				normalized:	aValueArray
+		)
+			interpolatedTo:
+			(
+				quaternionClass
+					normalized:	aTargetValueArray
+			)
+			by:	aFractionNumber
+	) asArray.
 ]

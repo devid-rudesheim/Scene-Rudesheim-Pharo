@@ -27,17 +27,16 @@ Class {
 
 { #category : 'defaults' }
 BodiesPhysicsSceneRudesheim >> defaultNames [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> names [
-	^ names ifNil: [ names := self defaultNames ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> names: anArray [
-	names := anArray.
+	^ names
+		ifNil:
+		[
+			names := self defaultNames.
+		].
 ]
 
 { #category : 'defaults' }
@@ -47,12 +46,11 @@ BodiesPhysicsSceneRudesheim >> defaultBones [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> bones [
-	^ bones ifNil: [ bones := self defaultBones ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> bones: aByteArray [
-	bones := aByteArray.
+	^ bones
+		ifNil:
+		[
+			bones := self defaultBones.
+		].
 ]
 
 { #category : 'defaults' }
@@ -62,12 +60,11 @@ BodiesPhysicsSceneRudesheim >> defaultGroups [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> groups [
-	^ groups ifNil: [ groups := self defaultGroups ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> groups: aByteArray [
-	groups := aByteArray.
+	^ groups
+		ifNil:
+		[
+			groups := self defaultGroups.
+		].
 ]
 
 { #category : 'defaults' }
@@ -77,12 +74,11 @@ BodiesPhysicsSceneRudesheim >> defaultMasks [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> masks [
-	^ masks ifNil: [ masks := self defaultMasks ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> masks: aByteArray [
-	masks := aByteArray.
+	^ masks
+		ifNil:
+		[
+			masks := self defaultMasks.
+		].
 ]
 
 { #category : 'defaults' }
@@ -92,12 +88,11 @@ BodiesPhysicsSceneRudesheim >> defaultShapes [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> shapes [
-	^ shapes ifNil: [ shapes := self defaultShapes ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> shapes: aByteArray [
-	shapes := aByteArray.
+	^ shapes
+		ifNil:
+		[
+			shapes := self defaultShapes.
+		].
 ]
 
 { #category : 'defaults' }
@@ -107,12 +102,11 @@ BodiesPhysicsSceneRudesheim >> defaultSizes [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> sizes [
-	^ sizes ifNil: [ sizes := self defaultSizes ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> sizes: aByteArray [
-	sizes := aByteArray.
+	^ sizes
+		ifNil:
+		[
+			sizes := self defaultSizes.
+		].
 ]
 
 { #category : 'defaults' }
@@ -122,12 +116,11 @@ BodiesPhysicsSceneRudesheim >> defaultPositions [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> positions [
-	^ positions ifNil: [ positions := self defaultPositions ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> positions: aByteArray [
-	positions := aByteArray.
+	^ positions
+		ifNil:
+		[
+			positions := self defaultPositions.
+		].
 ]
 
 { #category : 'defaults' }
@@ -137,12 +130,11 @@ BodiesPhysicsSceneRudesheim >> defaultRotations [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> rotations [
-	^ rotations ifNil: [ rotations := self defaultRotations ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> rotations: aByteArray [
-	rotations := aByteArray.
+	^ rotations
+		ifNil:
+		[
+			rotations := self defaultRotations.
+		].
 ]
 
 { #category : 'defaults' }
@@ -152,12 +144,11 @@ BodiesPhysicsSceneRudesheim >> defaultMasses [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> masses [
-	^ masses ifNil: [ masses := self defaultMasses ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> masses: aByteArray [
-	masses := aByteArray.
+	^ masses
+		ifNil:
+		[
+			masses := self defaultMasses.
+		].
 ]
 
 { #category : 'defaults' }
@@ -167,12 +158,11 @@ BodiesPhysicsSceneRudesheim >> defaultLinearDampings [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> linearDampings [
-	^ linearDampings ifNil: [ linearDampings := self defaultLinearDampings ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> linearDampings: aByteArray [
-	linearDampings := aByteArray.
+	^ linearDampings
+		ifNil:
+		[
+			linearDampings := self defaultLinearDampings.
+		].
 ]
 
 { #category : 'defaults' }
@@ -182,12 +172,11 @@ BodiesPhysicsSceneRudesheim >> defaultAngularDampings [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> angularDampings [
-	^ angularDampings ifNil: [ angularDampings := self defaultAngularDampings ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> angularDampings: aByteArray [
-	angularDampings := aByteArray.
+	^ angularDampings
+		ifNil:
+		[
+			angularDampings := self defaultAngularDampings.
+		].
 ]
 
 { #category : 'defaults' }
@@ -197,12 +186,11 @@ BodiesPhysicsSceneRudesheim >> defaultRestitutions [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> restitutions [
-	^ restitutions ifNil: [ restitutions := self defaultRestitutions ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> restitutions: aByteArray [
-	restitutions := aByteArray.
+	^ restitutions
+		ifNil:
+		[
+			restitutions := self defaultRestitutions.
+		].
 ]
 
 { #category : 'defaults' }
@@ -212,12 +200,11 @@ BodiesPhysicsSceneRudesheim >> defaultFrictions [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> frictions [
-	^ frictions ifNil: [ frictions := self defaultFrictions ].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> frictions: aByteArray [
-	frictions := aByteArray.
+	^ frictions
+		ifNil:
+		[
+			frictions := self defaultFrictions.
+		].
 ]
 
 { #category : 'defaults' }
@@ -227,10 +214,83 @@ BodiesPhysicsSceneRudesheim >> defaultModes [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> modes [
-	^ modes ifNil: [ modes := self defaultModes ].
+	^ modes
+		ifNil:
+		[
+			modes := self defaultModes.
+		].
 ]
 
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> modes: aByteArray [
-	modes := aByteArray.
+{ #category : 'instance creation' }
+BodiesPhysicsSceneRudesheim class >> count: aCountInteger [
+	^ self new
+		setCount:	aCountInteger;
+		yourself.
+]
+
+{ #category : 'initialization' }
+BodiesPhysicsSceneRudesheim >> setCount: aCountInteger [
+	|
+		wordBytes
+		vectorBytes
+	|
+
+	wordBytes := aCountInteger * 4.
+	vectorBytes := aCountInteger * 12.
+
+	names :=
+		Array
+			new:	aCountInteger.
+
+	bones :=
+		ByteArray
+			new:	wordBytes.
+
+	groups :=
+		ByteArray
+			new:	aCountInteger.
+
+	masks :=
+		ByteArray
+			new:	aCountInteger * 2.
+
+	shapes :=
+		ByteArray
+			new:	aCountInteger.
+
+	sizes :=
+		ByteArray
+			new:	vectorBytes.
+
+	positions :=
+		ByteArray
+			new:	vectorBytes.
+
+	rotations :=
+		ByteArray
+			new:	aCountInteger * 16.
+
+	masses :=
+		ByteArray
+			new:	wordBytes.
+
+	linearDampings :=
+		ByteArray
+			new:	wordBytes.
+
+	angularDampings :=
+		ByteArray
+			new:	wordBytes.
+
+	restitutions :=
+		ByteArray
+			new:	wordBytes.
+
+	frictions :=
+		ByteArray
+			new:	wordBytes.
+
+	modes :=
+		ByteArray
+			new:	aCountInteger.
 ]

@@ -12,8 +12,10 @@ SourcePartJointIndexAttributeSceneRudesheim class >> read: aSourcePartSceneRudes
 ]
 
 { #category : 'writing' }
-SourcePartJointIndexAttributeSceneRudesheim class >> write: aByteArray to: aSourcePartSceneRudesheim [
-	aSourcePartSceneRudesheim jointIndices: aByteArray.
+SourcePartJointIndexAttributeSceneRudesheim class >> write: aByteArray
+to: aSourcePartSceneRudesheim [
+	aSourcePartSceneRudesheim
+		jointIndices:	aByteArray.
 ]
 
 { #category : 'converting' }

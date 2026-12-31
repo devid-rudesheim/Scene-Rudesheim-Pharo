@@ -1,4 +1,5 @@
 "
+edgeScales: float32 per vertex, the factor on the edge width of the material; empty when the source has none.
 One ByteArray per attribute. Right handed Y up, metres, texture origin at the top left.
 "
 Class {
@@ -10,7 +11,9 @@ Class {
 		'normals',
 		'textureCoordinates',
 		'jointIndices',
-		'jointWeights'
+		'jointWeights',
+		'edgeScales',
+		'sphericalDeform'
 	],
 	#category : 'Rudesheim-Scene-Assets',
 	#package : 'Rudesheim-Scene',
@@ -24,12 +27,11 @@ VerticesSceneRudesheim >> defaultCount [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> count [
-	^ count ifNil: [ count := self defaultCount ].
-]
-
-{ #category : 'accessing' }
-VerticesSceneRudesheim >> count: anInteger [
-	count := anInteger.
+	^ count
+		ifNil:
+		[
+			count := self defaultCount.
+		].
 ]
 
 { #category : 'defaults' }
@@ -39,7 +41,11 @@ VerticesSceneRudesheim >> defaultPositions [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> positions [
-	^ positions ifNil: [ positions := self defaultPositions ].
+	^ positions
+		ifNil:
+		[
+			positions := self defaultPositions.
+		].
 ]
 
 { #category : 'accessing' }
@@ -54,7 +60,11 @@ VerticesSceneRudesheim >> defaultNormals [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> normals [
-	^ normals ifNil: [ normals := self defaultNormals ].
+	^ normals
+		ifNil:
+		[
+			normals := self defaultNormals.
+		].
 ]
 
 { #category : 'accessing' }
@@ -69,7 +79,11 @@ VerticesSceneRudesheim >> defaultTextureCoordinates [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> textureCoordinates [
-	^ textureCoordinates ifNil: [ textureCoordinates := self defaultTextureCoordinates ].
+	^ textureCoordinates
+		ifNil:
+		[
+			textureCoordinates := self defaultTextureCoordinates.
+		].
 ]
 
 { #category : 'accessing' }
@@ -84,7 +98,11 @@ VerticesSceneRudesheim >> defaultJointIndices [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> jointIndices [
-	^ jointIndices ifNil: [ jointIndices := self defaultJointIndices ].
+	^ jointIndices
+		ifNil:
+		[
+			jointIndices := self defaultJointIndices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -99,10 +117,62 @@ VerticesSceneRudesheim >> defaultJointWeights [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> jointWeights [
-	^ jointWeights ifNil: [ jointWeights := self defaultJointWeights ].
+	^ jointWeights
+		ifNil:
+		[
+			jointWeights := self defaultJointWeights.
+		].
 ]
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> jointWeights: aByteArray [
 	jointWeights := aByteArray.
+]
+
+{ #category : 'defaults' }
+VerticesSceneRudesheim >> defaultEdgeScales [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+VerticesSceneRudesheim >> edgeScales [
+	^ edgeScales
+		ifNil:
+		[
+			edgeScales := self defaultEdgeScales.
+		].
+]
+
+{ #category : 'defaults' }
+VerticesSceneRudesheim >> defaultSphericalDeform [
+	^ Rudesheim Scene SphericalDeform new.
+]
+
+{ #category : 'accessing' }
+VerticesSceneRudesheim >> sphericalDeform [
+	^ sphericalDeform
+		ifNil:
+		[
+			sphericalDeform := self defaultSphericalDeform.
+		].
+]
+
+{ #category : 'instance creation' }
+VerticesSceneRudesheim class >> count: aCountInteger
+edgeScales: aByteArray
+sphericalDeform: aSphericalDeformSceneRudesheim [
+	^ self new
+		setCount:	aCountInteger
+		edgeScales:	aByteArray
+		sphericalDeform:	aSphericalDeformSceneRudesheim;
+		yourself.
+]
+
+{ #category : 'initialization' }
+VerticesSceneRudesheim >> setCount: aCountInteger
+edgeScales: aByteArray
+sphericalDeform: aSphericalDeformSceneRudesheim [
+	count := aCountInteger.
+	edgeScales := aByteArray.
+	sphericalDeform := aSphericalDeformSceneRudesheim.
 ]

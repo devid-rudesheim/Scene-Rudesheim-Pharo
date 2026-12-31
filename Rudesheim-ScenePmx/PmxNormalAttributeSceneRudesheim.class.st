@@ -8,5 +8,7 @@ Class {
 
 { #category : 'reading' }
 PmxNormalAttributeSceneRudesheim class >> read: aMikuSurfModel [
-	^ self unmirrored: aMikuSurfModel vertexData offset: 12.
+	^ self
+		unmirrored:	aMikuSurfModel vertexData
+		offset:	12.
 ]

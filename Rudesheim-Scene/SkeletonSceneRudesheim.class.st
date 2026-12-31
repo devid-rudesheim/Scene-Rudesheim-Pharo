@@ -19,12 +19,16 @@ Class {
 
 { #category : 'defaults' }
 SkeletonSceneRudesheim >> defaultNames [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 SkeletonSceneRudesheim >> names [
-	^ names ifNil: [ names := self defaultNames ].
+	^ names
+		ifNil:
+		[
+			names := self defaultNames.
+		].
 ]
 
 { #category : 'accessing' }
@@ -39,7 +43,11 @@ SkeletonSceneRudesheim >> defaultParents [
 
 { #category : 'accessing' }
 SkeletonSceneRudesheim >> parents [
-	^ parents ifNil: [ parents := self defaultParents ].
+	^ parents
+		ifNil:
+		[
+			parents := self defaultParents.
+		].
 ]
 
 { #category : 'accessing' }
@@ -54,7 +62,11 @@ SkeletonSceneRudesheim >> defaultHeads [
 
 { #category : 'accessing' }
 SkeletonSceneRudesheim >> heads [
-	^ heads ifNil: [ heads := self defaultHeads ].
+	^ heads
+		ifNil:
+		[
+			heads := self defaultHeads.
+		].
 ]
 
 { #category : 'accessing' }
@@ -69,7 +81,11 @@ SkeletonSceneRudesheim >> defaultRotations [
 
 { #category : 'accessing' }
 SkeletonSceneRudesheim >> rotations [
-	^ rotations ifNil: [ rotations := self defaultRotations ].
+	^ rotations
+		ifNil:
+		[
+			rotations := self defaultRotations.
+		].
 ]
 
 { #category : 'accessing' }
@@ -84,7 +100,11 @@ SkeletonSceneRudesheim >> defaultJointSlots [
 
 { #category : 'accessing' }
 SkeletonSceneRudesheim >> jointSlots [
-	^ jointSlots ifNil: [ jointSlots := self defaultJointSlots ].
+	^ jointSlots
+		ifNil:
+		[
+			jointSlots := self defaultJointSlots.
+		].
 ]
 
 { #category : 'accessing' }
@@ -99,7 +119,11 @@ SkeletonSceneRudesheim >> defaultInverseBindMatrices [
 
 { #category : 'accessing' }
 SkeletonSceneRudesheim >> inverseBindMatrices [
-	^ inverseBindMatrices ifNil: [ inverseBindMatrices := self defaultInverseBindMatrices ].
+	^ inverseBindMatrices
+		ifNil:
+		[
+			inverseBindMatrices := self defaultInverseBindMatrices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -123,8 +147,16 @@ SkeletonSceneRudesheim >> indexOfBoneNamed: aString [
 		index
 	|
 
-	index := self names indexOf: aString.
-	0 < index ifTrue: [ ^ index - 1 ].
+	index :=
+		self names
+			indexOf:	aString.
 
-	NotFound signalFor: aString.
+	0 < index
+		ifTrue:
+		[
+			^ index - 1.
+		].
+
+	NotFound
+		signalFor:	aString.
 ]

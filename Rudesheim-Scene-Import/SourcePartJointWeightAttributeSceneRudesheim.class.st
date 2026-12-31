@@ -12,11 +12,14 @@ SourcePartJointWeightAttributeSceneRudesheim class >> read: aSourcePartSceneRude
 ]
 
 { #category : 'writing' }
-SourcePartJointWeightAttributeSceneRudesheim class >> write: aByteArray to: aSourcePartSceneRudesheim [
-	aSourcePartSceneRudesheim jointWeights: aByteArray.
+SourcePartJointWeightAttributeSceneRudesheim class >> write: aByteArray
+to: aSourcePartSceneRudesheim [
+	aSourcePartSceneRudesheim
+		jointWeights:	aByteArray.
 ]
 
 { #category : 'converting' }
 SourcePartJointWeightAttributeSceneRudesheim class >> convertedBy: aGeometryConverterSceneRudesheim [
-	^ aGeometryConverterSceneRudesheim attributeOf: JointWeightAttributeSceneRudesheim.
+	^ aGeometryConverterSceneRudesheim
+		attributeOf:	Rudesheim Scene Attribute JointWeight.
 ]

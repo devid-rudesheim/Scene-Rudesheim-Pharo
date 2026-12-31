@@ -12,30 +12,22 @@ Class {
 { #category : 'converting' }
 ConverterSceneRudesheim class >> convert: aSourceModelSceneRudesheim [
 	|
-		geometry
-		physics
+		sceneNamespace
 	|
 
-	geometry := GeometryConverterSceneRudesheim on: aSourceModelSceneRudesheim.
-	physics := PhysicsConverterSceneRudesheim on: aSourceModelSceneRudesheim convention.
+	sceneNamespace := Rudesheim Scene.
+	aSourceModelSceneRudesheim bindUnweightedParts.
 
-	^ GraphicsModelSceneRudesheim new
-		name: aSourceModelSceneRudesheim name;
-		source: aSourceModelSceneRudesheim source;
-		license: aSourceModelSceneRudesheim license;
-		contentHash: aSourceModelSceneRudesheim contentHash;
-		vertices: geometry vertices;
-		indices: geometry indices;
-		materials: geometry materials;
-		morphs: geometry morphs;
-		skeleton:
+	^ sceneNamespace GraphicsModel
+		fromSourceModel:	aSourceModelSceneRudesheim
+		geometry:
 		(
-			SkeletonConverterSceneRudesheim new
-				sourceModel: aSourceModelSceneRudesheim;
-				slotsByBone: geometry slotsByBone;
-				skeleton
-		);
-		bodies: (physics bodies: aSourceModelSceneRudesheim bodies);
-		joints: (physics joints: aSourceModelSceneRudesheim joints);
-		yourself.
+			sceneNamespace GeometryConverter
+				on:	aSourceModelSceneRudesheim
+		)
+		physics:
+		(
+			sceneNamespace PhysicsConverter
+				on:	aSourceModelSceneRudesheim convention
+		).
 ]
