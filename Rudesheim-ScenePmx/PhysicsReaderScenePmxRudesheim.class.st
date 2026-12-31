@@ -94,17 +94,23 @@ PhysicsReaderScenePmxRudesheim >> nextQuaternion [
 
 	about :=
 	[ :axis :angle |
+		|
+			half
+		|
+
+		half := angle / 2.
+
 		Rudesheim Scene Quaternion
 			normalized:
 			(
 				axis
 					collect:
 					[ :each |
-						each * ( angle / 2 ) sin.
+						each * half sin.
 					]
 			) ,
 			{
-				( angle / 2 ) cos
+				half cos
 			}.
 	].
 
@@ -154,14 +160,22 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 		to:	count - 1
 		do:
 		[ :index |
+			|
+				row
+				offset
+			|
+
+			row := index + 1.
+			offset := index * 4.
+
 			bodies names
-				at:	index + 1
+				at:	row
 				put:	self bytes nextText.
 
 			self bytes nextText.
 
 			bodies bones
-				signedLongAt:	index * 4 + 1
+				signedLongAt:	offset + 1
 				put:
 				(
 					self bytes
@@ -169,7 +183,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 				).
 
 			bodies groups
-				at:	index + 1
+				at:	row
 				put:
 				(
 					self bytes
@@ -185,7 +199,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 				).
 
 			bodies shapes
-				at:	index + 1
+				at:	row
 				put:
 				(
 					self bytes
@@ -223,12 +237,12 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 				do:
 				[ :each |
 					each
-						float32AtOffset:	index * 4
+						float32AtOffset:	offset
 						put:	self bytes nextFloat.
 				].
 
 			bodies modes
-				at:	index + 1
+				at:	row
 				put:
 				(
 					self bytes
@@ -263,14 +277,20 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 		to:	count - 1
 		do:
 		[ :index |
+			|
+				row
+			|
+
+			row := index + 1.
+
 			joints names
-				at:	index + 1
+				at:	row
 				put:	self bytes nextText.
 
 			self bytes nextText.
 
 			joints types
-				at:	index + 1
+				at:	row
 				put:
 				(
 					self bytes

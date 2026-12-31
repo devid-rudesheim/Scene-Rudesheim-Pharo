@@ -220,6 +220,14 @@ JointsPhysicsSceneRudesheim class >> count: aCountInteger [
 
 { #category : 'initialization' }
 JointsPhysicsSceneRudesheim >> setCount: aCountInteger [
+	|
+		wordBytes
+		vectorBytes
+	|
+
+	wordBytes := aCountInteger * 4.
+	vectorBytes := aCountInteger * 12.
+
 	names :=
 		Array
 			new:	aCountInteger.
@@ -230,15 +238,15 @@ JointsPhysicsSceneRudesheim >> setCount: aCountInteger [
 
 	bodiesA :=
 		ByteArray
-			new:	aCountInteger * 4.
+			new:	wordBytes.
 
 	bodiesB :=
 		ByteArray
-			new:	aCountInteger * 4.
+			new:	wordBytes.
 
 	positions :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectorBytes.
 
 	rotations :=
 		ByteArray
@@ -246,25 +254,25 @@ JointsPhysicsSceneRudesheim >> setCount: aCountInteger [
 
 	translationLower :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectorBytes.
 
 	translationUpper :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectorBytes.
 
 	rotationLower :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectorBytes.
 
 	rotationUpper :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectorBytes.
 
 	translationSprings :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectorBytes.
 
 	rotationSprings :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectorBytes.
 ]

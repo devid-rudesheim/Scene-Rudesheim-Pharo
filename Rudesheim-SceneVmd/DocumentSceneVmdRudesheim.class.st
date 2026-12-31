@@ -118,11 +118,13 @@ DocumentSceneVmdRudesheim class >> on: aByteArray [
 DocumentSceneVmdRudesheim >> next: aCountInteger [
 	|
 		start
+		end
 	|
 
 	start := self position.
+	end := start + aCountInteger.
 
-	self bytes size < ( start + aCountInteger )
+	self bytes size < end
 		ifTrue:
 		[
 			Error
@@ -130,11 +132,11 @@ DocumentSceneVmdRudesheim >> next: aCountInteger [
 		].
 
 	self
-		position:	start + aCountInteger.
+		position:	end.
 
 	^ self bytes
 		copyFrom:	start + 1
-		to:	start + aCountInteger.
+		to:	end.
 ]
 
 { #category : 'reading' }

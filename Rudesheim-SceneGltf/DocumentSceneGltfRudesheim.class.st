@@ -526,7 +526,8 @@ DocumentSceneGltfRudesheim >> valuesOfAccessor: anInteger [
 DocumentSceneGltfRudesheim >> setFromFile: aFileReference [
 	|
 		bytes
-		jsonSize
+		jsonEnd
+		chunkSize
 	|
 
 	file := aFileReference.
@@ -551,9 +552,12 @@ DocumentSceneGltfRudesheim >> setFromFile: aFileReference [
 			^ self.
 		].
 
-	jsonSize :=
-		bytes
-			unsignedLongAt:	13.
+	jsonEnd :=
+		20 +
+		(
+			bytes
+				unsignedLongAt:	13
+		).
 
 	json :=
 		self
@@ -561,20 +565,19 @@ DocumentSceneGltfRudesheim >> setFromFile: aFileReference [
 			(
 				bytes
 					copyFrom:	21
-					to:	20 + jsonSize
+					to:	jsonEnd
 			).
 
-	20 + jsonSize < bytes size
+	jsonEnd < bytes size
 		ifTrue:
 		[
+			chunkSize :=
+				bytes
+					unsignedLongAt:	jsonEnd + 1.
+
 			binaryChunk :=
 				bytes
-					copyFrom:	29 + jsonSize
-					to:
-						28 + jsonSize +
-						(
-							bytes
-								unsignedLongAt:	21 + jsonSize
-						).
+					copyFrom:	jsonEnd + 9
+					to:	jsonEnd + 8 + chunkSize.
 		].
 ]

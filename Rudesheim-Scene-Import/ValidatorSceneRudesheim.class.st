@@ -111,9 +111,15 @@ ValidatorSceneRudesheim class >> checkJoints: aGraphicsModelSceneRudesheim [
 				to:	3
 				do:
 				[ :each |
+					|
+						slot
+					|
+
+					slot := vertex * 4 + each.
+
 					(
 						vertices jointIndices
-							unsignedShortAt:	( vertex * 4 + each ) * 2 + 1
+							unsignedShortAt:	slot * 2 + 1
 					) < jointCount
 						ifFalse:
 						[
@@ -125,7 +131,7 @@ ValidatorSceneRudesheim class >> checkJoints: aGraphicsModelSceneRudesheim [
 						total +
 						(
 							vertices jointWeights
-								float32AtOffset:	( vertex * 4 + each ) * 4
+								float32AtOffset:	slot * 4
 						).
 				].
 

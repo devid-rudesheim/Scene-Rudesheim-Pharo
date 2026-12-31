@@ -195,22 +195,28 @@ MotionConverterSceneRudesheim >> differencesAt: aSecondsNumber [
 			-1 < parent
 				ifTrue:
 				[
+					|
+						row
+					|
+
+					row := parent + 1.
+
 					above :=
 						rotations
-							at:	parent + 1.
+							at:	row.
 
 					position :=
 						position -
 						(
 							worlds
-								at:	parent + 1
+								at:	row
 						) first.
 
 					restPosition :=
 						restPosition -
 						(
 							self rests
-								at:	parent + 1
+								at:	row
 						) first.
 				].
 

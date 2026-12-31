@@ -35,14 +35,20 @@ ShiftJisSceneVmdRudesheim class >> defaultCodes [
 		)
 			collect:
 			[ :each |
+				|
+					start
+				|
+
+				start := each * 4.
+
 				(
 					bytes
-						unsignedShortAt:	each * 4 + 1
+						unsignedShortAt:	start + 1
 						bigEndian:	true
 				) ->
 				(
 					bytes
-						unsignedShortAt:	each * 4 + 3
+						unsignedShortAt:	start + 3
 						bigEndian:	true
 				).
 			]

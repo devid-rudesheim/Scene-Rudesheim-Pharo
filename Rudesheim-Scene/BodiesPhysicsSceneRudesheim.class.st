@@ -230,13 +230,21 @@ BodiesPhysicsSceneRudesheim class >> count: aCountInteger [
 
 { #category : 'initialization' }
 BodiesPhysicsSceneRudesheim >> setCount: aCountInteger [
+	|
+		wordBytes
+		vectorBytes
+	|
+
+	wordBytes := aCountInteger * 4.
+	vectorBytes := aCountInteger * 12.
+
 	names :=
 		Array
 			new:	aCountInteger.
 
 	bones :=
 		ByteArray
-			new:	aCountInteger * 4.
+			new:	wordBytes.
 
 	groups :=
 		ByteArray
@@ -252,11 +260,11 @@ BodiesPhysicsSceneRudesheim >> setCount: aCountInteger [
 
 	sizes :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectorBytes.
 
 	positions :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectorBytes.
 
 	rotations :=
 		ByteArray
@@ -264,23 +272,23 @@ BodiesPhysicsSceneRudesheim >> setCount: aCountInteger [
 
 	masses :=
 		ByteArray
-			new:	aCountInteger * 4.
+			new:	wordBytes.
 
 	linearDampings :=
 		ByteArray
-			new:	aCountInteger * 4.
+			new:	wordBytes.
 
 	angularDampings :=
 		ByteArray
-			new:	aCountInteger * 4.
+			new:	wordBytes.
 
 	restitutions :=
 		ByteArray
-			new:	aCountInteger * 4.
+			new:	wordBytes.
 
 	frictions :=
 		ByteArray
-			new:	aCountInteger * 4.
+			new:	wordBytes.
 
 	modes :=
 		ByteArray

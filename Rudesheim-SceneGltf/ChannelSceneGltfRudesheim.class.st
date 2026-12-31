@@ -133,6 +133,8 @@ in: aDocumentSceneGltfRudesheim [
 ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
 	|
 		next
+		previous
+		start
 		from
 		fraction
 	|
@@ -156,9 +158,11 @@ ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
 			^ self values first.
 		].
 
+	previous := next - 1.
+
 	from :=
 		self values
-			at:	next - 1.
+			at:	previous.
 
 	self isStep
 		ifTrue:
@@ -166,21 +170,17 @@ ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
 			^ from.
 		].
 
+	start :=
+		self times
+			at:	previous.
+
 	fraction :=
-		aSecondsNumber -
-		(
-			self times
-				at:	next - 1
-		) /
+		aSecondsNumber - start /
 		(
 			(
 				self times
 					at:	next
-			) -
-			(
-				self times
-					at:	next - 1
-			)
+			) - start
 		).
 
 	^ self path

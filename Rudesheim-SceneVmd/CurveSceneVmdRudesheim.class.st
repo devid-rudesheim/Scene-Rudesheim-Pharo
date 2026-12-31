@@ -86,10 +86,12 @@ first: aFirstNumber
 second: aSecondNumber [
 	|
 		rest
+		triple
 	|
 
 	rest := 1 - aParameterNumber.
-	^ ( 3 * rest * rest * aParameterNumber * aFirstNumber ) + ( 3 * rest * aParameterNumber * aParameterNumber * aSecondNumber ) + ( aParameterNumber * aParameterNumber * aParameterNumber ).
+	triple := 3 * rest.
+	^ ( triple * rest * aParameterNumber * aFirstNumber ) + ( triple * aParameterNumber * aParameterNumber * aSecondNumber ) + ( aParameterNumber * aParameterNumber * aParameterNumber ).
 ]
 
 { #category : 'evaluating' }
@@ -98,35 +100,42 @@ CurveSceneVmdRudesheim >> valueAt: aFractionNumber [
 	|
 		low
 		high
-		middle
+		halfway
 	|
 
 	low := 0.0.
 	high := 1.0.
 
+	halfway :=
+	[
+		( ( low + high ) ) / 2.
+	].
+
 	20
 		timesRepeat:
 		[
-			middle :=
-			( ( low + high ) ) / 2.
+			|
+				middle
+				isShort
+			|
 
+			middle := halfway value.
+
+			isShort :=
 			(
 				self
 					bezier:	middle
 					first:	self firstX
 					second:	self secondX
-			) < aFractionNumber
+			) < aFractionNumber.
+
+			isShort
 				ifTrue:
 				[
 					low := middle.
 				].
 
-			(
-				self
-					bezier:	middle
-					first:	self firstX
-					second:	self secondX
-			) < aFractionNumber
+			isShort
 				ifFalse:
 				[
 					high := middle.
@@ -134,7 +143,7 @@ CurveSceneVmdRudesheim >> valueAt: aFractionNumber [
 		].
 
 	^ self
-		bezier:	( low + high ) / 2
+		bezier:	halfway value
 		first:	self firstY
 		second:	self secondY.
 ]

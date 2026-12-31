@@ -294,9 +294,16 @@ AffineSceneRudesheim >> checkRigid [
 
 { #category : 'accessing' }
 AffineSceneRudesheim >> row: aRowInteger [
+	|
+		start
+	|
+
+	start :=
+	( ( aRowInteger - 1 ) ) * 4.
+
 	^ self rows
-		copyFrom:	( aRowInteger - 1 ) * 4 + 1
-		to:	( aRowInteger - 1 ) * 4 + 3.
+		copyFrom:	start + 1
+		to:	start + 3.
 ]
 
 { #category : 'accessing' }

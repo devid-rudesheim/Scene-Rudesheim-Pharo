@@ -122,7 +122,10 @@ PmxFileScenePmxRudesheim >> readVertices [
 			|
 				values
 				type
+				row
 			|
+
+			row := index + 1.
 
 			values :=
 				self byteReader
@@ -151,7 +154,7 @@ PmxFileScenePmxRudesheim >> readVertices [
 				ifFalse:
 				[
 					skins
-						at:	index + 1
+						at:	row
 						put:
 						(
 							(
@@ -167,7 +170,7 @@ PmxFileScenePmxRudesheim >> readVertices [
 				ifTrue:
 				[
 					skins
-						at:	index + 1
+						at:	row
 						put:
 						(
 							self

@@ -190,12 +190,18 @@ stride: aStrideInteger [
 				to:	aByteArray size // aStrideInteger - 1
 				do:
 				[ :each |
+					|
+						start
+					|
+
+					start := each * aStrideInteger + aFirstInteger.
+
 					stream
 						nextPutAll:
 						(
 							aByteArray
-								copyFrom:	each * aStrideInteger + aFirstInteger
-								to:	each * aStrideInteger + aFirstInteger + aSizeInteger - 1
+								copyFrom:	start
+								to:	start + aSizeInteger - 1
 						).
 				].
 		].

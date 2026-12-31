@@ -456,6 +456,7 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 		planes
 		best
 		kept
+		slots
 		quaternionClass
 	|
 
@@ -470,11 +471,18 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 
 	target := solver target + 1.
 
-	solver links
+	slots :=
+		solver links
+			collect:
+			[ :each |
+				each bone + 1.
+			].
+
+	slots
 		do:
 		[ :each |
 			self ikRotations
-				at:	each bone + 1
+				at:	each
 				put:	quaternionClass new.
 		].
 
@@ -492,11 +500,11 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 		].
 
 	kept :=
-		solver links
+		slots
 			collect:
 			[ :each |
 				self ikRotations
-					at:	each bone + 1.
+					at:	each.
 			].
 
 	1
@@ -531,12 +539,12 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 			distance < best
 				ifFalse:
 				[
-					solver links
+					slots
 						with:	kept
 						do:
 						[ :each :turn |
 							self ikRotations
-								at:	each bone + 1
+								at:	each
 								put:	turn.
 						].
 
@@ -546,11 +554,11 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 			best := distance.
 
 			kept :=
-				solver links
+				slots
 					collect:
 					[ :each |
 						self ikRotations
-							at:	each bone + 1.
+							at:	each.
 					].
 
 			best < 1.0e-5

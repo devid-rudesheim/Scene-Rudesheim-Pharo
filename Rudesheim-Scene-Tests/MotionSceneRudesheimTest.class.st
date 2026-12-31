@@ -72,16 +72,19 @@ MotionSceneRudesheimTest >> sourceMotion [
 		transforming:
 		[ :seconds |
 			|
+				angle
 				turn
 				root
 			|
+
+			angle := seconds * Float pi / 4.
 
 			turn :=
 				quaternionClass
 					x:	0
 					y:	0
-					z:	( seconds * Float pi / 4 ) sin
-					w:	( seconds * Float pi / 4 ) cos.
+					z:	angle sin
+					w:	angle cos.
 
 			root :=
 				turn
@@ -281,6 +284,7 @@ MotionSceneRudesheimTest >> testPaletteBetweenFramesAndLooping [
 		motion
 		pose
 		half
+		expected
 		sceneNamespace
 	|
 
@@ -297,6 +301,13 @@ MotionSceneRudesheimTest >> testPaletteBetweenFramesAndLooping [
 
 	half := 2 sqrt / 2.
 
+	expected :=
+	{
+		( 1 + half ).
+		half.
+		0
+	}.
+
 	self
 		assertSlot:	0
 		of:
@@ -305,12 +316,7 @@ MotionSceneRudesheimTest >> testPaletteBetweenFramesAndLooping [
 				paletteAt:	0.5
 		)
 		moves:	#( 2 0 0 )
-		to:
-		{
-			( 1 + half ).
-			half.
-			0
-		}.
+		to:	expected.
 
 	self
 		assertSlot:	0
@@ -333,12 +339,7 @@ MotionSceneRudesheimTest >> testPaletteBetweenFramesAndLooping [
 				paletteAt:	1.5
 		)
 		moves:	#( 2 0 0 )
-		to:
-		{
-			( 1 + half ).
-			half.
-			0
-		}.
+		to:	expected.
 
 	self
 		assert:

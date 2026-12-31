@@ -28,18 +28,26 @@ offset: anOffsetInteger [
 		to:	count - 1
 		do:
 		[ :index |
+			|
+				start
+				depth
+			|
+
+			start := index * 12.
+			depth := start + 8.
+
 			bytes
-				replaceFrom:	index * 12 + 1
-				to:	( index + 1 ) * 12
+				replaceFrom:	start + 1
+				to:	start + 12
 				with:	aSourceByteArray
 				startingAt:	index * 36 + anOffsetInteger + 1.
 
 			bytes
-				float32AtOffset:	index * 12 + 8
+				float32AtOffset:	depth
 				put:
 				(
 					bytes
-						float32AtOffset:	index * 12 + 8
+						float32AtOffset:	depth
 				) negated.
 		].
 

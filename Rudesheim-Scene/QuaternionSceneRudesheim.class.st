@@ -92,6 +92,8 @@ QuaternionSceneRudesheim class >> rotationOf: anAffineSceneRudesheim [
 		largest
 		difference
 		sum
+		plus
+		minus
 	|
 
 	diagonal :=
@@ -103,12 +105,15 @@ QuaternionSceneRudesheim class >> rotationOf: anAffineSceneRudesheim [
 					column:	each.
 			].
 
+	plus := 1 + diagonal first.
+	minus := 1 - diagonal first.
+
 	values :=
 	{
-		( 1 + diagonal first - diagonal second - diagonal third ).
-		( 1 - diagonal first + diagonal second - diagonal third ).
-		( 1 - diagonal first - diagonal second + diagonal third ).
-		( 1 + diagonal first + diagonal second + diagonal third )
+		( plus - diagonal second - diagonal third ).
+		( minus + diagonal second - diagonal third ).
+		( minus - diagonal second + diagonal third ).
+		( plus + diagonal second + diagonal third )
 	}.
 
 	largest :=
@@ -380,9 +385,15 @@ by: aFractionNumber [
 QuaternionSceneRudesheim class >> axis: anArray
 angle: anAngleNumber [
 	"the rotation by anAngleNumber radians about a unit axis"
+	|
+		half
+	|
+
+	half := anAngleNumber / 2.
+
 	^ self
-		vector:	anArray * ( anAngleNumber / 2 ) sin
-		w:	( anAngleNumber / 2 ) cos.
+		vector:	anArray * half sin
+		w:	half cos.
 ]
 
 { #category : 'transforming' }
