@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'skeleton',
 		'motion',
-		'tracksByName'
+		'tracksByName',
+		'heads'
 	],
 	#category : 'Rudesheim-Scene-Playback',
 	#package : 'Rudesheim-Scene',
@@ -81,7 +82,7 @@ PoseSceneRudesheim >> collectTracksByName [
 
 { #category : 'accessing' }
 PoseSceneRudesheim >> headOfBone: aBoneInteger [
-	^ BytesSceneRudesheim floats: self skeleton heads at: aBoneInteger size: 3.
+	^ self heads at: aBoneInteger + 1.
 ]
 
 { #category : 'posing' }
@@ -165,4 +166,25 @@ PoseSceneRudesheim >> paletteAt: aSecondsNumber [
 	].
 
 	^ BytesSceneRudesheim bytesOfFloats: palette.
+]
+
+{ #category : 'defaults' }
+PoseSceneRudesheim >> defaultHeads [
+	^ self collectHeads.
+]
+
+{ #category : 'accessing' }
+PoseSceneRudesheim >> heads [
+	^ heads ifNil: [ heads := self defaultHeads ].
+]
+
+{ #category : 'accessing' }
+PoseSceneRudesheim >> heads: anArray [
+	heads := anArray.
+]
+
+{ #category : 'accessing' }
+PoseSceneRudesheim >> collectHeads [
+	"decoded once: every frame reads each head several times"
+	^ (0 to: self skeleton boneCount - 1) asArray collect: [ :each | BytesSceneRudesheim floats: self skeleton heads at: each size: 3 ].
 ]

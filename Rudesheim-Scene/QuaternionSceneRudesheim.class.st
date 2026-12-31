@@ -207,15 +207,29 @@ QuaternionSceneRudesheim >> alignedTo: aReferenceQuaternionSceneRudesheim [
 
 { #category : 'transforming' }
 QuaternionSceneRudesheim >> interpolatedTo: aTargetQuaternionSceneRudesheim by: aFractionNumber [
+	"written by component: this runs for every track of every frame, where speed comes first"
 	|
-		from
-		to
+		other
+		sign
+		nx ny nz nw
+		length
 	|
 
-	from := self asArray.
-	to := (aTargetQuaternionSceneRudesheim alignedTo: self) asArray.
+	other := aTargetQuaternionSceneRudesheim.
+	"q and its negation are the same rotation: take the one on the side of self"
+	sign := 1.
+	(self x * other x) + (self y * other y) + (self z * other z) + (self w * other w) < 0 ifTrue: [ sign := -1 ].
+	nx := (sign * other x) - self x * aFractionNumber + self x.
+	ny := (sign * other y) - self y * aFractionNumber + self y.
+	nz := (sign * other z) - self z * aFractionNumber + self z.
+	nw := (sign * other w) - self w * aFractionNumber + self w.
+	length := ((nx * nx) + (ny * ny) + (nz * nz) + (nw * nw)) sqrt.
 
-	^ self class normalized: to - from * aFractionNumber + from.
+	^ self class
+		x: nx / length
+		y: ny / length
+		z: nz / length
+		w: nw / length.
 ]
 
 { #category : 'instance creation' }
@@ -249,13 +263,19 @@ QuaternionSceneRudesheim >> sphericallyInterpolatedTo: aTargetQuaternionSceneRud
 { #category : 'transforming' }
 QuaternionSceneRudesheim >> rotate: anArray [
 	"v + w t + q x t, where t = 2 q x v"
+	"written by component: this runs for every bone of every frame, where speed comes first"
 	|
-		t
+		tx ty tz
 	|
 
-	t := (self vector crossRudesheim: anArray) * 2.
+	tx := 2 * ((self y * anArray third) - (self z * anArray second)).
+	ty := 2 * ((self z * anArray first) - (self x * anArray third)).
+	tz := 2 * ((self x * anArray second) - (self y * anArray first)).
 
-	^ t * self w + anArray + (self vector crossRudesheim: t).
+	^ {
+		anArray first + (self w * tx) + (self y * tz) - (self z * ty).
+		anArray second + (self w * ty) + (self z * tx) - (self x * tz).
+		anArray third + (self w * tz) + (self x * ty) - (self y * tx) }.
 ]
 
 { #category : 'instance creation' }
