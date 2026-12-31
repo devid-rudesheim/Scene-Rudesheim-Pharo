@@ -88,26 +88,29 @@ EncodedTextureSceneRudesheim >> texture [
 
 { #category : 'converting' }
 EncodedTextureSceneRudesheim >> decodedTexture [
+	^ Rudesheim Scene Texture
+		fromEncodedTexture:	self.
+]
+
+{ #category : 'converting' }
+EncodedTextureSceneRudesheim >> asTextureSceneRudesheim [
+	^ self texture.
+]
+
+{ #category : 'converting' }
+EncodedTextureSceneRudesheim >> rgbaOf: aForm [
 	|
-		form
 		pixels
 		offset
 	|
 
-	form :=
-	(
-		ImageReadWriter
-			formFromStream:	self bytes readStream
-	)
-		asFormOfDepth:	32.
-
 	pixels :=
 		ByteArray
-			new:	form width * form height * 4.
+			new:	aForm width * aForm height * 4.
 
 	offset := 1.
 
-	form bits
+	aForm bits
 		do:
 		[ :each |
 			pixels
@@ -151,15 +154,5 @@ EncodedTextureSceneRudesheim >> decodedTexture [
 			offset := offset + 4.
 		].
 
-	^ Rudesheim Scene Texture new
-		extent:	form extent;
-		pixels:	pixels;
-		isClamped:	self isClamped;
-		isMipmapped:	self isMipmapped;
-		yourself.
-]
-
-{ #category : 'converting' }
-EncodedTextureSceneRudesheim >> asTextureSceneRudesheim [
-	^ self texture.
+	^ pixels.
 ]

@@ -282,3 +282,27 @@ SourceMotionSceneGltfRudesheim >> morphWeightsAt: aSecondsNumber [
 
 	^ weights.
 ]
+
+{ #category : 'instance creation' }
+SourceMotionSceneGltfRudesheim class >> fromReader: aReaderSceneGltfRudesheim
+animation: anAnimationDictionary [
+	^ self new
+		initializeFromReader:	aReaderSceneGltfRudesheim
+		animation:	anAnimationDictionary;
+		yourself.
+]
+
+{ #category : 'initialization' }
+SourceMotionSceneGltfRudesheim >> initializeFromReader: aReaderSceneGltfRudesheim
+animation: anAnimationDictionary [
+	self
+		convention:	aReaderSceneGltfRudesheim convention;
+		bones:	aReaderSceneGltfRudesheim bones;
+		reader:	aReaderSceneGltfRudesheim;
+		channels:
+		(
+			Rudesheim Scene Gltf Channel
+				allOf:	anAnimationDictionary
+				in:	aReaderSceneGltfRudesheim document
+		).
+]

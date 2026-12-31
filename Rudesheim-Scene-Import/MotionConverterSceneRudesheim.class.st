@@ -513,27 +513,6 @@ MotionConverterSceneRudesheim >> morphTracks [
 
 { #category : 'converting' }
 MotionConverterSceneRudesheim >> motion [
-	^ Rudesheim Scene Motion new
-		name:	self sourceMotion name;
-		source:	self sourceMotion source;
-		license:	self sourceMotion license;
-		contentHash:	self sourceMotion contentHash;
-		frameRate:	self sourceMotion frameRate;
-		frameCount:	self times size;
-		isLooping:	self sourceMotion isLooping;
-		boneTracks:
-		(
-			self
-				boneTracks:
-				(
-					self times
-						collect:
-						[ :each |
-							self
-								differencesAt:	each.
-						]
-				)
-		);
-		morphTracks:	self morphTracks;
-		yourself.
+	^ Rudesheim Scene Motion
+		fromConverter:	self.
 ]

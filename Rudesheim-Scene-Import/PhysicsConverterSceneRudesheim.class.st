@@ -227,75 +227,13 @@ factors: aFactorArray [
 { #category : 'converting' }
 PhysicsConverterSceneRudesheim >> bodies: aBodiesPhysicsSceneRudesheim [
 	^ aBodiesPhysicsSceneRudesheim copy
-		sizes:
-		(
-			self
-				vectors:	aBodiesPhysicsSceneRudesheim sizes
-				times:	self convention unit
-		);
-		positions:
-		(
-			self
-				points:	aBodiesPhysicsSceneRudesheim positions
-		);
-		rotations:
-		(
-			self
-				rotations:	aBodiesPhysicsSceneRudesheim rotations
-		);
+		convertBy:	self;
 		yourself.
 ]
 
 { #category : 'converting' }
 PhysicsConverterSceneRudesheim >> joints: aJointsPhysicsSceneRudesheim [
-	|
-		joints
-		unit
-		sign
-		translation
-		rotation
-	|
-
-	joints := aJointsPhysicsSceneRudesheim.
-	unit := self convention unit.
-	sign := self mirrorSign.
-
-	translation :=
-		self
-			limitFrom:	joints translationLower
-			to:	joints translationUpper
-			factors:
-			{
-				unit.
-				unit.
-				( sign * unit )
-			}.
-
-	rotation :=
-		self
-			limitFrom:	joints rotationLower
-			to:	joints rotationUpper
-			factors:
-			{
-				sign.
-				sign.
-				1
-			}.
-
-	^ joints copy
-		positions:
-		(
-			self
-				points:	joints positions
-		);
-		rotations:
-		(
-			self
-				rotations:	joints rotations
-		);
-		translationLower:	translation first;
-		translationUpper:	translation second;
-		rotationLower:	rotation first;
-		rotationUpper:	rotation second;
+	^ aJointsPhysicsSceneRudesheim copy
+		convertBy:	self;
 		yourself.
 ]

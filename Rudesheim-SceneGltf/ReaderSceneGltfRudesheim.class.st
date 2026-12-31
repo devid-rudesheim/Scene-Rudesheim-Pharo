@@ -578,8 +578,6 @@ ReaderSceneGltfRudesheim >> materialOf: aPrimitiveDictionary
 size: aSizeInteger [
 	|
 		definition
-		physical
-		material
 	|
 
 	definition := Dictionary new.
@@ -602,68 +600,10 @@ size: aSizeInteger [
 				) + 1.
 		].
 
-	physical :=
-		definition
-			at:	'pbrMetallicRoughness'
-			ifAbsent:
-			[
-				Dictionary new.
-			].
-
-	material :=
-		Rudesheim Scene Material new
-			name:
-			(
-				definition
-					at:	'name'
-					ifAbsent:
-					[
-						''.
-					]
-			);
-			indexCount:	aSizeInteger;
-			diffuse:
-			(
-				physical
-					at:	'baseColorFactor'
-					ifAbsent:
-					[
-						#( 1 1 1 1 ).
-					]
-			);
-			isDoubleSided:
-			(
-				definition
-					at:	'doubleSided'
-					ifAbsent:
-					[
-						false.
-					]
-			);
-			yourself.
-
-	(
-		physical
-			includesKey:	'baseColorTexture'
-	)
-		ifTrue:
-		[
-			material
-				baseTextures:
-				{
-					self
-						texture:
-						(
-							(
-								physical
-									at:	'baseColorTexture'
-							)
-								at:	'index'
-						)
-				}.
-		].
-
-	^ material.
+	^ Rudesheim Scene Material
+		fromGltfReader:	self
+		definition:	definition
+		indexCount:	aSizeInteger.
 ]
 
 { #category : 'converting' }
@@ -850,11 +790,8 @@ entry: aSourceManifestEntrySceneRudesheim [
 	self
 		open:	aSourceFileReference.
 
-	^ Rudesheim Scene SourceModel new
-		convention:	self convention;
-		parts:	self parts;
-		bones:	self bones;
-		yourself.
+	^ Rudesheim Scene SourceModel
+		fromGltfReader:	self.
 ]
 
 { #category : 'converting' }
@@ -949,10 +886,7 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 	|
 		animations
 		index
-		gltfClass
 	|
-
-	gltfClass := Rudesheim Scene Gltf.
 
 	self
 		open:	aSourceFileReference.
@@ -972,21 +906,13 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 
 	^
 	(
-		gltfClass SourceMotion new
-			convention:	self convention;
-			bones:	self bones;
-			reader:	self;
-			channels:
+		Rudesheim Scene Gltf SourceMotion
+			fromReader:	self
+			animation:
 			(
-				gltfClass Channel
-					allOf:
-					(
-						animations
-							at:	index + 1
-					)
-					in:	self document
-			);
-			yourself
+				animations
+					at:	index + 1
+			)
 	)
 		checkMovesOnlySkeleton;
 		yourself.

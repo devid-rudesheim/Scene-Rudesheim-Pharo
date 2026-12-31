@@ -205,3 +205,12 @@ by: aConventionSceneRudesheim [
 		rotation
 	}.
 ]
+
+{ #category : 'instance creation' }
+SkeletonConverterSceneRudesheim class >> sourceModel: aSourceModelSceneRudesheim
+geometry: aGeometryConverterSceneRudesheim [
+	^ self new
+		sourceModel:	aSourceModelSceneRudesheim;
+		slotsByBone:	aGeometryConverterSceneRudesheim slotsByBone;
+		yourself.
+]

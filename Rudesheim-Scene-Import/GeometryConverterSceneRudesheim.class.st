@@ -405,40 +405,9 @@ GeometryConverterSceneRudesheim class >> texturesOf: anArray [
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> materialOf: aSourceMaterialSceneRudesheim
 from: aFirstIndexInteger [
-	|
-		convention
-	|
-
-	convention := self sourceModel convention.
-
 	^ aSourceMaterialSceneRudesheim copy
-		indexStart:	aSourceMaterialSceneRudesheim indexStart + aFirstIndexInteger;
-		diffuse:
-		(
-			convention
-				color:	aSourceMaterialSceneRudesheim diffuse
-		);
-		edgeColor:
-		(
-			convention
-				color:	aSourceMaterialSceneRudesheim edgeColor
-		);
-		edgeWidth:	aSourceMaterialSceneRudesheim edgeWidth * convention unit;
-		baseTextures:
-		(
-			self
-				texturesOf:	aSourceMaterialSceneRudesheim baseTextures
-		);
-		sphereTextures:
-		(
-			self
-				texturesOf:	aSourceMaterialSceneRudesheim sphereTextures
-		);
-		toonTextures:
-		(
-			self
-				texturesOf:	aSourceMaterialSceneRudesheim toonTextures
-		);
+		convertBy:	self
+		from:	aFirstIndexInteger;
 		yourself.
 ]
 
