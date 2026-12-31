@@ -29,11 +29,6 @@ QuaternionSceneRudesheim >> x [
 		].
 ]
 
-{ #category : 'accessing' }
-QuaternionSceneRudesheim >> x: aNumber [
-	x := aNumber.
-]
-
 { #category : 'defaults' }
 QuaternionSceneRudesheim >> defaultY [
 	^ 0.
@@ -46,11 +41,6 @@ QuaternionSceneRudesheim >> y [
 		[
 			y := self defaultY.
 		].
-]
-
-{ #category : 'accessing' }
-QuaternionSceneRudesheim >> y: aNumber [
-	y := aNumber.
 ]
 
 { #category : 'defaults' }
@@ -67,11 +57,6 @@ QuaternionSceneRudesheim >> z [
 		].
 ]
 
-{ #category : 'accessing' }
-QuaternionSceneRudesheim >> z: aNumber [
-	z := aNumber.
-]
-
 { #category : 'defaults' }
 QuaternionSceneRudesheim >> defaultW [
 	^ 1.
@@ -86,20 +71,15 @@ QuaternionSceneRudesheim >> w [
 		].
 ]
 
-{ #category : 'accessing' }
-QuaternionSceneRudesheim >> w: aNumber [
-	w := aNumber.
-]
-
 { #category : 'instance creation' }
 QuaternionSceneRudesheim class >> x: anXNumber
 y: aYNumber
 z: aZNumber
 w: aWNumber [
 	^ self new
-		x:	anXNumber;
-		y:	aYNumber;
-		z:	aZNumber;
+		setX:	anXNumber
+		y:	aYNumber
+		z:	aZNumber
 		w:	aWNumber;
 		yourself.
 ]
@@ -499,4 +479,15 @@ QuaternionSceneRudesheim >> vector [
 		self y.
 		self z
 	}.
+]
+
+{ #category : 'initialization' }
+QuaternionSceneRudesheim >> setX: anXNumber
+y: aYNumber
+z: aZNumber
+w: aWNumber [
+	x := anXNumber.
+	y := aYNumber.
+	z := aZNumber.
+	w := aWNumber.
 ]

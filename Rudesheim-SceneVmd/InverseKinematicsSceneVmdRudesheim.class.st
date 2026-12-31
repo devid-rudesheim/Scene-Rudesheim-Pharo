@@ -98,9 +98,20 @@ loopCount: aCountInteger
 unitAngle: anAngleNumber
 links: aLinkArray [
 	^ self new
-		target:	aTargetInteger;
-		loopCount:	aCountInteger;
-		unitAngle:	anAngleNumber;
+		setTarget:	aTargetInteger
+		loopCount:	aCountInteger
+		unitAngle:	anAngleNumber
 		links:	aLinkArray;
 		yourself.
+]
+
+{ #category : 'initialization' }
+InverseKinematicsSceneVmdRudesheim >> setTarget: aTargetInteger
+loopCount: aCountInteger
+unitAngle: anAngleNumber
+links: aLinkArray [
+	target := aTargetInteger.
+	loopCount := aCountInteger.
+	unitAngle := anAngleNumber.
+	links := aLinkArray.
 ]

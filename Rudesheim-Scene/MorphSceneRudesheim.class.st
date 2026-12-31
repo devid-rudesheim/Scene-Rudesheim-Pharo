@@ -96,8 +96,8 @@ MorphSceneRudesheim class >> name: aNameString
 vertexIndices: aVertexByteArray
 deltas: aDeltaByteArray [
 	^ self new
-		name:	aNameString;
-		vertexIndices:	aVertexByteArray;
+		setName:	aNameString
+		vertexIndices:	aVertexByteArray
 		deltas:	aDeltaByteArray;
 		yourself.
 ]
@@ -108,9 +108,29 @@ vertexIndices: aVertexByteArray
 deltas: aDeltaByteArray
 normalDeltas: aNormalByteArray [
 	^ self new
-		name:	aNameString;
-		vertexIndices:	aVertexByteArray;
-		deltas:	aDeltaByteArray;
+		setName:	aNameString
+		vertexIndices:	aVertexByteArray
+		deltas:	aDeltaByteArray
 		normalDeltas:	aNormalByteArray;
 		yourself.
+]
+
+{ #category : 'initialization' }
+MorphSceneRudesheim >> setName: aNameString
+vertexIndices: aVertexByteArray
+deltas: aDeltaByteArray [
+	name := aNameString.
+	vertexIndices := aVertexByteArray.
+	deltas := aDeltaByteArray.
+]
+
+{ #category : 'initialization' }
+MorphSceneRudesheim >> setName: aNameString
+vertexIndices: aVertexByteArray
+deltas: aDeltaByteArray
+normalDeltas: aNormalByteArray [
+	name := aNameString.
+	vertexIndices := aVertexByteArray.
+	deltas := aDeltaByteArray.
+	normalDeltas := aNormalByteArray.
 ]

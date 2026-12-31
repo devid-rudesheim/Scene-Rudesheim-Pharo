@@ -29,11 +29,6 @@ MotionConverterSceneRudesheim >> sourceMotion [
 		].
 ]
 
-{ #category : 'accessing' }
-MotionConverterSceneRudesheim >> sourceMotion: aSourceMotionSceneRudesheim [
-	sourceMotion := aSourceMotionSceneRudesheim.
-]
-
 { #category : 'defaults' }
 MotionConverterSceneRudesheim >> defaultRests [
 	^ self collectRests.
@@ -75,7 +70,7 @@ MotionConverterSceneRudesheim >> times: anArray [
 { #category : 'instance creation' }
 MotionConverterSceneRudesheim class >> convert: aSourceMotionSceneRudesheim [
 	^ self new
-		sourceMotion:	aSourceMotionSceneRudesheim;
+		setSourceMotion:	aSourceMotionSceneRudesheim;
 		motion.
 ]
 
@@ -502,4 +497,9 @@ MotionConverterSceneRudesheim >> morphTracks [
 MotionConverterSceneRudesheim >> motion [
 	^ Rudesheim Scene Motion
 		fromConverter:	self.
+]
+
+{ #category : 'initialization' }
+MotionConverterSceneRudesheim >> setSourceMotion: aSourceMotionSceneRudesheim [
+	sourceMotion := aSourceMotionSceneRudesheim.
 ]

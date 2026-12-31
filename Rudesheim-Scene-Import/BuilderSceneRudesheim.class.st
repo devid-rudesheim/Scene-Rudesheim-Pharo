@@ -27,15 +27,10 @@ BuilderSceneRudesheim >> manifest [
 		].
 ]
 
-{ #category : 'accessing' }
-BuilderSceneRudesheim >> manifest: aFileReference [
-	manifest := aFileReference.
-]
-
 { #category : 'instance creation' }
 BuilderSceneRudesheim class >> onManifest: aFileReference [
 	^ self new
-		manifest:	aFileReference;
+		setManifest:	aFileReference;
 		yourself.
 ]
 
@@ -167,4 +162,9 @@ BuilderSceneRudesheim >> motionFor: aManifestMotionEntrySceneRudesheim [
 
 	^ sceneNamespace MotionConverter
 		convert:	sourceMotion.
+]
+
+{ #category : 'initialization' }
+BuilderSceneRudesheim >> setManifest: aFileReference [
+	manifest := aFileReference.
 ]

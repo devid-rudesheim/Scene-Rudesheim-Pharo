@@ -34,11 +34,6 @@ PoseSceneVmdRudesheim >> bones [
 		].
 ]
 
-{ #category : 'accessing' }
-PoseSceneVmdRudesheim >> bones: anArray [
-	bones := anArray.
-]
-
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultTranslations [
 	^ self zeroTranslations.
@@ -155,9 +150,8 @@ PoseSceneVmdRudesheim >> disabled: aSet [
 
 { #category : 'instance creation' }
 PoseSceneVmdRudesheim class >> on: anArray [
-	"anArray: RigBoneSceneVmdRudesheim in file order. Bone numbers count from 0."
 	^ self new
-		bones:	anArray;
+		setBones:	anArray;
 		yourself.
 ]
 
@@ -1042,4 +1036,10 @@ PoseSceneVmdRudesheim >> zeroTranslations [
 		[ :each |
 			#( 0 0 0 ).
 		].
+]
+
+{ #category : 'initialization' }
+PoseSceneVmdRudesheim >> setBones: anArray [
+	"anArray: RigBoneSceneVmdRudesheim in file order. Bone numbers count from 0."
+	bones := anArray.
 ]

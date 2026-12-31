@@ -31,11 +31,6 @@ ChannelSceneGltfRudesheim >> node [
 		].
 ]
 
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> node: anInteger [
-	node := anInteger.
-]
-
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultPath [
 	^ self
@@ -49,11 +44,6 @@ ChannelSceneGltfRudesheim >> path [
 		[
 			path := self defaultPath.
 		].
-]
-
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> path: aPathClass [
-	path := aPathClass.
 ]
 
 { #category : 'defaults' }
@@ -71,11 +61,6 @@ ChannelSceneGltfRudesheim >> times [
 		].
 ]
 
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> times: anArray [
-	times := anArray.
-]
-
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultValues [
 	^ self
@@ -91,11 +76,6 @@ ChannelSceneGltfRudesheim >> values [
 		].
 ]
 
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> values: anArray [
-	values := anArray.
-]
-
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultIsStep [
 	^ false.
@@ -108,11 +88,6 @@ ChannelSceneGltfRudesheim >> isStep [
 		[
 			isStep := self defaultIsStep.
 		].
-]
-
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> isStep: aBoolean [
-	isStep := aBoolean.
 ]
 
 { #category : 'instance creation' }
@@ -147,86 +122,10 @@ in: aDocumentSceneGltfRudesheim [
 ChannelSceneGltfRudesheim class >> of: aChannelDictionary
 sampler: aSamplerDictionary
 in: aDocumentSceneGltfRudesheim [
-	|
-		interpolation
-		times
-		values
-		width
-		target
-	|
-
-	interpolation :=
-		aSamplerDictionary
-			at:	'interpolation'
-			ifAbsent:
-			[
-				'LINEAR'.
-			].
-
-	(
-		#( 'LINEAR' 'STEP' )
-			includes:	interpolation
-	)
-		ifFalse:
-		[
-			Error
-				signal:	'unsupported interpolation: ' , interpolation.
-		].
-
-	times :=
-		aDocumentSceneGltfRudesheim
-			valuesOfAccessor:
-			(
-				aSamplerDictionary
-					at:	'input'
-			).
-
-	values :=
-		aDocumentSceneGltfRudesheim
-			valuesOfAccessor:
-			(
-				aSamplerDictionary
-					at:	'output'
-			).
-
-	width := values size // times size.
-
-	target :=
-		aChannelDictionary
-			at:	'target'.
-
 	^ self new
-		node:
-		(
-			target
-				at:	'node'
-		);
-		path:
-		(
-			Rudesheim Scene Gltf ChannelPath
-				forKey:
-				(
-					target
-						at:	'path'
-				)
-		);
-		times:	times;
-		values:
-		(
-			(
-				1
-					to:	times size
-			) asArray
-				collect:
-				[ :each |
-					(
-						values
-							copyFrom:	( each - 1 ) * width + 1
-							to:	each * width
-					) asArray.
-				]
-		);
-		isStep:	interpolation = 'STEP';
+		setFromChannel:	aChannelDictionary
+		sampler:	aSamplerDictionary
+		in:	aDocumentSceneGltfRudesheim;
 		yourself.
 ]
 
@@ -292,4 +191,84 @@ ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
 				at:	next
 		)
 		by:	fraction.
+]
+
+{ #category : 'initialization' }
+ChannelSceneGltfRudesheim >> setFromChannel: aChannelDictionary
+sampler: aSamplerDictionary
+in: aDocumentSceneGltfRudesheim [
+	|
+		interpolation
+		outputs
+		width
+		target
+	|
+
+	interpolation :=
+		aSamplerDictionary
+			at:	'interpolation'
+			ifAbsent:
+			[
+				'LINEAR'.
+			].
+
+	(
+		#( 'LINEAR' 'STEP' )
+			includes:	interpolation
+	)
+		ifFalse:
+		[
+			Error
+				signal:	'unsupported interpolation: ' , interpolation.
+		].
+
+	times :=
+		aDocumentSceneGltfRudesheim
+			valuesOfAccessor:
+			(
+				aSamplerDictionary
+					at:	'input'
+			).
+
+	outputs :=
+		aDocumentSceneGltfRudesheim
+			valuesOfAccessor:
+			(
+				aSamplerDictionary
+					at:	'output'
+			).
+
+	width := outputs size // times size.
+
+	target :=
+		aChannelDictionary
+			at:	'target'.
+
+	node :=
+		target
+			at:	'node'.
+
+	path :=
+		Rudesheim Scene Gltf ChannelPath
+			forKey:
+			(
+				target
+					at:	'path'
+			).
+
+	values :=
+	(
+		1
+			to:	times size
+	) asArray
+		collect:
+		[ :each |
+			(
+				outputs
+					copyFrom:	( each - 1 ) * width + 1
+					to:	each * width
+			) asArray.
+		].
+
+	isStep := interpolation = 'STEP'.
 ]

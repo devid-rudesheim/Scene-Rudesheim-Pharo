@@ -29,11 +29,6 @@ EncodedTextureSceneRudesheim >> bytes [
 		].
 ]
 
-{ #category : 'accessing' }
-EncodedTextureSceneRudesheim >> bytes: aByteArray [
-	bytes := aByteArray.
-]
-
 { #category : 'defaults' }
 EncodedTextureSceneRudesheim >> defaultIsClamped [
 	^ false.
@@ -48,11 +43,6 @@ EncodedTextureSceneRudesheim >> isClamped [
 		].
 ]
 
-{ #category : 'accessing' }
-EncodedTextureSceneRudesheim >> isClamped: aBoolean [
-	isClamped := aBoolean.
-]
-
 { #category : 'defaults' }
 EncodedTextureSceneRudesheim >> defaultIsMipmapped [
 	^ true.
@@ -65,11 +55,6 @@ EncodedTextureSceneRudesheim >> isMipmapped [
 		[
 			isMipmapped := self defaultIsMipmapped.
 		].
-]
-
-{ #category : 'accessing' }
-EncodedTextureSceneRudesheim >> isMipmapped: aBoolean [
-	isMipmapped := aBoolean.
 ]
 
 { #category : 'defaults' }
@@ -162,8 +147,17 @@ EncodedTextureSceneRudesheim class >> bytes: aByteArray
 isClamped: aClampBoolean
 isMipmapped: aMipmapBoolean [
 	^ self new
-		bytes:	aByteArray;
-		isClamped:	aClampBoolean;
+		setBytes:	aByteArray
+		isClamped:	aClampBoolean
 		isMipmapped:	aMipmapBoolean;
 		yourself.
+]
+
+{ #category : 'initialization' }
+EncodedTextureSceneRudesheim >> setBytes: aByteArray
+isClamped: aClampBoolean
+isMipmapped: aMipmapBoolean [
+	bytes := aByteArray.
+	isClamped := aClampBoolean.
+	isMipmapped := aMipmapBoolean.
 ]

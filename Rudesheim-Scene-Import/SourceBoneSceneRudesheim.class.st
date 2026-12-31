@@ -76,8 +76,8 @@ SourceBoneSceneRudesheim class >> name: aNameString
 parent: aParentInteger
 rest: aRestAffineSceneRudesheim [
 	^ self new
-		name:	aNameString;
-		parent:	aParentInteger;
+		setName:	aNameString
+		parent:	aParentInteger
 		rest:	aRestAffineSceneRudesheim;
 		yourself.
 ]
@@ -85,6 +85,20 @@ rest: aRestAffineSceneRudesheim [
 { #category : 'instance creation' }
 SourceBoneSceneRudesheim class >> named: aNameString [
 	^ self new
-		name:	aNameString;
+		setName:	aNameString;
 		yourself.
+]
+
+{ #category : 'initialization' }
+SourceBoneSceneRudesheim >> setName: aNameString
+parent: aParentInteger
+rest: aRestAffineSceneRudesheim [
+	name := aNameString.
+	parent := aParentInteger.
+	rest := aRestAffineSceneRudesheim.
+]
+
+{ #category : 'initialization' }
+SourceBoneSceneRudesheim >> setName: aNameString [
+	name := aNameString.
 ]

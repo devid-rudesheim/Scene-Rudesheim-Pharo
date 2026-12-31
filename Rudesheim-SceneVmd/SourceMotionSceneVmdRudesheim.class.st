@@ -31,11 +31,6 @@ SourceMotionSceneVmdRudesheim >> document [
 		].
 ]
 
-{ #category : 'accessing' }
-SourceMotionSceneVmdRudesheim >> document: aDocumentSceneVmdRudesheim [
-	document := aDocumentSceneVmdRudesheim.
-]
-
 { #category : 'defaults' }
 SourceMotionSceneVmdRudesheim >> defaultRig [
 	^ self
@@ -49,11 +44,6 @@ SourceMotionSceneVmdRudesheim >> rig [
 		[
 			rig := self defaultRig.
 		].
-]
-
-{ #category : 'accessing' }
-SourceMotionSceneVmdRudesheim >> rig: aRigSceneVmdRudesheim [
-	rig := aRigSceneVmdRudesheim.
 ]
 
 { #category : 'defaults' }
@@ -98,10 +88,8 @@ SourceMotionSceneVmdRudesheim >> morphNames: aDictionary [
 SourceMotionSceneVmdRudesheim class >> on: aDocumentSceneVmdRudesheim
 rig: aRigSceneVmdRudesheim [
 	^ self new
-		document:	aDocumentSceneVmdRudesheim;
+		setDocument:	aDocumentSceneVmdRudesheim
 		rig:	aRigSceneVmdRudesheim;
-		bones:	aRigSceneVmdRudesheim bones;
-		convention:	aRigSceneVmdRudesheim convention;
 		yourself.
 ]
 
@@ -476,4 +464,13 @@ SourceMotionSceneVmdRudesheim >> order [
 { #category : 'accessing' }
 SourceMotionSceneVmdRudesheim >> order: anArray [
 	order := anArray.
+]
+
+{ #category : 'initialization' }
+SourceMotionSceneVmdRudesheim >> setDocument: aDocumentSceneVmdRudesheim
+rig: aRigSceneVmdRudesheim [
+	document := aDocumentSceneVmdRudesheim.
+	rig := aRigSceneVmdRudesheim.
+	bones := aRigSceneVmdRudesheim bones.
+	convention := aRigSceneVmdRudesheim convention.
 ]

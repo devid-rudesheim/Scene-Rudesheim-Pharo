@@ -24,15 +24,10 @@ PhysicsConverterSceneRudesheim >> convention [
 		].
 ]
 
-{ #category : 'accessing' }
-PhysicsConverterSceneRudesheim >> convention: aConventionSceneRudesheim [
-	convention := aConventionSceneRudesheim.
-]
-
 { #category : 'instance creation' }
 PhysicsConverterSceneRudesheim class >> on: aConventionSceneRudesheim [
 	^ self new
-		convention:	aConventionSceneRudesheim;
+		setConvention:	aConventionSceneRudesheim;
 		yourself.
 ]
 
@@ -239,4 +234,9 @@ PhysicsConverterSceneRudesheim >> joints: aJointsPhysicsSceneRudesheim [
 	^ aJointsPhysicsSceneRudesheim copy
 		setConvertedBy:	self;
 		yourself.
+]
+
+{ #category : 'initialization' }
+PhysicsConverterSceneRudesheim >> setConvention: aConventionSceneRudesheim [
+	convention := aConventionSceneRudesheim.
 ]

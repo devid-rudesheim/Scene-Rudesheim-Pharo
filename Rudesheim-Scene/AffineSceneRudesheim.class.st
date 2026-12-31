@@ -26,15 +26,10 @@ AffineSceneRudesheim >> rows [
 		].
 ]
 
-{ #category : 'accessing' }
-AffineSceneRudesheim >> rows: anArray [
-	rows := anArray.
-]
-
 { #category : 'instance creation' }
 AffineSceneRudesheim class >> rows: anArray [
 	^ self new
-		rows:	anArray;
+		setRows:	anArray;
 		yourself.
 ]
 
@@ -313,4 +308,9 @@ AffineSceneRudesheim >> column: aColumnInteger [
 				atRow:	each
 				column:	aColumnInteger.
 		].
+]
+
+{ #category : 'initialization' }
+AffineSceneRudesheim >> setRows: anArray [
+	rows := anArray.
 ]

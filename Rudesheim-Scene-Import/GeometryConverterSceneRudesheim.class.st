@@ -29,11 +29,6 @@ GeometryConverterSceneRudesheim >> sourceModel [
 		].
 ]
 
-{ #category : 'accessing' }
-GeometryConverterSceneRudesheim >> sourceModel: aSourceModelSceneRudesheim [
-	sourceModel := aSourceModelSceneRudesheim.
-]
-
 { #category : 'defaults' }
 GeometryConverterSceneRudesheim >> defaultUsedBones [
 	^ self collectUsedBones.
@@ -65,7 +60,7 @@ GeometryConverterSceneRudesheim >> slotsByBone [
 { #category : 'instance creation' }
 GeometryConverterSceneRudesheim class >> on: aSourceModelSceneRudesheim [
 	^ self new
-		sourceModel:	aSourceModelSceneRudesheim;
+		setSourceModel:	aSourceModelSceneRudesheim;
 		yourself.
 ]
 
@@ -752,4 +747,9 @@ from: anOccurrenceArray [
 		).
 
 	^ morph.
+]
+
+{ #category : 'initialization' }
+GeometryConverterSceneRudesheim >> setSourceModel: aSourceModelSceneRudesheim [
+	sourceModel := aSourceModelSceneRudesheim.
 ]

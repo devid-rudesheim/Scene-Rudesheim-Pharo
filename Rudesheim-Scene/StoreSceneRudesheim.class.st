@@ -27,15 +27,10 @@ StoreSceneRudesheim >> path [
 		].
 ]
 
-{ #category : 'accessing' }
-StoreSceneRudesheim >> path: aFileReference [
-	path := aFileReference.
-]
-
 { #category : 'instance creation' }
 StoreSceneRudesheim class >> onPath: aFileReference [
 	^ self new
-		path:	aFileReference;
+		setPath:	aFileReference;
 		yourself.
 ]
 
@@ -90,4 +85,9 @@ StoreSceneRudesheim >> readDo: aBlockClosure [
 					transaction abort.
 				].
 		].
+]
+
+{ #category : 'initialization' }
+StoreSceneRudesheim >> setPath: aFileReference [
+	path := aFileReference.
 ]

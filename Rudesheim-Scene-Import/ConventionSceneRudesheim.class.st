@@ -87,11 +87,6 @@ ConventionSceneRudesheim >> isColorLinear [
 ]
 
 { #category : 'accessing' }
-ConventionSceneRudesheim >> isColorLinear: aBoolean [
-	isColorLinear := aBoolean.
-]
-
-{ #category : 'accessing' }
 ConventionSceneRudesheim >> conversion [
 	^
 	(
@@ -145,7 +140,7 @@ ConventionSceneRudesheim >> color: anArray [
 ConventionSceneRudesheim class >> unit: aUnitNumber
 basis: aBasisAffineSceneRudesheim [
 	^ self new
-		unit:	aUnitNumber;
+		setUnit:	aUnitNumber
 		basis:	aBasisAffineSceneRudesheim;
 		yourself.
 ]
@@ -153,6 +148,18 @@ basis: aBasisAffineSceneRudesheim [
 { #category : 'instance creation' }
 ConventionSceneRudesheim class >> isColorLinear: aBoolean [
 	^ self new
-		isColorLinear:	aBoolean;
+		setIsColorLinear:	aBoolean;
 		yourself.
+]
+
+{ #category : 'initialization' }
+ConventionSceneRudesheim >> setUnit: aUnitNumber
+basis: aBasisAffineSceneRudesheim [
+	unit := aUnitNumber.
+	basis := aBasisAffineSceneRudesheim.
+]
+
+{ #category : 'initialization' }
+ConventionSceneRudesheim >> setIsColorLinear: aBoolean [
+	isColorLinear := aBoolean.
 ]

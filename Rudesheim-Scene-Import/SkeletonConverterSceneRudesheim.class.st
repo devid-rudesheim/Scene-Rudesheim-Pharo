@@ -25,11 +25,6 @@ SkeletonConverterSceneRudesheim >> sourceModel [
 		].
 ]
 
-{ #category : 'accessing' }
-SkeletonConverterSceneRudesheim >> sourceModel: aSourceModelSceneRudesheim [
-	sourceModel := aSourceModelSceneRudesheim.
-]
-
 { #category : 'defaults' }
 SkeletonConverterSceneRudesheim >> defaultSlotsByBone [
 	^ Dictionary new.
@@ -42,11 +37,6 @@ SkeletonConverterSceneRudesheim >> slotsByBone [
 		[
 			slotsByBone := self defaultSlotsByBone.
 		].
-]
-
-{ #category : 'accessing' }
-SkeletonConverterSceneRudesheim >> slotsByBone: aDictionary [
-	slotsByBone := aDictionary.
 ]
 
 { #category : 'converting' }
@@ -209,7 +199,14 @@ by: aConventionSceneRudesheim [
 SkeletonConverterSceneRudesheim class >> sourceModel: aSourceModelSceneRudesheim
 geometry: aGeometryConverterSceneRudesheim [
 	^ self new
-		sourceModel:	aSourceModelSceneRudesheim;
-		slotsByBone:	aGeometryConverterSceneRudesheim slotsByBone;
+		setSourceModel:	aSourceModelSceneRudesheim
+		geometry:	aGeometryConverterSceneRudesheim;
 		yourself.
+]
+
+{ #category : 'initialization' }
+SkeletonConverterSceneRudesheim >> setSourceModel: aSourceModelSceneRudesheim
+geometry: aGeometryConverterSceneRudesheim [
+	sourceModel := aSourceModelSceneRudesheim.
+	slotsByBone := aGeometryConverterSceneRudesheim slotsByBone.
 ]

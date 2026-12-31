@@ -31,11 +31,6 @@ DocumentSceneVmdRudesheim >> bytes [
 		].
 ]
 
-{ #category : 'accessing' }
-DocumentSceneVmdRudesheim >> bytes: aByteArray [
-	bytes := aByteArray.
-]
-
 { #category : 'defaults' }
 DocumentSceneVmdRudesheim >> defaultPosition [
 	^ 0.
@@ -115,8 +110,7 @@ DocumentSceneVmdRudesheim >> switchKeys: aDictionary [
 { #category : 'instance creation' }
 DocumentSceneVmdRudesheim class >> on: aByteArray [
 	^ self new
-		bytes:	aByteArray;
-		read;
+		setBytes:	aByteArray;
 		yourself.
 ]
 
@@ -472,4 +466,10 @@ DocumentSceneVmdRudesheim >> curvesFrom: aByteArray [
 				bytes:	aByteArray
 				at:	each.
 		].
+]
+
+{ #category : 'initialization' }
+DocumentSceneVmdRudesheim >> setBytes: aByteArray [
+	bytes := aByteArray.
+	self read.
 ]

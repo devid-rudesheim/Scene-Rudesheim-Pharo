@@ -29,11 +29,6 @@ BoneKeySceneVmdRudesheim >> frame [
 		].
 ]
 
-{ #category : 'accessing' }
-BoneKeySceneVmdRudesheim >> frame: anInteger [
-	frame := anInteger.
-]
-
 { #category : 'defaults' }
 BoneKeySceneVmdRudesheim >> defaultPosition [
 	^ #( 0 0 0 ).
@@ -48,11 +43,6 @@ BoneKeySceneVmdRudesheim >> position [
 		].
 ]
 
-{ #category : 'accessing' }
-BoneKeySceneVmdRudesheim >> position: anArray [
-	position := anArray.
-]
-
 { #category : 'defaults' }
 BoneKeySceneVmdRudesheim >> defaultRotation [
 	^ Rudesheim Scene Quaternion new.
@@ -65,11 +55,6 @@ BoneKeySceneVmdRudesheim >> rotation [
 		[
 			rotation := self defaultRotation.
 		].
-]
-
-{ #category : 'accessing' }
-BoneKeySceneVmdRudesheim >> rotation: aQuaternionSceneRudesheim [
-	rotation := aQuaternionSceneRudesheim.
 ]
 
 { #category : 'defaults' }
@@ -100,20 +85,26 @@ BoneKeySceneVmdRudesheim >> curves [
 		].
 ]
 
-{ #category : 'accessing' }
-BoneKeySceneVmdRudesheim >> curves: anArray [
-	curves := anArray.
-]
-
 { #category : 'instance creation' }
 BoneKeySceneVmdRudesheim class >> frame: aFrameInteger
 position: aPositionArray
 rotation: aQuaternionSceneRudesheim
 curves: aCurveArray [
 	^ self new
-		frame:	aFrameInteger;
-		position:	aPositionArray;
-		rotation:	aQuaternionSceneRudesheim;
+		setFrame:	aFrameInteger
+		position:	aPositionArray
+		rotation:	aQuaternionSceneRudesheim
 		curves:	aCurveArray;
 		yourself.
+]
+
+{ #category : 'initialization' }
+BoneKeySceneVmdRudesheim >> setFrame: aFrameInteger
+position: aPositionArray
+rotation: aQuaternionSceneRudesheim
+curves: aCurveArray [
+	frame := aFrameInteger.
+	position := aPositionArray.
+	rotation := aQuaternionSceneRudesheim.
+	curves := aCurveArray.
 ]

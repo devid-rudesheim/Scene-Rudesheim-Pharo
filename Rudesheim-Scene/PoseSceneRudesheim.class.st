@@ -30,11 +30,6 @@ PoseSceneRudesheim >> skeleton [
 		].
 ]
 
-{ #category : 'accessing' }
-PoseSceneRudesheim >> skeleton: aSkeletonSceneRudesheim [
-	skeleton := aSkeletonSceneRudesheim.
-]
-
 { #category : 'defaults' }
 PoseSceneRudesheim >> defaultMotion [
 	^ self
@@ -48,11 +43,6 @@ PoseSceneRudesheim >> motion [
 		[
 			motion := self defaultMotion.
 		].
-]
-
-{ #category : 'accessing' }
-PoseSceneRudesheim >> motion: aMotionSceneRudesheim [
-	motion := aMotionSceneRudesheim.
 ]
 
 { #category : 'defaults' }
@@ -78,7 +68,7 @@ PoseSceneRudesheim >> tracksByName: aDictionary [
 PoseSceneRudesheim class >> skeleton: aSkeletonSceneRudesheim
 motion: aMotionSceneRudesheim [
 	^ self new
-		skeleton:	aSkeletonSceneRudesheim;
+		setSkeleton:	aSkeletonSceneRudesheim
 		motion:	aMotionSceneRudesheim;
 		yourself.
 ]
@@ -318,4 +308,11 @@ PoseSceneRudesheim >> collectHeads [
 				at:	each
 				size:	3.
 		].
+]
+
+{ #category : 'initialization' }
+PoseSceneRudesheim >> setSkeleton: aSkeletonSceneRudesheim
+motion: aMotionSceneRudesheim [
+	skeleton := aSkeletonSceneRudesheim.
+	motion := aMotionSceneRudesheim.
 ]

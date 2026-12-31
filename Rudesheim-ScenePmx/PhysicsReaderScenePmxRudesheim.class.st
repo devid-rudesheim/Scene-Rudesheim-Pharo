@@ -27,15 +27,10 @@ PhysicsReaderScenePmxRudesheim >> pmxReader [
 		].
 ]
 
-{ #category : 'accessing' }
-PhysicsReaderScenePmxRudesheim >> pmxReader: aMikuSurfPmxReader [
-	pmxReader := aMikuSurfPmxReader.
-]
-
 { #category : 'instance creation' }
 PhysicsReaderScenePmxRudesheim class >> on: aMikuSurfPmxReader [
 	^ self new
-		pmxReader:	aMikuSurfPmxReader;
+		setPmxReader:	aMikuSurfPmxReader;
 		yourself.
 ]
 
@@ -363,4 +358,9 @@ PhysicsReaderScenePmxRudesheim >> readInto: aSourceModelSceneRudesheim [
 			Error
 				signal:	'bytes are left after the joints'.
 		].
+]
+
+{ #category : 'initialization' }
+PhysicsReaderScenePmxRudesheim >> setPmxReader: aMikuSurfPmxReader [
+	pmxReader := aMikuSurfPmxReader.
 ]

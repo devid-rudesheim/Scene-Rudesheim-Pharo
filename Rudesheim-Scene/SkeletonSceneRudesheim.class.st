@@ -169,11 +169,26 @@ rotations: aRotationByteArray
 jointSlots: aSlotByteArray
 inverseBindMatrices: aMatrixByteArray [
 	^ self new
-		names:	aNameArray;
-		parents:	aParentByteArray;
-		heads:	aHeadByteArray;
-		rotations:	aRotationByteArray;
-		jointSlots:	aSlotByteArray;
+		setNames:	aNameArray
+		parents:	aParentByteArray
+		heads:	aHeadByteArray
+		rotations:	aRotationByteArray
+		jointSlots:	aSlotByteArray
 		inverseBindMatrices:	aMatrixByteArray;
 		yourself.
+]
+
+{ #category : 'initialization' }
+SkeletonSceneRudesheim >> setNames: aNameArray
+parents: aParentByteArray
+heads: aHeadByteArray
+rotations: aRotationByteArray
+jointSlots: aSlotByteArray
+inverseBindMatrices: aMatrixByteArray [
+	names := aNameArray.
+	parents := aParentByteArray.
+	heads := aHeadByteArray.
+	rotations := aRotationByteArray.
+	jointSlots := aSlotByteArray.
+	inverseBindMatrices := aMatrixByteArray.
 ]
