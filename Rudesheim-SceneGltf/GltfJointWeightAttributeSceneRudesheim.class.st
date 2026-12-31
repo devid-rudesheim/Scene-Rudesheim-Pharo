@@ -10,15 +10,3 @@ Class {
 GltfJointWeightAttributeSceneRudesheim class >> key [
 	^ 'WEIGHTS_0'.
 ]
-
-{ #category : 'reading' }
-GltfJointWeightAttributeSceneRudesheim class >> read: aDictionary
-in: aDocumentSceneGltfRudesheim [
-	^ Rudesheim Scene Bytes
-		bytesOfFloats:
-		(
-			self
-				required:	aDictionary
-				in:	aDocumentSceneGltfRudesheim
-		).
-]

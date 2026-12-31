@@ -34,22 +34,9 @@ PoseSceneVmdRudesheim >> bones [
 		].
 ]
 
-{ #category : 'accessing' }
-PoseSceneVmdRudesheim >> bones: anArray [
-	bones := anArray.
-]
-
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultTranslations [
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			#( 0 0 0 ).
-		].
+	^ self zeroTranslations.
 ]
 
 { #category : 'accessing' }
@@ -68,21 +55,7 @@ PoseSceneVmdRudesheim >> translations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultRotations [
-	|
-		quaternionClass
-	|
-
-	quaternionClass := Rudesheim Scene Quaternion.
-
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			quaternionClass new.
-		].
+	^ self identityRotations.
 ]
 
 { #category : 'accessing' }
@@ -101,21 +74,7 @@ PoseSceneVmdRudesheim >> rotations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultIkRotations [
-	|
-		quaternionClass
-	|
-
-	quaternionClass := Rudesheim Scene Quaternion.
-
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			quaternionClass new.
-		].
+	^ self identityRotations.
 ]
 
 { #category : 'accessing' }
@@ -134,21 +93,7 @@ PoseSceneVmdRudesheim >> ikRotations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultAppendRotations [
-	|
-		quaternionClass
-	|
-
-	quaternionClass := Rudesheim Scene Quaternion.
-
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			quaternionClass new.
-		].
+	^ self identityRotations.
 ]
 
 { #category : 'accessing' }
@@ -167,15 +112,7 @@ PoseSceneVmdRudesheim >> appendRotations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultAppendTranslations [
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			#( 0 0 0 ).
-		].
+	^ self zeroTranslations.
 ]
 
 { #category : 'accessing' }
@@ -213,9 +150,8 @@ PoseSceneVmdRudesheim >> disabled: aSet [
 
 { #category : 'instance creation' }
 PoseSceneVmdRudesheim class >> on: anArray [
-	"anArray: RigBoneSceneVmdRudesheim in file order. Bone numbers count from 0."
 	^ self new
-		bones:	anArray;
+		setBones:	anArray;
 		yourself.
 ]
 
@@ -520,6 +456,7 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 		planes
 		best
 		kept
+		slots
 		quaternionClass
 	|
 
@@ -534,11 +471,18 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 
 	target := solver target + 1.
 
-	solver links
+	slots :=
+		solver links
+			collect:
+			[ :each |
+				each bone + 1.
+			].
+
+	slots
 		do:
 		[ :each |
 			self ikRotations
-				at:	each bone + 1
+				at:	each
 				put:	quaternionClass new.
 		].
 
@@ -556,11 +500,11 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 		].
 
 	kept :=
-		solver links
+		slots
 			collect:
 			[ :each |
 				self ikRotations
-					at:	each bone + 1.
+					at:	each.
 			].
 
 	1
@@ -595,12 +539,12 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 			distance < best
 				ifFalse:
 				[
-					solver links
+					slots
 						with:	kept
 						do:
 						[ :each :turn |
 							self ikRotations
-								at:	each bone + 1
+								at:	each
 								put:	turn.
 						].
 
@@ -610,11 +554,11 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 			best := distance.
 
 			kept :=
-				solver links
+				slots
 					collect:
 					[ :each |
 						self ikRotations
-							at:	each bone + 1.
+							at:	each.
 					].
 
 			best < 1.0e-5
@@ -1068,4 +1012,42 @@ PoseSceneVmdRudesheim >> collectOrder [
 					precedes:	second.
 			]
 	) asArray.
+]
+
+{ #category : 'defaults' }
+PoseSceneVmdRudesheim >> identityRotations [
+	|
+		quaternionClass
+	|
+
+	quaternionClass := Rudesheim Scene Quaternion.
+
+	^
+	(
+		1
+			to:	self bones size
+	) asArray
+		collect:
+		[ :each |
+			quaternionClass new.
+		].
+]
+
+{ #category : 'defaults' }
+PoseSceneVmdRudesheim >> zeroTranslations [
+	^
+	(
+		1
+			to:	self bones size
+	) asArray
+		collect:
+		[ :each |
+			#( 0 0 0 ).
+		].
+]
+
+{ #category : 'initialization' }
+PoseSceneVmdRudesheim >> setBones: anArray [
+	"anArray: RigBoneSceneVmdRudesheim in file order. Bone numbers count from 0."
+	bones := anArray.
 ]

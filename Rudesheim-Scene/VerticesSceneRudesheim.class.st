@@ -34,11 +34,6 @@ VerticesSceneRudesheim >> count [
 		].
 ]
 
-{ #category : 'accessing' }
-VerticesSceneRudesheim >> count: anInteger [
-	count := anInteger.
-]
-
 { #category : 'defaults' }
 VerticesSceneRudesheim >> defaultPositions [
 	^ ByteArray new.
@@ -148,11 +143,6 @@ VerticesSceneRudesheim >> edgeScales [
 		].
 ]
 
-{ #category : 'accessing' }
-VerticesSceneRudesheim >> edgeScales: aByteArray [
-	edgeScales := aByteArray.
-]
-
 { #category : 'defaults' }
 VerticesSceneRudesheim >> defaultSphericalDeform [
 	^ Rudesheim Scene SphericalDeform new.
@@ -167,7 +157,22 @@ VerticesSceneRudesheim >> sphericalDeform [
 		].
 ]
 
-{ #category : 'accessing' }
-VerticesSceneRudesheim >> sphericalDeform: aSphericalDeformSceneRudesheim [
+{ #category : 'instance creation' }
+VerticesSceneRudesheim class >> count: aCountInteger
+edgeScales: aByteArray
+sphericalDeform: aSphericalDeformSceneRudesheim [
+	^ self new
+		setCount:	aCountInteger
+		edgeScales:	aByteArray
+		sphericalDeform:	aSphericalDeformSceneRudesheim;
+		yourself.
+]
+
+{ #category : 'initialization' }
+VerticesSceneRudesheim >> setCount: aCountInteger
+edgeScales: aByteArray
+sphericalDeform: aSphericalDeformSceneRudesheim [
+	count := aCountInteger.
+	edgeScales := aByteArray.
 	sphericalDeform := aSphericalDeformSceneRudesheim.
 ]

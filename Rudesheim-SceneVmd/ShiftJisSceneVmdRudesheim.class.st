@@ -23,32 +23,36 @@ ShiftJisSceneVmdRudesheim class >> table [
 ShiftJisSceneVmdRudesheim class >> defaultCodes [
 	|
 		bytes
-		codes
 	|
 
 	bytes := self table base64Decoded.
-	codes := Dictionary new.
 
-	0
-		to:	bytes size // 4 - 1
-		do:
-		[ :each |
-			codes
-				at:
+	^
+	(
+		(
+			0
+				to:	bytes size // 4 - 1
+		)
+			collect:
+			[ :each |
+				|
+					start
+				|
+
+				start := each * 4.
+
 				(
 					bytes
-						unsignedShortAt:	each * 4 + 1
+						unsignedShortAt:	start + 1
 						bigEndian:	true
-				)
-				put:
+				) ->
 				(
 					bytes
-						unsignedShortAt:	each * 4 + 3
+						unsignedShortAt:	start + 3
 						bigEndian:	true
 				).
-		].
-
-	^ codes.
+			]
+	) asDictionary.
 ]
 
 { #category : 'accessing' }

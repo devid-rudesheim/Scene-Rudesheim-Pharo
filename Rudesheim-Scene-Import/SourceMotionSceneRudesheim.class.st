@@ -52,11 +52,6 @@ SourceMotionSceneRudesheim >> source [
 		].
 ]
 
-{ #category : 'accessing' }
-SourceMotionSceneRudesheim >> source: aString [
-	source := aString.
-]
-
 { #category : 'defaults' }
 SourceMotionSceneRudesheim >> defaultLicense [
 	^ ''.
@@ -71,11 +66,6 @@ SourceMotionSceneRudesheim >> license [
 		].
 ]
 
-{ #category : 'accessing' }
-SourceMotionSceneRudesheim >> license: aString [
-	license := aString.
-]
-
 { #category : 'defaults' }
 SourceMotionSceneRudesheim >> defaultContentHash [
 	^ ''.
@@ -88,11 +78,6 @@ SourceMotionSceneRudesheim >> contentHash [
 		[
 			contentHash := self defaultContentHash.
 		].
-]
-
-{ #category : 'accessing' }
-SourceMotionSceneRudesheim >> contentHash: aString [
-	contentHash := aString.
 ]
 
 { #category : 'defaults' }
@@ -126,11 +111,6 @@ SourceMotionSceneRudesheim >> isLooping [
 		[
 			isLooping := self defaultIsLooping.
 		].
-]
-
-{ #category : 'accessing' }
-SourceMotionSceneRudesheim >> isLooping: aBoolean [
-	isLooping := aBoolean.
 ]
 
 { #category : 'defaults' }

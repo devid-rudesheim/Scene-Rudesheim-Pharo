@@ -435,7 +435,7 @@ ReaderSceneGltfRudesheim >> bones [
 	)
 		collectWithIndex:
 		[ :node :index |
-			sourceBoneClass new
+			sourceBoneClass
 				name:
 				(
 					(
@@ -447,12 +447,12 @@ ReaderSceneGltfRudesheim >> bones [
 						[
 							'joint' , ( index - 1 ) printString.
 						]
-				);
+				)
 				parent:
 				(
 					self
 						jointParentOf:	node
-				);
+				)
 				rest:
 				(
 					self bindPlacement
@@ -461,8 +461,7 @@ ReaderSceneGltfRudesheim >> bones [
 							inverses
 								at:	index
 						) inverse
-				);
-				yourself.
+				).
 		].
 ]
 
@@ -519,27 +518,13 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 			)
 				at:	anInteger + 1.
 
-			sampler := Dictionary new.
+			sampler :=
+				self
+					definitionIn:	'samplers'
+					referencedBy:	texture
+					key:	'sampler'.
 
-			(
-				texture
-					includesKey:	'sampler'
-			)
-				ifTrue:
-				[
-					sampler :=
-					(
-						self document
-							list:	'samplers'
-					)
-						at:
-						(
-							texture
-								at:	'sampler'
-						) + 1.
-				].
-
-			Rudesheim Scene EncodedTexture new
+			Rudesheim Scene EncodedTexture
 				bytes:
 				(
 					self
@@ -548,7 +533,7 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 							texture
 								at:	'source'
 						)
-				);
+				)
 				isClamped:
 					33071 =
 					(
@@ -558,7 +543,7 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 							[
 								10497.
 							]
-					);
+					)
 				isMipmapped:
 					9984 <=
 					(
@@ -568,8 +553,7 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 							[
 								9987.
 							]
-					);
-				yourself.
+					).
 		].
 ]
 
@@ -578,92 +562,18 @@ ReaderSceneGltfRudesheim >> materialOf: aPrimitiveDictionary
 size: aSizeInteger [
 	|
 		definition
-		physical
-		material
 	|
 
-	definition := Dictionary new.
+	definition :=
+		self
+			definitionIn:	'materials'
+			referencedBy:	aPrimitiveDictionary
+			key:	'material'.
 
-	(
-		aPrimitiveDictionary
-			includesKey:	'material'
-	)
-		ifTrue:
-		[
-			definition :=
-			(
-				self document
-					list:	'materials'
-			)
-				at:
-				(
-					aPrimitiveDictionary
-						at:	'material'
-				) + 1.
-		].
-
-	physical :=
-		definition
-			at:	'pbrMetallicRoughness'
-			ifAbsent:
-			[
-				Dictionary new.
-			].
-
-	material :=
-		Rudesheim Scene Material new
-			name:
-			(
-				definition
-					at:	'name'
-					ifAbsent:
-					[
-						''.
-					]
-			);
-			indexCount:	aSizeInteger;
-			diffuse:
-			(
-				physical
-					at:	'baseColorFactor'
-					ifAbsent:
-					[
-						#( 1 1 1 1 ).
-					]
-			);
-			isDoubleSided:
-			(
-				definition
-					at:	'doubleSided'
-					ifAbsent:
-					[
-						false.
-					]
-			);
-			yourself.
-
-	(
-		physical
-			includesKey:	'baseColorTexture'
-	)
-		ifTrue:
-		[
-			material
-				baseTextures:
-				{
-					self
-						texture:
-						(
-							(
-								physical
-									at:	'baseColorTexture'
-							)
-								at:	'index'
-						)
-				}.
-		].
-
-	^ material.
+	^ Rudesheim Scene Material
+		fromGltfReader:	self
+		definition:	definition
+		indexCount:	aSizeInteger.
 ]
 
 { #category : 'converting' }
@@ -786,7 +696,6 @@ node: aNodeInteger [
 { #category : 'converting' }
 ReaderSceneGltfRudesheim >> parts [
 	|
-		parts
 		meshNodes
 	|
 
@@ -801,10 +710,8 @@ ReaderSceneGltfRudesheim >> parts [
 					includesKey:	'mesh'.
 			].
 
-	parts := OrderedCollection new.
-
-	meshNodes
-		do:
+	^ meshNodes
+		flatCollect:
 		[ :node |
 			|
 				mesh
@@ -827,21 +734,15 @@ ReaderSceneGltfRudesheim >> parts [
 			(
 				mesh
 					at:	'primitives'
-			)
-				do:
+			) asArray
+				collect:
 				[ :each |
-					parts
-						add:
-						(
-							self
-								partOf:	each
-								mesh:	mesh
-								node:	node
-						).
+					self
+						partOf:	each
+						mesh:	mesh
+						node:	node.
 				].
 		].
-
-	^ parts asArray.
 ]
 
 { #category : 'reading' }
@@ -850,11 +751,8 @@ entry: aSourceManifestEntrySceneRudesheim [
 	self
 		open:	aSourceFileReference.
 
-	^ Rudesheim Scene SourceModel new
-		convention:	self convention;
-		parts:	self parts;
-		bones:	self bones;
-		yourself.
+	^ Rudesheim Scene SourceModel
+		fromGltfReader:	self.
 ]
 
 { #category : 'converting' }
@@ -938,9 +836,8 @@ ReaderSceneGltfRudesheim >> convention [
 
 { #category : 'reading' }
 ReaderSceneGltfRudesheim class >> convention [
-	^ Rudesheim Scene Convention new
-		isColorLinear:	true;
-		yourself.
+	^ Rudesheim Scene Convention
+		isColorLinear:	true.
 ]
 
 { #category : 'reading' }
@@ -949,10 +846,7 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 	|
 		animations
 		index
-		gltfClass
 	|
-
-	gltfClass := Rudesheim Scene Gltf.
 
 	self
 		open:	aSourceFileReference.
@@ -972,21 +866,13 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 
 	^
 	(
-		gltfClass SourceMotion new
-			convention:	self convention;
-			bones:	self bones;
-			reader:	self;
-			channels:
+		Rudesheim Scene Gltf SourceMotion
+			fromReader:	self
+			animation:
 			(
-				gltfClass Channel
-					allOf:
-					(
-						animations
-							at:	index + 1
-					)
-					in:	self document
-			);
-			yourself
+				animations
+					at:	index + 1
+			)
 	)
 		checkMovesOnlySkeleton;
 		yourself.
@@ -1047,12 +933,12 @@ names: aNameArray [
 					read:	target
 					in:	self document.
 
-			morphClass new
+			morphClass
 				name:
 				(
 					aNameArray
 						at:	index
-				);
+				)
 				vertexIndices:
 				(
 					bytesClass
@@ -1061,13 +947,38 @@ names: aNameArray [
 							0
 								to:	deltas size // 12 - 1
 						)
-				);
-				deltas:	deltas;
+				)
+				deltas:	deltas
 				normalDeltas:
 				(
 					self
 						normalDeltasOf:	target
-				);
-				yourself.
+				).
 		].
+]
+
+{ #category : 'reading' }
+ReaderSceneGltfRudesheim >> definitionIn: aListNameString
+referencedBy: aDictionary
+key: aKeyString [
+	"an empty one when there is no reference"
+	(
+		aDictionary
+			includesKey:	aKeyString
+	)
+		ifFalse:
+		[
+			^ Dictionary new.
+		].
+
+	^
+	(
+		self document
+			list:	aListNameString
+	)
+		at:
+		(
+			aDictionary
+				at:	aKeyString
+		) + 1.
 ]

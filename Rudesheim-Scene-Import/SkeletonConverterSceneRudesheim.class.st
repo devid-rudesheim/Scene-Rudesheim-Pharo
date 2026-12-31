@@ -25,11 +25,6 @@ SkeletonConverterSceneRudesheim >> sourceModel [
 		].
 ]
 
-{ #category : 'accessing' }
-SkeletonConverterSceneRudesheim >> sourceModel: aSourceModelSceneRudesheim [
-	sourceModel := aSourceModelSceneRudesheim.
-]
-
 { #category : 'defaults' }
 SkeletonConverterSceneRudesheim >> defaultSlotsByBone [
 	^ Dictionary new.
@@ -44,11 +39,6 @@ SkeletonConverterSceneRudesheim >> slotsByBone [
 		].
 ]
 
-{ #category : 'accessing' }
-SkeletonConverterSceneRudesheim >> slotsByBone: aDictionary [
-	slotsByBone := aDictionary.
-]
-
 { #category : 'converting' }
 SkeletonConverterSceneRudesheim >> restOf: aSourceBoneSceneRudesheim [
 	^ self class
@@ -58,128 +48,8 @@ SkeletonConverterSceneRudesheim >> restOf: aSourceBoneSceneRudesheim [
 
 { #category : 'converting' }
 SkeletonConverterSceneRudesheim >> skeleton [
-	|
-		bones
-		rests
-		parents
-		slots
-		inverses
-		jointCount
-		bytesClass
-		sceneNamespace
-	|
-
-	sceneNamespace := Rudesheim Scene.
-	bytesClass := sceneNamespace Bytes.
-	bones := self sourceModel bones.
-
-	rests :=
-		bones
-			collect:
-			[ :each |
-				self
-					restOf:	each.
-			].
-
-	parents :=
-		ByteArray
-			new:	bones size * 4.
-
-	slots :=
-		ByteArray
-			new:	bones size * 4.
-
-	jointCount := self slotsByBone size.
-
-	inverses :=
-		Array
-			new:	jointCount * 12.
-
-	bones
-		doWithIndex:
-		[ :bone :index |
-			|
-				slot
-			|
-
-			parents
-				signedLongAt:	( index - 1 ) * 4 + 1
-				put:	bone parent.
-
-			slot :=
-				self slotsByBone
-					at:	index - 1
-					ifAbsent:
-					[
-						-1.
-					].
-
-			slots
-				signedLongAt:	( index - 1 ) * 4 + 1
-				put:	slot.
-
-			-1 < slot
-				ifTrue:
-				[
-					inverses
-						replaceFrom:	slot * 12 + 1
-						to:	( slot + 1 ) * 12
-						with:
-						(
-							(
-								rests
-									at:	index
-							) second
-								asAffineWithTranslation:
-								(
-									rests
-										at:	index
-								) first
-						) inverse rows.
-				].
-		].
-
-	^ sceneNamespace Skeleton new
-		names:
-		(
-			bones
-				collect:
-				[ :each |
-					each name.
-				]
-		);
-		parents:	parents;
-		heads:
-		(
-			bytesClass
-				bytesOfFloats:
-				(
-					rests
-						flatCollect:
-						[ :each |
-							each first.
-						]
-				)
-		);
-		rotations:
-		(
-			bytesClass
-				bytesOfFloats:
-				(
-					rests
-						flatCollect:
-						[ :each |
-							each second asArray.
-						]
-				)
-		);
-		jointSlots:	slots;
-		inverseBindMatrices:
-		(
-			bytesClass
-				bytesOfFloats:	inverses
-		);
-		yourself.
+	^ Rudesheim Scene Skeleton
+		fromConverter:	self.
 ]
 
 { #category : 'converting' }
@@ -204,4 +74,20 @@ by: aConventionSceneRudesheim [
 			transformPoint:	anAffineSceneRudesheim translation.
 		rotation
 	}.
+]
+
+{ #category : 'instance creation' }
+SkeletonConverterSceneRudesheim class >> sourceModel: aSourceModelSceneRudesheim
+geometry: aGeometryConverterSceneRudesheim [
+	^ self new
+		setSourceModel:	aSourceModelSceneRudesheim
+		geometry:	aGeometryConverterSceneRudesheim;
+		yourself.
+]
+
+{ #category : 'initialization' }
+SkeletonConverterSceneRudesheim >> setSourceModel: aSourceModelSceneRudesheim
+geometry: aGeometryConverterSceneRudesheim [
+	sourceModel := aSourceModelSceneRudesheim.
+	slotsByBone := aGeometryConverterSceneRudesheim slotsByBone.
 ]

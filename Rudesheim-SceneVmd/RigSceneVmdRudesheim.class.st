@@ -70,3 +70,23 @@ RigSceneVmdRudesheim >> convention [
 RigSceneVmdRudesheim >> convention: aConventionSceneRudesheim [
 	convention := aConventionSceneRudesheim.
 ]
+
+{ #category : 'instance creation' }
+RigSceneVmdRudesheim class >> bones: aBoneArray
+morphNames: aNameArray
+convention: aConventionSceneRudesheim [
+	^ self new
+		setBones:	aBoneArray
+		morphNames:	aNameArray
+		convention:	aConventionSceneRudesheim;
+		yourself.
+]
+
+{ #category : 'initialization' }
+RigSceneVmdRudesheim >> setBones: aBoneArray
+morphNames: aNameArray
+convention: aConventionSceneRudesheim [
+	bones := aBoneArray.
+	morphNames := aNameArray.
+	convention := aConventionSceneRudesheim.
+]

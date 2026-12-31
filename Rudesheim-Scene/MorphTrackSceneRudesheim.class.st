@@ -27,11 +27,6 @@ MorphTrackSceneRudesheim >> morphName [
 		].
 ]
 
-{ #category : 'accessing' }
-MorphTrackSceneRudesheim >> morphName: aString [
-	morphName := aString.
-]
-
 { #category : 'defaults' }
 MorphTrackSceneRudesheim >> defaultWeights [
 	^ ByteArray new.
@@ -44,11 +39,6 @@ MorphTrackSceneRudesheim >> weights [
 		[
 			weights := self defaultWeights.
 		].
-]
-
-{ #category : 'accessing' }
-MorphTrackSceneRudesheim >> weights: aByteArray [
-	weights := aByteArray.
 ]
 
 { #category : 'accessing' }
@@ -81,4 +71,20 @@ MorphTrackSceneRudesheim >> weightAt: aPositionNumber [
 	(
 		( ( to - from ) ) * ( aPositionNumber - aPositionNumber floor )
 	).
+]
+
+{ #category : 'instance creation' }
+MorphTrackSceneRudesheim class >> morphName: aNameString
+weights: aByteArray [
+	^ self new
+		setMorphName:	aNameString
+		weights:	aByteArray;
+		yourself.
+]
+
+{ #category : 'initialization' }
+MorphTrackSceneRudesheim >> setMorphName: aNameString
+weights: aByteArray [
+	morphName := aNameString.
+	weights := aByteArray.
 ]

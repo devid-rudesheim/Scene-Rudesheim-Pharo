@@ -28,11 +28,6 @@ BoneTrackSceneRudesheim >> boneName [
 		].
 ]
 
-{ #category : 'accessing' }
-BoneTrackSceneRudesheim >> boneName: aString [
-	boneName := aString.
-]
-
 { #category : 'defaults' }
 BoneTrackSceneRudesheim >> defaultRotations [
 	^ ByteArray new.
@@ -47,11 +42,6 @@ BoneTrackSceneRudesheim >> rotations [
 		].
 ]
 
-{ #category : 'accessing' }
-BoneTrackSceneRudesheim >> rotations: aByteArray [
-	rotations := aByteArray.
-]
-
 { #category : 'defaults' }
 BoneTrackSceneRudesheim >> defaultTranslations [
 	^ ByteArray new.
@@ -64,11 +54,6 @@ BoneTrackSceneRudesheim >> translations [
 		[
 			translations := self defaultTranslations.
 		].
-]
-
-{ #category : 'accessing' }
-BoneTrackSceneRudesheim >> translations: aByteArray [
-	translations := aByteArray.
 ]
 
 { #category : 'accessing' }
@@ -168,4 +153,24 @@ BoneTrackSceneRudesheim >> translationAt: aPositionNumber [
 				( ( to - from ) ) * ( aPositionNumber - index )
 			).
 		].
+]
+
+{ #category : 'instance creation' }
+BoneTrackSceneRudesheim class >> boneName: aNameString
+rotations: aRotationByteArray
+translations: aTranslationByteArray [
+	^ self new
+		setBoneName:	aNameString
+		rotations:	aRotationByteArray
+		translations:	aTranslationByteArray;
+		yourself.
+]
+
+{ #category : 'initialization' }
+BoneTrackSceneRudesheim >> setBoneName: aNameString
+rotations: aRotationByteArray
+translations: aTranslationByteArray [
+	boneName := aNameString.
+	rotations := aRotationByteArray.
+	translations := aTranslationByteArray.
 ]

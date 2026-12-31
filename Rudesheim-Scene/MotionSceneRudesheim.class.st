@@ -34,11 +34,6 @@ MotionSceneRudesheim >> name [
 		].
 ]
 
-{ #category : 'accessing' }
-MotionSceneRudesheim >> name: aString [
-	name := aString.
-]
-
 { #category : 'defaults' }
 MotionSceneRudesheim >> defaultSource [
 	^ ''.
@@ -51,11 +46,6 @@ MotionSceneRudesheim >> source [
 		[
 			source := self defaultSource.
 		].
-]
-
-{ #category : 'accessing' }
-MotionSceneRudesheim >> source: aString [
-	source := aString.
 ]
 
 { #category : 'defaults' }
@@ -72,11 +62,6 @@ MotionSceneRudesheim >> license [
 		].
 ]
 
-{ #category : 'accessing' }
-MotionSceneRudesheim >> license: aString [
-	license := aString.
-]
-
 { #category : 'defaults' }
 MotionSceneRudesheim >> defaultContentHash [
 	^ ''.
@@ -89,11 +74,6 @@ MotionSceneRudesheim >> contentHash [
 		[
 			contentHash := self defaultContentHash.
 		].
-]
-
-{ #category : 'accessing' }
-MotionSceneRudesheim >> contentHash: aString [
-	contentHash := aString.
 ]
 
 { #category : 'defaults' }
@@ -110,11 +90,6 @@ MotionSceneRudesheim >> frameRate [
 		].
 ]
 
-{ #category : 'accessing' }
-MotionSceneRudesheim >> frameRate: aNumber [
-	frameRate := aNumber.
-]
-
 { #category : 'defaults' }
 MotionSceneRudesheim >> defaultFrameCount [
 	^ 1.
@@ -127,11 +102,6 @@ MotionSceneRudesheim >> frameCount [
 		[
 			frameCount := self defaultFrameCount.
 		].
-]
-
-{ #category : 'accessing' }
-MotionSceneRudesheim >> frameCount: anInteger [
-	frameCount := anInteger.
 ]
 
 { #category : 'defaults' }
@@ -167,11 +137,6 @@ MotionSceneRudesheim >> boneTracks [
 		].
 ]
 
-{ #category : 'accessing' }
-MotionSceneRudesheim >> boneTracks: anArray [
-	boneTracks := anArray.
-]
-
 { #category : 'defaults' }
 MotionSceneRudesheim >> defaultMorphTracks [
 	^ #(  ).
@@ -184,11 +149,6 @@ MotionSceneRudesheim >> morphTracks [
 		[
 			morphTracks := self defaultMorphTracks.
 		].
-]
-
-{ #category : 'accessing' }
-MotionSceneRudesheim >> morphTracks: anArray [
-	morphTracks := anArray.
 ]
 
 { #category : 'accessing' }

@@ -51,11 +51,6 @@ RigBoneSceneVmdRudesheim >> isAfterPhysics [
 		].
 ]
 
-{ #category : 'accessing' }
-RigBoneSceneVmdRudesheim >> isAfterPhysics: aBoolean [
-	isAfterPhysics := aBoolean.
-]
-
 { #category : 'defaults' }
 RigBoneSceneVmdRudesheim >> defaultAppendSource [
 	^ -1.

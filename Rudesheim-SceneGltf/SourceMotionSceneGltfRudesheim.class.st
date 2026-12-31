@@ -28,11 +28,6 @@ SourceMotionSceneGltfRudesheim >> reader [
 		].
 ]
 
-{ #category : 'accessing' }
-SourceMotionSceneGltfRudesheim >> reader: aReaderSceneGltfRudesheim [
-	reader := aReaderSceneGltfRudesheim.
-]
-
 { #category : 'defaults' }
 SourceMotionSceneGltfRudesheim >> defaultChannels [
 	^ #(  ).
@@ -45,11 +40,6 @@ SourceMotionSceneGltfRudesheim >> channels [
 		[
 			channels := self defaultChannels.
 		].
-]
-
-{ #category : 'accessing' }
-SourceMotionSceneGltfRudesheim >> channels: anArray [
-	channels := anArray.
 ]
 
 { #category : 'accessing' }
@@ -218,20 +208,21 @@ SourceMotionSceneGltfRudesheim >> boneTransformsAt: aSecondsNumber [
 SourceMotionSceneGltfRudesheim >> morphWeightsAt: aSecondsNumber [
 	|
 		weights
+		names
 		weightsPathGltfClass
 	|
 
 	weightsPathGltfClass := Rudesheim Scene Gltf WeightsPath.
-	weights := Dictionary new.
 
+	weights :=
 	(
 		self channels
 			select:
 			[ :each |
 				each path = weightsPathGltfClass.
 			]
-	)
-		do:
+	) asArray
+		flatCollect:
 		[ :channel |
 			|
 				node
@@ -256,29 +247,61 @@ SourceMotionSceneGltfRudesheim >> morphWeightsAt: aSecondsNumber [
 			(
 				self reader
 					morphNamesOf:	mesh
-			)
+			) asArray
 				with:
 				(
 					channel
 						valueAt:	aSecondsNumber
-				)
-				do:
+				) asArray
+				collect:
 				[ :name :weight |
-					(
-						weights
-							includesKey:	name
-					)
-						ifTrue:
-						[
-							Error
-								signal:	'two meshes animate a morph named ' , name.
-						].
-
-					weights
-						at:	name
-						put:	weight.
+					name -> weight.
 				].
 		].
 
-	^ weights.
+	names :=
+		weights
+			collect:
+			[ :each |
+				each key.
+			].
+
+	names
+		detect:
+		[ :each |
+			1 <
+			(
+				names
+					occurrencesOf:	each
+			).
+		]
+		ifFound:
+		[ :each |
+			Error
+				signal:	'two meshes animate a morph named ' , each.
+		].
+
+	^ weights asDictionary.
+]
+
+{ #category : 'instance creation' }
+SourceMotionSceneGltfRudesheim class >> fromReader: aReaderSceneGltfRudesheim
+animation: anAnimationDictionary [
+	^ self new
+		setFromReader:	aReaderSceneGltfRudesheim
+		animation:	anAnimationDictionary;
+		yourself.
+]
+
+{ #category : 'initialization' }
+SourceMotionSceneGltfRudesheim >> setFromReader: aReaderSceneGltfRudesheim
+animation: anAnimationDictionary [
+	convention := aReaderSceneGltfRudesheim convention.
+	bones := aReaderSceneGltfRudesheim bones.
+	reader := aReaderSceneGltfRudesheim.
+
+	channels :=
+		Rudesheim Scene Gltf Channel
+			allOf:	anAnimationDictionary
+			in:	aReaderSceneGltfRudesheim document.
 ]

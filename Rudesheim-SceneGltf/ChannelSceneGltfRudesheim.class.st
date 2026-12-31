@@ -31,11 +31,6 @@ ChannelSceneGltfRudesheim >> node [
 		].
 ]
 
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> node: anInteger [
-	node := anInteger.
-]
-
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultPath [
 	^ self
@@ -49,11 +44,6 @@ ChannelSceneGltfRudesheim >> path [
 		[
 			path := self defaultPath.
 		].
-]
-
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> path: aPathClass [
-	path := aPathClass.
 ]
 
 { #category : 'defaults' }
@@ -71,11 +61,6 @@ ChannelSceneGltfRudesheim >> times [
 		].
 ]
 
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> times: anArray [
-	times := anArray.
-]
-
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultValues [
 	^ self
@@ -91,11 +76,6 @@ ChannelSceneGltfRudesheim >> values [
 		].
 ]
 
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> values: anArray [
-	values := anArray.
-]
-
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultIsStep [
 	^ false.
@@ -108,11 +88,6 @@ ChannelSceneGltfRudesheim >> isStep [
 		[
 			isStep := self defaultIsStep.
 		].
-]
-
-{ #category : 'accessing' }
-ChannelSceneGltfRudesheim >> isStep: aBoolean [
-	isStep := aBoolean.
 ]
 
 { #category : 'instance creation' }
@@ -147,10 +122,84 @@ in: aDocumentSceneGltfRudesheim [
 ChannelSceneGltfRudesheim class >> of: aChannelDictionary
 sampler: aSamplerDictionary
 in: aDocumentSceneGltfRudesheim [
+	^ self new
+		setFromChannel:	aChannelDictionary
+		sampler:	aSamplerDictionary
+		in:	aDocumentSceneGltfRudesheim;
+		yourself.
+]
+
+{ #category : 'sampling' }
+ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
+	|
+		next
+		previous
+		start
+		from
+		fraction
+	|
+
+	next :=
+		self times
+			findFirst:
+			[ :each |
+				aSecondsNumber < each.
+			].
+
+	0 = next
+		ifTrue:
+		[
+			^ self values last.
+		].
+
+	1 = next
+		ifTrue:
+		[
+			^ self values first.
+		].
+
+	previous := next - 1.
+
+	from :=
+		self values
+			at:	previous.
+
+	self isStep
+		ifTrue:
+		[
+			^ from.
+		].
+
+	start :=
+		self times
+			at:	previous.
+
+	fraction :=
+		aSecondsNumber - start /
+		(
+			(
+				self times
+					at:	next
+			) - start
+		).
+
+	^ self path
+		interpolate:	from
+		to:
+		(
+			self values
+				at:	next
+		)
+		by:	fraction.
+]
+
+{ #category : 'initialization' }
+ChannelSceneGltfRudesheim >> setFromChannel: aChannelDictionary
+sampler: aSamplerDictionary
+in: aDocumentSceneGltfRudesheim [
 	|
 		interpolation
-		times
-		values
+		outputs
 		width
 		target
 	|
@@ -181,7 +230,7 @@ in: aDocumentSceneGltfRudesheim [
 					at:	'input'
 			).
 
-	values :=
+	outputs :=
 		aDocumentSceneGltfRudesheim
 			valuesOfAccessor:
 			(
@@ -189,107 +238,37 @@ in: aDocumentSceneGltfRudesheim [
 					at:	'output'
 			).
 
-	width := values size // times size.
+	width := outputs size // times size.
 
 	target :=
 		aChannelDictionary
 			at:	'target'.
 
-	^ self new
-		node:
-		(
-			target
-				at:	'node'
-		);
-		path:
-		(
-			Rudesheim Scene Gltf ChannelPath
-				forKey:
-				(
-					target
-						at:	'path'
-				)
-		);
-		times:	times;
-		values:
-		(
+	node :=
+		target
+			at:	'node'.
+
+	path :=
+		Rudesheim Scene Gltf ChannelPath
+			forKey:
 			(
-				1
-					to:	times size
-			) asArray
-				collect:
-				[ :each |
-					(
-						values
-							copyFrom:	( each - 1 ) * width + 1
-							to:	each * width
-					) asArray.
-				]
-		);
-		isStep:	interpolation = 'STEP';
-		yourself.
-]
+				target
+					at:	'path'
+			).
 
-{ #category : 'sampling' }
-ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
-	|
-		next
-		from
-		fraction
-	|
-
-	next :=
-		self times
-			findFirst:
-			[ :each |
-				aSecondsNumber < each.
-			].
-
-	0 = next
-		ifTrue:
-		[
-			^ self values last.
+	values :=
+	(
+		1
+			to:	times size
+	) asArray
+		collect:
+		[ :each |
+			(
+				outputs
+					copyFrom:	( each - 1 ) * width + 1
+					to:	each * width
+			) asArray.
 		].
 
-	1 = next
-		ifTrue:
-		[
-			^ self values first.
-		].
-
-	from :=
-		self values
-			at:	next - 1.
-
-	self isStep
-		ifTrue:
-		[
-			^ from.
-		].
-
-	fraction :=
-		aSecondsNumber -
-		(
-			self times
-				at:	next - 1
-		) /
-		(
-			(
-				self times
-					at:	next
-			) -
-			(
-				self times
-					at:	next - 1
-			)
-		).
-
-	^ self path
-		interpolate:	from
-		to:
-		(
-			self values
-				at:	next
-		)
-		by:	fraction.
+	isStep := interpolation = 'STEP'.
 ]

@@ -29,11 +29,6 @@ CurveSceneVmdRudesheim >> firstX [
 		].
 ]
 
-{ #category : 'accessing' }
-CurveSceneVmdRudesheim >> firstX: aNumber [
-	firstX := aNumber.
-]
-
 { #category : 'defaults' }
 CurveSceneVmdRudesheim >> defaultFirstY [
 	^ 20 / 127.
@@ -46,11 +41,6 @@ CurveSceneVmdRudesheim >> firstY [
 		[
 			firstY := self defaultFirstY.
 		].
-]
-
-{ #category : 'accessing' }
-CurveSceneVmdRudesheim >> firstY: aNumber [
-	firstY := aNumber.
 ]
 
 { #category : 'defaults' }
@@ -67,11 +57,6 @@ CurveSceneVmdRudesheim >> secondX [
 		].
 ]
 
-{ #category : 'accessing' }
-CurveSceneVmdRudesheim >> secondX: aNumber [
-	secondX := aNumber.
-]
-
 { #category : 'defaults' }
 CurveSceneVmdRudesheim >> defaultSecondY [
 	^ 107 / 127.
@@ -86,36 +71,12 @@ CurveSceneVmdRudesheim >> secondY [
 		].
 ]
 
-{ #category : 'accessing' }
-CurveSceneVmdRudesheim >> secondY: aNumber [
-	secondY := aNumber.
-]
-
 { #category : 'instance creation' }
 CurveSceneVmdRudesheim class >> bytes: aByteArray
 at: anOffsetInteger [
-	"x1 y1 x2 y2 lie 4 bytes apart, each 0 to 127"
 	^ self new
-		firstX:
-		(
-			aByteArray
-				at:	anOffsetInteger
-		) / 127;
-		firstY:
-		(
-			aByteArray
-				at:	anOffsetInteger + 4
-		) / 127;
-		secondX:
-		(
-			aByteArray
-				at:	anOffsetInteger + 8
-		) / 127;
-		secondY:
-		(
-			aByteArray
-				at:	anOffsetInteger + 12
-		) / 127;
+		setBytes:	aByteArray
+		at:	anOffsetInteger;
 		yourself.
 ]
 
@@ -125,10 +86,12 @@ first: aFirstNumber
 second: aSecondNumber [
 	|
 		rest
+		triple
 	|
 
 	rest := 1 - aParameterNumber.
-	^ ( 3 * rest * rest * aParameterNumber * aFirstNumber ) + ( 3 * rest * aParameterNumber * aParameterNumber * aSecondNumber ) + ( aParameterNumber * aParameterNumber * aParameterNumber ).
+	triple := 3 * rest.
+	^ ( triple * rest * aParameterNumber * aFirstNumber ) + ( triple * aParameterNumber * aParameterNumber * aSecondNumber ) + ( aParameterNumber * aParameterNumber * aParameterNumber ).
 ]
 
 { #category : 'evaluating' }
@@ -137,35 +100,42 @@ CurveSceneVmdRudesheim >> valueAt: aFractionNumber [
 	|
 		low
 		high
-		middle
+		halfway
 	|
 
 	low := 0.0.
 	high := 1.0.
 
+	halfway :=
+	[
+		( ( low + high ) ) / 2.
+	].
+
 	20
 		timesRepeat:
 		[
-			middle :=
-			( ( low + high ) ) / 2.
+			|
+				middle
+				isShort
+			|
 
+			middle := halfway value.
+
+			isShort :=
 			(
 				self
 					bezier:	middle
 					first:	self firstX
 					second:	self secondX
-			) < aFractionNumber
+			) < aFractionNumber.
+
+			isShort
 				ifTrue:
 				[
 					low := middle.
 				].
 
-			(
-				self
-					bezier:	middle
-					first:	self firstX
-					second:	self secondX
-			) < aFractionNumber
+			isShort
 				ifFalse:
 				[
 					high := middle.
@@ -173,7 +143,36 @@ CurveSceneVmdRudesheim >> valueAt: aFractionNumber [
 		].
 
 	^ self
-		bezier:	( low + high ) / 2
+		bezier:	halfway value
 		first:	self firstY
 		second:	self secondY.
+]
+
+{ #category : 'initialization' }
+CurveSceneVmdRudesheim >> setBytes: aByteArray
+at: anOffsetInteger [
+	"x1 y1 x2 y2 lie 4 bytes apart, each 0 to 127"
+	firstX :=
+	(
+		aByteArray
+			at:	anOffsetInteger
+	) / 127.
+
+	firstY :=
+	(
+		aByteArray
+			at:	anOffsetInteger + 4
+	) / 127.
+
+	secondX :=
+	(
+		aByteArray
+			at:	anOffsetInteger + 8
+	) / 127.
+
+	secondY :=
+	(
+		aByteArray
+			at:	anOffsetInteger + 12
+	) / 127.
 ]

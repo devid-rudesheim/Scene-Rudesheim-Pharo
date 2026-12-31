@@ -10,15 +10,3 @@ Class {
 GltfNormalAttributeSceneRudesheim class >> key [
 	^ 'NORMAL'.
 ]
-
-{ #category : 'reading' }
-GltfNormalAttributeSceneRudesheim class >> read: aDictionary
-in: aDocumentSceneGltfRudesheim [
-	^ Rudesheim Scene Bytes
-		bytesOfFloats:
-		(
-			self
-				required:	aDictionary
-				in:	aDocumentSceneGltfRudesheim
-		).
-]

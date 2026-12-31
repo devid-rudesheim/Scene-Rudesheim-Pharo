@@ -39,11 +39,6 @@ BodiesPhysicsSceneRudesheim >> names [
 		].
 ]
 
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> names: anArray [
-	names := anArray.
-]
-
 { #category : 'defaults' }
 BodiesPhysicsSceneRudesheim >> defaultBones [
 	^ ByteArray new.
@@ -56,11 +51,6 @@ BodiesPhysicsSceneRudesheim >> bones [
 		[
 			bones := self defaultBones.
 		].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> bones: aByteArray [
-	bones := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -77,11 +67,6 @@ BodiesPhysicsSceneRudesheim >> groups [
 		].
 ]
 
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> groups: aByteArray [
-	groups := aByteArray.
-]
-
 { #category : 'defaults' }
 BodiesPhysicsSceneRudesheim >> defaultMasks [
 	^ ByteArray new.
@@ -94,11 +79,6 @@ BodiesPhysicsSceneRudesheim >> masks [
 		[
 			masks := self defaultMasks.
 		].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> masks: aByteArray [
-	masks := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -115,11 +95,6 @@ BodiesPhysicsSceneRudesheim >> shapes [
 		].
 ]
 
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> shapes: aByteArray [
-	shapes := aByteArray.
-]
-
 { #category : 'defaults' }
 BodiesPhysicsSceneRudesheim >> defaultSizes [
 	^ ByteArray new.
@@ -132,11 +107,6 @@ BodiesPhysicsSceneRudesheim >> sizes [
 		[
 			sizes := self defaultSizes.
 		].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> sizes: aByteArray [
-	sizes := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -153,11 +123,6 @@ BodiesPhysicsSceneRudesheim >> positions [
 		].
 ]
 
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> positions: aByteArray [
-	positions := aByteArray.
-]
-
 { #category : 'defaults' }
 BodiesPhysicsSceneRudesheim >> defaultRotations [
 	^ ByteArray new.
@@ -170,11 +135,6 @@ BodiesPhysicsSceneRudesheim >> rotations [
 		[
 			rotations := self defaultRotations.
 		].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> rotations: aByteArray [
-	rotations := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -191,11 +151,6 @@ BodiesPhysicsSceneRudesheim >> masses [
 		].
 ]
 
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> masses: aByteArray [
-	masses := aByteArray.
-]
-
 { #category : 'defaults' }
 BodiesPhysicsSceneRudesheim >> defaultLinearDampings [
 	^ ByteArray new.
@@ -208,11 +163,6 @@ BodiesPhysicsSceneRudesheim >> linearDampings [
 		[
 			linearDampings := self defaultLinearDampings.
 		].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> linearDampings: aByteArray [
-	linearDampings := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -229,11 +179,6 @@ BodiesPhysicsSceneRudesheim >> angularDampings [
 		].
 ]
 
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> angularDampings: aByteArray [
-	angularDampings := aByteArray.
-]
-
 { #category : 'defaults' }
 BodiesPhysicsSceneRudesheim >> defaultRestitutions [
 	^ ByteArray new.
@@ -246,11 +191,6 @@ BodiesPhysicsSceneRudesheim >> restitutions [
 		[
 			restitutions := self defaultRestitutions.
 		].
-]
-
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> restitutions: aByteArray [
-	restitutions := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -267,11 +207,6 @@ BodiesPhysicsSceneRudesheim >> frictions [
 		].
 ]
 
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> frictions: aByteArray [
-	frictions := aByteArray.
-]
-
 { #category : 'defaults' }
 BodiesPhysicsSceneRudesheim >> defaultModes [
 	^ ByteArray new.
@@ -286,7 +221,76 @@ BodiesPhysicsSceneRudesheim >> modes [
 		].
 ]
 
-{ #category : 'accessing' }
-BodiesPhysicsSceneRudesheim >> modes: aByteArray [
-	modes := aByteArray.
+{ #category : 'instance creation' }
+BodiesPhysicsSceneRudesheim class >> count: aCountInteger [
+	^ self new
+		setCount:	aCountInteger;
+		yourself.
+]
+
+{ #category : 'initialization' }
+BodiesPhysicsSceneRudesheim >> setCount: aCountInteger [
+	|
+		wordBytes
+		vectorBytes
+	|
+
+	wordBytes := aCountInteger * 4.
+	vectorBytes := aCountInteger * 12.
+
+	names :=
+		Array
+			new:	aCountInteger.
+
+	bones :=
+		ByteArray
+			new:	wordBytes.
+
+	groups :=
+		ByteArray
+			new:	aCountInteger.
+
+	masks :=
+		ByteArray
+			new:	aCountInteger * 2.
+
+	shapes :=
+		ByteArray
+			new:	aCountInteger.
+
+	sizes :=
+		ByteArray
+			new:	vectorBytes.
+
+	positions :=
+		ByteArray
+			new:	vectorBytes.
+
+	rotations :=
+		ByteArray
+			new:	aCountInteger * 16.
+
+	masses :=
+		ByteArray
+			new:	wordBytes.
+
+	linearDampings :=
+		ByteArray
+			new:	wordBytes.
+
+	angularDampings :=
+		ByteArray
+			new:	wordBytes.
+
+	restitutions :=
+		ByteArray
+			new:	wordBytes.
+
+	frictions :=
+		ByteArray
+			new:	wordBytes.
+
+	modes :=
+		ByteArray
+			new:	aCountInteger.
 ]

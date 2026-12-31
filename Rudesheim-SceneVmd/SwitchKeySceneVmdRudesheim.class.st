@@ -27,11 +27,6 @@ SwitchKeySceneVmdRudesheim >> frame [
 		].
 ]
 
-{ #category : 'accessing' }
-SwitchKeySceneVmdRudesheim >> frame: anInteger [
-	frame := anInteger.
-]
-
 { #category : 'defaults' }
 SwitchKeySceneVmdRudesheim >> defaultIsEnabled [
 	^ true.
@@ -46,7 +41,18 @@ SwitchKeySceneVmdRudesheim >> isEnabled [
 		].
 ]
 
-{ #category : 'accessing' }
-SwitchKeySceneVmdRudesheim >> isEnabled: aBoolean [
+{ #category : 'instance creation' }
+SwitchKeySceneVmdRudesheim class >> frame: aFrameInteger
+isEnabled: aBoolean [
+	^ self new
+		setFrame:	aFrameInteger
+		isEnabled:	aBoolean;
+		yourself.
+]
+
+{ #category : 'initialization' }
+SwitchKeySceneVmdRudesheim >> setFrame: aFrameInteger
+isEnabled: aBoolean [
+	frame := aFrameInteger.
 	isEnabled := aBoolean.
 ]

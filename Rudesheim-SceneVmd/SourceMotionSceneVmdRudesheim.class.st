@@ -31,11 +31,6 @@ SourceMotionSceneVmdRudesheim >> document [
 		].
 ]
 
-{ #category : 'accessing' }
-SourceMotionSceneVmdRudesheim >> document: aDocumentSceneVmdRudesheim [
-	document := aDocumentSceneVmdRudesheim.
-]
-
 { #category : 'defaults' }
 SourceMotionSceneVmdRudesheim >> defaultRig [
 	^ self
@@ -49,11 +44,6 @@ SourceMotionSceneVmdRudesheim >> rig [
 		[
 			rig := self defaultRig.
 		].
-]
-
-{ #category : 'accessing' }
-SourceMotionSceneVmdRudesheim >> rig: aRigSceneVmdRudesheim [
-	rig := aRigSceneVmdRudesheim.
 ]
 
 { #category : 'defaults' }
@@ -98,10 +88,8 @@ SourceMotionSceneVmdRudesheim >> morphNames: aDictionary [
 SourceMotionSceneVmdRudesheim class >> on: aDocumentSceneVmdRudesheim
 rig: aRigSceneVmdRudesheim [
 	^ self new
-		document:	aDocumentSceneVmdRudesheim;
+		setDocument:	aDocumentSceneVmdRudesheim
 		rig:	aRigSceneVmdRudesheim;
-		bones:	aRigSceneVmdRudesheim bones;
-		convention:	aRigSceneVmdRudesheim convention;
 		yourself.
 ]
 
@@ -138,30 +126,19 @@ SourceMotionSceneVmdRudesheim >> collectBoneNames [
 
 { #category : 'private' }
 SourceMotionSceneVmdRudesheim >> collectMorphNames [
-	"name in the VMD file -> name in the model"
-	|
-		names
-	|
-
-	names := Dictionary new.
-
-	self rig morphNames
-		do:
-		[ :each |
-			names
-				at:
+	"name in the VMD file -> name in the model. Reversed, so that the first of two names sharing a frame name wins."
+	^
+	(
+		self rig morphNames asArray reversed
+			collect:
+			[ :each |
 				(
 					self
 						frameNameOf:	each
 						length:	15
-				)
-				ifAbsentPut:
-				[
-					each.
-				].
-		].
-
-	^ names.
+				) -> each.
+			]
+	) asDictionary.
 ]
 
 { #category : 'testing' }
@@ -437,31 +414,33 @@ at: aFrameNumber [
 
 { #category : 'sampling' }
 SourceMotionSceneVmdRudesheim >> morphWeightsAt: aSecondsNumber [
-	|
-		weights
-	|
-
-	weights := Dictionary new.
-
-	self document morphKeys
-		keysAndValuesDo:
-		[ :each :keys |
-			self morphNames
-				at:	each
-				ifPresent:
-				[ :name |
-					weights
-						at:	name
-						put:
+	^
+	(
+		(
+			self document morphKeys keys asArray
+				select:
+				[ :each |
+					self morphNames
+						includesKey:	each.
+				]
+		)
+			collect:
+			[ :each |
+				(
+					self morphNames
+						at:	each
+				) ->
+				(
+					self
+						weightOf:
 						(
-							self
-								weightOf:	keys
-								at:	aSecondsNumber * 30
-						).
-				].
-		].
-
-	^ weights.
+							self document morphKeys
+								at:	each
+						)
+						at:	aSecondsNumber * 30
+				).
+			]
+	) asDictionary.
 ]
 
 { #category : 'defaults' }
@@ -485,4 +464,13 @@ SourceMotionSceneVmdRudesheim >> order [
 { #category : 'accessing' }
 SourceMotionSceneVmdRudesheim >> order: anArray [
 	order := anArray.
+]
+
+{ #category : 'initialization' }
+SourceMotionSceneVmdRudesheim >> setDocument: aDocumentSceneVmdRudesheim
+rig: aRigSceneVmdRudesheim [
+	document := aDocumentSceneVmdRudesheim.
+	rig := aRigSceneVmdRudesheim.
+	bones := aRigSceneVmdRudesheim bones.
+	convention := aRigSceneVmdRudesheim convention.
 ]

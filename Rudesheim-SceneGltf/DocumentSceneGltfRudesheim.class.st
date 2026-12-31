@@ -30,11 +30,6 @@ DocumentSceneGltfRudesheim >> file [
 		].
 ]
 
-{ #category : 'accessing' }
-DocumentSceneGltfRudesheim >> file: aFileReference [
-	file := aFileReference.
-]
-
 { #category : 'defaults' }
 DocumentSceneGltfRudesheim >> defaultJson [
 	^ self
@@ -90,73 +85,9 @@ DocumentSceneGltfRudesheim >> buffers [
 
 { #category : 'instance creation' }
 DocumentSceneGltfRudesheim class >> onFile: aFileReference [
-	|
-		document
-		bytes
-		jsonSize
-	|
-
-	document :=
-		self new
-			file:	aFileReference;
-			yourself.
-
-	bytes :=
-		aFileReference
-			binaryReadStreamDo:
-			[ :stream |
-				stream upToEnd.
-			].
-
-	(
-		bytes
-			beginsWith:	'glTF' asByteArray
-	)
-		ifFalse:
-		[
-			^ document
-				json:
-				(
-					document
-						parse:	bytes
-				);
-				yourself.
-		].
-
-	jsonSize :=
-		bytes
-			unsignedLongAt:	13.
-
-	document
-		json:
-		(
-			document
-				parse:
-				(
-					bytes
-						copyFrom:	21
-						to:	20 + jsonSize
-				)
-		).
-
-	20 + jsonSize < bytes size
-		ifTrue:
-		[
-			document
-				binaryChunk:
-				(
-					bytes
-						copyFrom:	29 + jsonSize
-						to:
-							28 + jsonSize +
-							(
-								bytes
-									unsignedLongAt:	21 + jsonSize
-							)
-				).
-		].
-
-	^ document.
+	^ self new
+		setFromFile:	aFileReference;
+		yourself.
 ]
 
 { #category : 'reading' }
@@ -588,5 +519,65 @@ DocumentSceneGltfRudesheim >> valuesOfAccessor: anInteger [
 		collect:
 		[ :each |
 			each / divisor.
+		].
+]
+
+{ #category : 'initialization' }
+DocumentSceneGltfRudesheim >> setFromFile: aFileReference [
+	|
+		bytes
+		jsonEnd
+		chunkSize
+	|
+
+	file := aFileReference.
+
+	bytes :=
+		aFileReference
+			binaryReadStreamDo:
+			[ :stream |
+				stream upToEnd.
+			].
+
+	(
+		bytes
+			beginsWith:	'glTF' asByteArray
+	)
+		ifFalse:
+		[
+			json :=
+				self
+					parse:	bytes.
+
+			^ self.
+		].
+
+	jsonEnd :=
+		20 +
+		(
+			bytes
+				unsignedLongAt:	13
+		).
+
+	json :=
+		self
+			parse:
+			(
+				bytes
+					copyFrom:	21
+					to:	jsonEnd
+			).
+
+	jsonEnd < bytes size
+		ifTrue:
+		[
+			chunkSize :=
+				bytes
+					unsignedLongAt:	jsonEnd + 1.
+
+			binaryChunk :=
+				bytes
+					copyFrom:	jsonEnd + 9
+					to:	jsonEnd + 8 + chunkSize.
 		].
 ]

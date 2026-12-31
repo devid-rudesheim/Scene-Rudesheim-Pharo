@@ -120,3 +120,15 @@ LinkSceneVmdRudesheim >> singleAxis [
 
 	^ free first.
 ]
+
+{ #category : 'instance creation' }
+LinkSceneVmdRudesheim class >> bone: aBoneInteger [
+	^ self new
+		setBone:	aBoneInteger;
+		yourself.
+]
+
+{ #category : 'initialization' }
+LinkSceneVmdRudesheim >> setBone: aBoneInteger [
+	bone := aBoneInteger.
+]

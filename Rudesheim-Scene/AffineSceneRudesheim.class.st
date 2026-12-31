@@ -26,15 +26,10 @@ AffineSceneRudesheim >> rows [
 		].
 ]
 
-{ #category : 'accessing' }
-AffineSceneRudesheim >> rows: anArray [
-	rows := anArray.
-]
-
 { #category : 'instance creation' }
 AffineSceneRudesheim class >> rows: anArray [
 	^ self new
-		rows:	anArray;
+		setRows:	anArray;
 		yourself.
 ]
 
@@ -299,9 +294,16 @@ AffineSceneRudesheim >> checkRigid [
 
 { #category : 'accessing' }
 AffineSceneRudesheim >> row: aRowInteger [
+	|
+		start
+	|
+
+	start :=
+	( ( aRowInteger - 1 ) ) * 4.
+
 	^ self rows
-		copyFrom:	( aRowInteger - 1 ) * 4 + 1
-		to:	( aRowInteger - 1 ) * 4 + 3.
+		copyFrom:	start + 1
+		to:	start + 3.
 ]
 
 { #category : 'accessing' }
@@ -313,4 +315,9 @@ AffineSceneRudesheim >> column: aColumnInteger [
 				atRow:	each
 				column:	aColumnInteger.
 		].
+]
+
+{ #category : 'initialization' }
+AffineSceneRudesheim >> setRows: anArray [
+	rows := anArray.
 ]

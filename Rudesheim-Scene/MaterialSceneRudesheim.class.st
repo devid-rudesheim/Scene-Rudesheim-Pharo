@@ -38,11 +38,6 @@ MaterialSceneRudesheim >> name [
 		].
 ]
 
-{ #category : 'accessing' }
-MaterialSceneRudesheim >> name: aString [
-	name := aString.
-]
-
 { #category : 'defaults' }
 MaterialSceneRudesheim >> defaultIndexStart [
 	^ 0.
@@ -55,11 +50,6 @@ MaterialSceneRudesheim >> indexStart [
 		[
 			indexStart := self defaultIndexStart.
 		].
-]
-
-{ #category : 'accessing' }
-MaterialSceneRudesheim >> indexStart: anInteger [
-	indexStart := anInteger.
 ]
 
 { #category : 'defaults' }
@@ -95,11 +85,6 @@ MaterialSceneRudesheim >> diffuse [
 		].
 ]
 
-{ #category : 'accessing' }
-MaterialSceneRudesheim >> diffuse: anArray [
-	diffuse := anArray.
-]
-
 { #category : 'defaults' }
 MaterialSceneRudesheim >> defaultAmbient [
 	^ #( 0 0 0 ).
@@ -112,11 +97,6 @@ MaterialSceneRudesheim >> ambient [
 		[
 			ambient := self defaultAmbient.
 		].
-]
-
-{ #category : 'accessing' }
-MaterialSceneRudesheim >> ambient: anArray [
-	ambient := anArray.
 ]
 
 { #category : 'defaults' }
@@ -133,11 +113,6 @@ MaterialSceneRudesheim >> edgeColor [
 		].
 ]
 
-{ #category : 'accessing' }
-MaterialSceneRudesheim >> edgeColor: anArray [
-	edgeColor := anArray.
-]
-
 { #category : 'defaults' }
 MaterialSceneRudesheim >> defaultEdgeWidth [
 	^ 0.
@@ -150,11 +125,6 @@ MaterialSceneRudesheim >> edgeWidth [
 		[
 			edgeWidth := self defaultEdgeWidth.
 		].
-]
-
-{ #category : 'accessing' }
-MaterialSceneRudesheim >> edgeWidth: aNumber [
-	edgeWidth := aNumber.
 ]
 
 { #category : 'defaults' }
@@ -171,11 +141,6 @@ MaterialSceneRudesheim >> isEdged [
 		].
 ]
 
-{ #category : 'accessing' }
-MaterialSceneRudesheim >> isEdged: aBoolean [
-	isEdged := aBoolean.
-]
-
 { #category : 'defaults' }
 MaterialSceneRudesheim >> defaultIsDoubleSided [
 	^ false.
@@ -188,11 +153,6 @@ MaterialSceneRudesheim >> isDoubleSided [
 		[
 			isDoubleSided := self defaultIsDoubleSided.
 		].
-]
-
-{ #category : 'accessing' }
-MaterialSceneRudesheim >> isDoubleSided: aBoolean [
-	isDoubleSided := aBoolean.
 ]
 
 { #category : 'defaults' }
@@ -264,9 +224,4 @@ MaterialSceneRudesheim >> sphereMode [
 		[
 			sphereMode := self defaultSphereMode.
 		].
-]
-
-{ #category : 'accessing' }
-MaterialSceneRudesheim >> sphereMode: anInteger [
-	sphereMode := anInteger.
 ]

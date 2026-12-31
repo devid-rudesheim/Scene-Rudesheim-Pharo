@@ -27,15 +27,10 @@ BuilderSceneRudesheim >> manifest [
 		].
 ]
 
-{ #category : 'accessing' }
-BuilderSceneRudesheim >> manifest: aFileReference [
-	manifest := aFileReference.
-]
-
 { #category : 'instance creation' }
 BuilderSceneRudesheim class >> onManifest: aFileReference [
 	^ self new
-		manifest:	aFileReference;
+		setManifest:	aFileReference;
 		yourself.
 ]
 
@@ -73,14 +68,8 @@ BuilderSceneRudesheim >> graphicsModelFor: aManifestEntrySceneRudesheim [
 		entry:	aManifestEntrySceneRudesheim.
 
 	sourceModel
-		name:	aManifestEntrySceneRudesheim name;
-		license:	aManifestEntrySceneRudesheim license;
-		source:	aManifestEntrySceneRudesheim path;
-		contentHash:
-		(
-			self
-				contentHashOf:	file
-		).
+		setDescriptionBy:	aManifestEntrySceneRudesheim
+		file:	file.
 
 	graphicsModel :=
 		sceneNamespace Converter
@@ -129,12 +118,6 @@ BuilderSceneRudesheim >> buildInto: aFileReference [
 ]
 
 { #category : 'building' }
-BuilderSceneRudesheim >> contentHashOf: aFileReference [
-	^ self class
-		contentHashOf:	aFileReference.
-]
-
-{ #category : 'building' }
 BuilderSceneRudesheim class >> contentHashOf: aFileReference [
 	^
 	(
@@ -174,17 +157,14 @@ BuilderSceneRudesheim >> motionFor: aManifestMotionEntrySceneRudesheim [
 		entry:	aManifestMotionEntrySceneRudesheim.
 
 	sourceMotion
-		name:	aManifestMotionEntrySceneRudesheim name;
-		license:	aManifestMotionEntrySceneRudesheim license;
-		source:	aManifestMotionEntrySceneRudesheim path;
-		contentHash:
-		(
-			self
-				contentHashOf:	file
-		);
-		frameRate:	aManifestMotionEntrySceneRudesheim frameRate;
-		isLooping:	aManifestMotionEntrySceneRudesheim isLooping.
+		setDescriptionBy:	aManifestMotionEntrySceneRudesheim
+		file:	file.
 
 	^ sceneNamespace MotionConverter
 		convert:	sourceMotion.
+]
+
+{ #category : 'initialization' }
+BuilderSceneRudesheim >> setManifest: aFileReference [
+	manifest := aFileReference.
 ]

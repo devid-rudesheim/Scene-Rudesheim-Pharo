@@ -29,11 +29,6 @@ ComponentSceneGltfRudesheim >> code [
 		].
 ]
 
-{ #category : 'accessing' }
-ComponentSceneGltfRudesheim >> code: anInteger [
-	code := anInteger.
-]
-
 { #category : 'defaults' }
 ComponentSceneGltfRudesheim >> defaultSize [
 	^ 4.
@@ -48,11 +43,6 @@ ComponentSceneGltfRudesheim >> size [
 		].
 ]
 
-{ #category : 'accessing' }
-ComponentSceneGltfRudesheim >> size: anInteger [
-	size := anInteger.
-]
-
 { #category : 'defaults' }
 ComponentSceneGltfRudesheim >> defaultDivisor [
 	^ 1.
@@ -65,11 +55,6 @@ ComponentSceneGltfRudesheim >> divisor [
 		[
 			divisor := self defaultDivisor.
 		].
-]
-
-{ #category : 'accessing' }
-ComponentSceneGltfRudesheim >> divisor: aNumber [
-	divisor := aNumber.
 ]
 
 { #category : 'defaults' }
@@ -90,20 +75,15 @@ ComponentSceneGltfRudesheim >> reading [
 		].
 ]
 
-{ #category : 'accessing' }
-ComponentSceneGltfRudesheim >> reading: aBlockClosure [
-	reading := aBlockClosure.
-]
-
 { #category : 'instance creation' }
 ComponentSceneGltfRudesheim class >> code: aCodeInteger
 size: aSizeInteger
 divisor: aDivisorNumber
 reading: aReadingBlockClosure [
 	^ self new
-		code:	aCodeInteger;
-		size:	aSizeInteger;
-		divisor:	aDivisorNumber;
+		setCode:	aCodeInteger
+		size:	aSizeInteger
+		divisor:	aDivisorNumber
 		reading:	aReadingBlockClosure;
 		yourself.
 ]
@@ -171,4 +151,15 @@ ComponentSceneGltfRudesheim class >> all [
 					float32AtOffset:	offset.
 			]
 	}.
+]
+
+{ #category : 'initialization' }
+ComponentSceneGltfRudesheim >> setCode: aCodeInteger
+size: aSizeInteger
+divisor: aDivisorNumber
+reading: aReadingBlockClosure [
+	code := aCodeInteger.
+	size := aSizeInteger.
+	divisor := aDivisorNumber.
+	reading := aReadingBlockClosure.
 ]

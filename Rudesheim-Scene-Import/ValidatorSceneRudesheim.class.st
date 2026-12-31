@@ -20,6 +20,7 @@ ValidatorSceneRudesheim class >> checkIndices: aGraphicsModelSceneRudesheim [
 		indices
 		count
 		covered
+		corners
 	|
 
 	indices := aGraphicsModelSceneRudesheim indices.
@@ -32,19 +33,21 @@ ValidatorSceneRudesheim class >> checkIndices: aGraphicsModelSceneRudesheim [
 				signal:	'indices are not triangles'.
 		].
 
-	0
-		to:	indices size // 4 - 1
-		do:
-		[ :each |
-			(
-				indices
-					unsignedLongAt:	each * 4 + 1
-			) < count
-				ifFalse:
-				[
-					Error
-						signal:	'index out of the vertices'.
-				].
+	corners :=
+		Rudesheim Scene Bytes
+			unsignedLongsOf:	indices.
+
+	(
+		corners
+			allSatisfy:
+			[ :each |
+				each < count.
+			]
+	)
+		ifFalse:
+		[
+			Error
+				signal:	'index out of the vertices'.
 		].
 
 	covered :=
@@ -55,7 +58,7 @@ ValidatorSceneRudesheim class >> checkIndices: aGraphicsModelSceneRudesheim [
 				sum + each indexCount.
 			].
 
-	( indices size // 4 ) = covered
+	corners size = covered
 		ifFalse:
 		[
 			Error
@@ -108,9 +111,15 @@ ValidatorSceneRudesheim class >> checkJoints: aGraphicsModelSceneRudesheim [
 				to:	3
 				do:
 				[ :each |
+					|
+						slot
+					|
+
+					slot := vertex * 4 + each.
+
 					(
 						vertices jointIndices
-							unsignedShortAt:	( vertex * 4 + each ) * 2 + 1
+							unsignedShortAt:	slot * 2 + 1
 					) < jointCount
 						ifFalse:
 						[
@@ -122,7 +131,7 @@ ValidatorSceneRudesheim class >> checkJoints: aGraphicsModelSceneRudesheim [
 						total +
 						(
 							vertices jointWeights
-								float32AtOffset:	( vertex * 4 + each ) * 4
+								float32AtOffset:	slot * 4
 						).
 				].
 

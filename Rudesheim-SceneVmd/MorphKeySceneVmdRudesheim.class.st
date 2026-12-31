@@ -27,11 +27,6 @@ MorphKeySceneVmdRudesheim >> frame [
 		].
 ]
 
-{ #category : 'accessing' }
-MorphKeySceneVmdRudesheim >> frame: anInteger [
-	frame := anInteger.
-]
-
 { #category : 'defaults' }
 MorphKeySceneVmdRudesheim >> defaultWeight [
 	^ 0.
@@ -46,7 +41,18 @@ MorphKeySceneVmdRudesheim >> weight [
 		].
 ]
 
-{ #category : 'accessing' }
-MorphKeySceneVmdRudesheim >> weight: aNumber [
-	weight := aNumber.
+{ #category : 'instance creation' }
+MorphKeySceneVmdRudesheim class >> frame: aFrameInteger
+weight: aWeightNumber [
+	^ self new
+		setFrame:	aFrameInteger
+		weight:	aWeightNumber;
+		yourself.
+]
+
+{ #category : 'initialization' }
+MorphKeySceneVmdRudesheim >> setFrame: aFrameInteger
+weight: aWeightNumber [
+	frame := aFrameInteger.
+	weight := aWeightNumber.
 ]

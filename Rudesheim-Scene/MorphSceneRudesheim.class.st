@@ -90,3 +90,47 @@ MorphSceneRudesheim >> normalDeltas [
 MorphSceneRudesheim >> normalDeltas: aByteArray [
 	normalDeltas := aByteArray.
 ]
+
+{ #category : 'instance creation' }
+MorphSceneRudesheim class >> name: aNameString
+vertexIndices: aVertexByteArray
+deltas: aDeltaByteArray [
+	^ self new
+		setName:	aNameString
+		vertexIndices:	aVertexByteArray
+		deltas:	aDeltaByteArray;
+		yourself.
+]
+
+{ #category : 'instance creation' }
+MorphSceneRudesheim class >> name: aNameString
+vertexIndices: aVertexByteArray
+deltas: aDeltaByteArray
+normalDeltas: aNormalByteArray [
+	^ self new
+		setName:	aNameString
+		vertexIndices:	aVertexByteArray
+		deltas:	aDeltaByteArray
+		normalDeltas:	aNormalByteArray;
+		yourself.
+]
+
+{ #category : 'initialization' }
+MorphSceneRudesheim >> setName: aNameString
+vertexIndices: aVertexByteArray
+deltas: aDeltaByteArray [
+	name := aNameString.
+	vertexIndices := aVertexByteArray.
+	deltas := aDeltaByteArray.
+]
+
+{ #category : 'initialization' }
+MorphSceneRudesheim >> setName: aNameString
+vertexIndices: aVertexByteArray
+deltas: aDeltaByteArray
+normalDeltas: aNormalByteArray [
+	name := aNameString.
+	vertexIndices := aVertexByteArray.
+	deltas := aDeltaByteArray.
+	normalDeltas := aNormalByteArray.
+]

@@ -29,11 +29,6 @@ EncodedTextureSceneRudesheim >> bytes [
 		].
 ]
 
-{ #category : 'accessing' }
-EncodedTextureSceneRudesheim >> bytes: aByteArray [
-	bytes := aByteArray.
-]
-
 { #category : 'defaults' }
 EncodedTextureSceneRudesheim >> defaultIsClamped [
 	^ false.
@@ -48,11 +43,6 @@ EncodedTextureSceneRudesheim >> isClamped [
 		].
 ]
 
-{ #category : 'accessing' }
-EncodedTextureSceneRudesheim >> isClamped: aBoolean [
-	isClamped := aBoolean.
-]
-
 { #category : 'defaults' }
 EncodedTextureSceneRudesheim >> defaultIsMipmapped [
 	^ true.
@@ -65,11 +55,6 @@ EncodedTextureSceneRudesheim >> isMipmapped [
 		[
 			isMipmapped := self defaultIsMipmapped.
 		].
-]
-
-{ #category : 'accessing' }
-EncodedTextureSceneRudesheim >> isMipmapped: aBoolean [
-	isMipmapped := aBoolean.
 ]
 
 { #category : 'defaults' }
@@ -88,26 +73,29 @@ EncodedTextureSceneRudesheim >> texture [
 
 { #category : 'converting' }
 EncodedTextureSceneRudesheim >> decodedTexture [
+	^ Rudesheim Scene Texture
+		fromEncodedTexture:	self.
+]
+
+{ #category : 'converting' }
+EncodedTextureSceneRudesheim >> asTextureSceneRudesheim [
+	^ self texture.
+]
+
+{ #category : 'converting' }
+EncodedTextureSceneRudesheim >> rgbaOf: aForm [
 	|
-		form
 		pixels
 		offset
 	|
 
-	form :=
-	(
-		ImageReadWriter
-			formFromStream:	self bytes readStream
-	)
-		asFormOfDepth:	32.
-
 	pixels :=
 		ByteArray
-			new:	form width * form height * 4.
+			new:	aForm width * aForm height * 4.
 
 	offset := 1.
 
-	form bits
+	aForm bits
 		do:
 		[ :each |
 			pixels
@@ -151,15 +139,25 @@ EncodedTextureSceneRudesheim >> decodedTexture [
 			offset := offset + 4.
 		].
 
-	^ Rudesheim Scene Texture new
-		extent:	form extent;
-		pixels:	pixels;
-		isClamped:	self isClamped;
-		isMipmapped:	self isMipmapped;
+	^ pixels.
+]
+
+{ #category : 'instance creation' }
+EncodedTextureSceneRudesheim class >> bytes: aByteArray
+isClamped: aClampBoolean
+isMipmapped: aMipmapBoolean [
+	^ self new
+		setBytes:	aByteArray
+		isClamped:	aClampBoolean
+		isMipmapped:	aMipmapBoolean;
 		yourself.
 ]
 
-{ #category : 'converting' }
-EncodedTextureSceneRudesheim >> asTextureSceneRudesheim [
-	^ self texture.
+{ #category : 'initialization' }
+EncodedTextureSceneRudesheim >> setBytes: aByteArray
+isClamped: aClampBoolean
+isMipmapped: aMipmapBoolean [
+	bytes := aByteArray.
+	isClamped := aClampBoolean.
+	isMipmapped := aMipmapBoolean.
 ]

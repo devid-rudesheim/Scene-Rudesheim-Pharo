@@ -29,11 +29,6 @@ QuaternionSceneRudesheim >> x [
 		].
 ]
 
-{ #category : 'accessing' }
-QuaternionSceneRudesheim >> x: aNumber [
-	x := aNumber.
-]
-
 { #category : 'defaults' }
 QuaternionSceneRudesheim >> defaultY [
 	^ 0.
@@ -46,11 +41,6 @@ QuaternionSceneRudesheim >> y [
 		[
 			y := self defaultY.
 		].
-]
-
-{ #category : 'accessing' }
-QuaternionSceneRudesheim >> y: aNumber [
-	y := aNumber.
 ]
 
 { #category : 'defaults' }
@@ -67,11 +57,6 @@ QuaternionSceneRudesheim >> z [
 		].
 ]
 
-{ #category : 'accessing' }
-QuaternionSceneRudesheim >> z: aNumber [
-	z := aNumber.
-]
-
 { #category : 'defaults' }
 QuaternionSceneRudesheim >> defaultW [
 	^ 1.
@@ -86,20 +71,15 @@ QuaternionSceneRudesheim >> w [
 		].
 ]
 
-{ #category : 'accessing' }
-QuaternionSceneRudesheim >> w: aNumber [
-	w := aNumber.
-]
-
 { #category : 'instance creation' }
 QuaternionSceneRudesheim class >> x: anXNumber
 y: aYNumber
 z: aZNumber
 w: aWNumber [
 	^ self new
-		x:	anXNumber;
-		y:	aYNumber;
-		z:	aZNumber;
+		setX:	anXNumber
+		y:	aYNumber
+		z:	aZNumber
 		w:	aWNumber;
 		yourself.
 ]
@@ -112,6 +92,8 @@ QuaternionSceneRudesheim class >> rotationOf: anAffineSceneRudesheim [
 		largest
 		difference
 		sum
+		plus
+		minus
 	|
 
 	diagonal :=
@@ -123,12 +105,15 @@ QuaternionSceneRudesheim class >> rotationOf: anAffineSceneRudesheim [
 					column:	each.
 			].
 
+	plus := 1 + diagonal first.
+	minus := 1 - diagonal first.
+
 	values :=
 	{
-		( 1 + diagonal first - diagonal second - diagonal third ).
-		( 1 - diagonal first + diagonal second - diagonal third ).
-		( 1 - diagonal first - diagonal second + diagonal third ).
-		( 1 + diagonal first + diagonal second + diagonal third )
+		( plus - diagonal second - diagonal third ).
+		( minus + diagonal second - diagonal third ).
+		( minus - diagonal second + diagonal third ).
+		( plus + diagonal second + diagonal third )
 	}.
 
 	largest :=
@@ -400,9 +385,15 @@ by: aFractionNumber [
 QuaternionSceneRudesheim class >> axis: anArray
 angle: anAngleNumber [
 	"the rotation by anAngleNumber radians about a unit axis"
+	|
+		half
+	|
+
+	half := anAngleNumber / 2.
+
 	^ self
-		vector:	anArray * ( anAngleNumber / 2 ) sin
-		w:	( anAngleNumber / 2 ) cos.
+		vector:	anArray * half sin
+		w:	half cos.
 ]
 
 { #category : 'transforming' }
@@ -499,4 +490,15 @@ QuaternionSceneRudesheim >> vector [
 		self y.
 		self z
 	}.
+]
+
+{ #category : 'initialization' }
+QuaternionSceneRudesheim >> setX: anXNumber
+y: aYNumber
+z: aZNumber
+w: aWNumber [
+	x := anXNumber.
+	y := aYNumber.
+	z := aZNumber.
+	w := aWNumber.
 ]
