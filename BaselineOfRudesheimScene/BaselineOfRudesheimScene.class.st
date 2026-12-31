@@ -18,13 +18,13 @@ BaselineOfRudesheimScene >> baseline: spec [
 				with:
 				[
 					spec
-						repository:	'github://devid-rudesheim/Kernel-Rudesheim-Pharo:develop'.
+						repository:	'github://devid-rudesheim/Kernel-Rudesheim-Pharo:main'.
 				];
 				baseline:	'RudesheimUtility'
 				with:
 				[
 					spec
-						repository:	'github://devid-rudesheim/Utility-Rudesheim-Pharo:develop'.
+						repository:	'github://devid-rudesheim/Utility-Rudesheim-Pharo:main'.
 				];
 				baseline:	'Soil'
 				with:
