@@ -200,3 +200,24 @@ stride: aStrideInteger [
 				].
 		].
 ]
+
+{ #category : 'converting' }
+BytesSceneRudesheim class >> bytesOfSignedIntegers: aCollection [
+	|
+		bytes
+	|
+
+	bytes :=
+		ByteArray
+			new:	aCollection size * 4.
+
+	aCollection asArray
+		doWithIndex:
+		[ :each :index |
+			bytes
+				signedLongAt:	( index - 1 ) * 4 + 1
+				put:	each.
+		].
+
+	^ bytes.
+]

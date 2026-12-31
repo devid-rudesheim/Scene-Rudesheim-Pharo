@@ -160,35 +160,3 @@ SkeletonSceneRudesheim >> indexOfBoneNamed: aString [
 	NotFound
 		signalFor:	aString.
 ]
-
-{ #category : 'instance creation' }
-SkeletonSceneRudesheim class >> names: aNameArray
-parents: aParentByteArray
-heads: aHeadByteArray
-rotations: aRotationByteArray
-jointSlots: aSlotByteArray
-inverseBindMatrices: aMatrixByteArray [
-	^ self new
-		setNames:	aNameArray
-		parents:	aParentByteArray
-		heads:	aHeadByteArray
-		rotations:	aRotationByteArray
-		jointSlots:	aSlotByteArray
-		inverseBindMatrices:	aMatrixByteArray;
-		yourself.
-]
-
-{ #category : 'initialization' }
-SkeletonSceneRudesheim >> setNames: aNameArray
-parents: aParentByteArray
-heads: aHeadByteArray
-rotations: aRotationByteArray
-jointSlots: aSlotByteArray
-inverseBindMatrices: aMatrixByteArray [
-	names := aNameArray.
-	parents := aParentByteArray.
-	heads := aHeadByteArray.
-	rotations := aRotationByteArray.
-	jointSlots := aSlotByteArray.
-	inverseBindMatrices := aMatrixByteArray.
-]
