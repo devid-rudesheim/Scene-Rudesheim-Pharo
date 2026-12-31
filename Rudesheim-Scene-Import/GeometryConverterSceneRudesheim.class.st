@@ -75,31 +75,30 @@ GeometryConverterSceneRudesheim >> collectUsedBones [
 		used
 	|
 
-	used := Set new.
-
-	self sourceModel parts
-		do:
-		[ :part |
-			0
-				to:	part jointWeights size // 4 - 1
-				do:
-				[ :index |
-					0 <
-					(
-						part jointWeights
-							float32AtOffset:	index * 4
-					)
-						ifTrue:
-						[
-							used
-								add:
-								(
-									part jointIndices
-										unsignedShortAt:	index * 2 + 1
-								).
-						].
-				].
-		].
+	used :=
+	(
+		self sourceModel parts
+			flatCollect:
+			[ :part |
+				(
+					0
+						to:	part jointWeights size // 4 - 1
+				)
+					select:
+					[ :index |
+						0 <
+						(
+							part jointWeights
+								float32AtOffset:	index * 4
+						).
+					]
+					thenCollect:
+					[ :index |
+						part jointIndices
+							unsignedShortAt:	index * 2 + 1.
+					].
+			]
+	) asSet.
 
 	^ used asArray sorted.
 ]
