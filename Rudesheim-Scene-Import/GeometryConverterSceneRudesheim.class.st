@@ -162,6 +162,9 @@ GeometryConverterSceneRudesheim >> vertices [
 	[ :each |
 		each Vertices write: (each SourcePart convertedBy: self) to: vertices.
 	].
+	vertices
+		edgeScales: self edgeScales;
+		sphericalDeform: self sphericalDeform.
 
 	^ vertices.
 ]
@@ -263,14 +266,87 @@ GeometryConverterSceneRudesheim >> materials [
 ]
 
 { #category : 'converting' }
+GeometryConverterSceneRudesheim >> edgeScales [
+	"empty when no part has them; a part without them counts as one"
+	(self sourceModel parts allSatisfy: [ :each | each edgeScales isEmpty ]) ifTrue: [ ^ ByteArray new ].
+
+	^ ByteArray streamContents:
+	[ :stream |
+		self sourceModel parts do: [ :each | stream nextPutAll: (self edgeScalesOf: each) ].
+	].
+]
+
+{ #category : 'converting' }
+GeometryConverterSceneRudesheim >> edgeScalesOf: aSourcePartSceneRudesheim [
+	aSourcePartSceneRudesheim edgeScales isEmpty
+		ifFalse: [ ^ aSourcePartSceneRudesheim edgeScales ].
+
+	^ BytesSceneRudesheim bytesOfFloats: (Array new: aSourcePartSceneRudesheim vertexCount withAll: 1).
+]
+
+{ #category : 'converting' }
+GeometryConverterSceneRudesheim >> sphericalDeform [
+	|
+		indices
+		parameters
+		firstVertex
+	|
+
+	indices := OrderedCollection new.
+	parameters := OrderedCollection new.
+	firstVertex := 0.
+	self sourceModel parts do:
+	[ :part |
+		|
+			deform
+			transform
+		|
+
+		deform := part sphericalDeform.
+		transform := self transformOf: part.
+		0 to: deform vertexIndices size // 4 - 1 do:
+		[ :index |
+			indices add: (deform vertexIndices unsignedLongAt: index * 4 + 1) + firstVertex.
+			0 to: 2 do:
+			[ :point |
+				parameters addAll:
+					(transform transformPoint: (BytesSceneRudesheim floats: deform parameters at: index * 3 + point size: 3)).
+			].
+		].
+		firstVertex := firstVertex + part vertexCount.
+	].
+
+	^ SphericalDeformSceneRudesheim new
+		vertexIndices: (BytesSceneRudesheim bytesOfIntegers: indices);
+		parameters: (BytesSceneRudesheim bytesOfFloats: parameters);
+		yourself.
+]
+
+{ #category : 'converting' }
+GeometryConverterSceneRudesheim >> normalDeltasOf: aMorphSceneRudesheim at: anIndexInteger by: anAffineSceneRudesheim [
+	"turned like the normals. A uniform scale is taken out: a difference of unit normals has no unit."
+	|
+		moved
+	|
+
+	aMorphSceneRudesheim normalDeltas isEmpty ifTrue: [ ^ #( 0 0 0 ) ].
+	moved := anAffineSceneRudesheim transformVector:
+		(BytesSceneRudesheim floats: aMorphSceneRudesheim normalDeltas at: anIndexInteger size: 3).
+
+	^ moved / (anAffineSceneRudesheim determinant abs raisedTo: 1 / 3).
+]
+
+{ #category : 'converting' }
 GeometryConverterSceneRudesheim >> morphs [
 	|
 		collected
+		withNormals
 		firstVertex
 		morphs
 	|
 
 	collected := OrderedDictionary new.
+	withNormals := Set new.
 	firstVertex := 0.
 	self sourceModel parts do:
 	[ :part |
@@ -285,11 +361,15 @@ GeometryConverterSceneRudesheim >> morphs [
 				lists
 			|
 
-			lists := collected at: morph name ifAbsentPut: [ { OrderedCollection new. OrderedCollection new } ].
+			lists := collected
+				at: morph name
+				ifAbsentPut: [ { OrderedCollection new. OrderedCollection new. OrderedCollection new } ].
+			morph normalDeltas isEmpty ifFalse: [ withNormals add: morph name ].
 			0 to: morph vertexIndices size // 4 - 1 do:
 			[ :index |
 				lists first add: (morph vertexIndices unsignedLongAt: index * 4 + 1) + firstVertex.
 				lists second addAll: (transform transformVector: (BytesSceneRudesheim floats: morph deltas at: index size: 3)).
+				lists third addAll: (self normalDeltasOf: morph at: index by: transform).
 			].
 		].
 		firstVertex := firstVertex + part vertexCount.
@@ -297,16 +377,18 @@ GeometryConverterSceneRudesheim >> morphs [
 	morphs := Dictionary new.
 	collected keysAndValuesDo:
 	[ :name :lists |
-		morphs
-			at:	name
-			put:
-			(
-				MorphSceneRudesheim new
-					name: name;
-					vertexIndices: (BytesSceneRudesheim bytesOfIntegers: lists first);
-					deltas: (BytesSceneRudesheim bytesOfFloats: lists second);
-					yourself
-			).
+		|
+			morph
+		|
+
+		morph := MorphSceneRudesheim new
+			name: name;
+			vertexIndices: (BytesSceneRudesheim bytesOfIntegers: lists first);
+			deltas: (BytesSceneRudesheim bytesOfFloats: lists second);
+			yourself.
+		(withNormals includes: name)
+			ifTrue: [ morph normalDeltas: (BytesSceneRudesheim bytesOfFloats: lists third) ].
+		morphs at: name put: morph.
 	].
 
 	^ morphs.

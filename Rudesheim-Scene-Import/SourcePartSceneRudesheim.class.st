@@ -13,7 +13,9 @@ Class {
 		'jointWeights',
 		'indices',
 		'materials',
-		'morphs'
+		'morphs',
+		'edgeScales',
+		'sphericalDeform'
 	],
 	#category : 'Rudesheim-Scene-Import-Source',
 	#package : 'Rudesheim-Scene-Import',
@@ -158,4 +160,34 @@ SourcePartSceneRudesheim >> morphs: anArray [
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> vertexCount [
 	^ self positions size // 12.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultEdgeScales [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> edgeScales [
+	^ edgeScales ifNil: [ edgeScales := self defaultEdgeScales ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> edgeScales: aByteArray [
+	edgeScales := aByteArray.
+]
+
+{ #category : 'defaults' }
+SourcePartSceneRudesheim >> defaultSphericalDeform [
+	^ SphericalDeformSceneRudesheim new.
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> sphericalDeform [
+	^ sphericalDeform ifNil: [ sphericalDeform := self defaultSphericalDeform ].
+]
+
+{ #category : 'accessing' }
+SourcePartSceneRudesheim >> sphericalDeform: aSphericalDeformSceneRudesheim [
+	sphericalDeform := aSphericalDeformSceneRudesheim.
 ]

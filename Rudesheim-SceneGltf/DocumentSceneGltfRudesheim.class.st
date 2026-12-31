@@ -145,39 +145,102 @@ DocumentSceneGltfRudesheim >> bytesOfView: anInteger [
 ]
 
 { #category : 'accessing' }
+DocumentSceneGltfRudesheim >> componentOf: anInteger [
+	^ ComponentSceneGltfRudesheim all detect: [ :each | each code = anInteger ].
+]
+
+{ #category : 'accessing' }
+DocumentSceneGltfRudesheim >> values: aViewInteger offset: anOffsetInteger count: aCountInteger width: aWidthInteger component: aComponentSceneGltfRudesheim [
+	|
+		view
+		start
+		stride
+		buffer
+	|
+
+	view := (self list: 'bufferViews') at: aViewInteger + 1.
+	start := (view at: 'byteOffset' ifAbsent: [ 0 ]) + anOffsetInteger.
+	stride := view at: 'byteStride' ifAbsent: [ aComponentSceneGltfRudesheim size * aWidthInteger ].
+	buffer := self buffer: (view at: 'buffer').
+
+	^ (0 to: aCountInteger - 1) asArray flatCollect:
+	[ :element |
+		(0 to: aWidthInteger - 1) asArray collect:
+		[ :each |
+			aComponentSceneGltfRudesheim reading
+				value: buffer
+				value: start + (element * stride) + (each * aComponentSceneGltfRudesheim size).
+		].
+	].
+]
+
+{ #category : 'accessing' }
+DocumentSceneGltfRudesheim >> denseValuesOf: anAccessorDictionary width: aWidthInteger component: aComponentSceneGltfRudesheim [
+	"an accessor without a view is all zeros until its sparse part fills it"
+	(anAccessorDictionary includesKey: 'bufferView')
+		ifFalse: [ ^ Array new: (anAccessorDictionary at: 'count') * aWidthInteger withAll: 0 ].
+
+	^ self
+		values: (anAccessorDictionary at: 'bufferView')
+		offset: (anAccessorDictionary at: 'byteOffset' ifAbsent: [ 0 ])
+		count: (anAccessorDictionary at: 'count')
+		width: aWidthInteger
+		component: aComponentSceneGltfRudesheim.
+]
+
+{ #category : 'accessing' }
+DocumentSceneGltfRudesheim >> apply: aSparseDictionary to: aValueArray width: aWidthInteger component: aComponentSceneGltfRudesheim [
+	|
+		count
+		indices
+		values
+		places
+		replacements
+	|
+
+	count := aSparseDictionary at: 'count'.
+	indices := aSparseDictionary at: 'indices'.
+	values := aSparseDictionary at: 'values'.
+	places := self
+		values: (indices at: 'bufferView')
+		offset: (indices at: 'byteOffset' ifAbsent: [ 0 ])
+		count: count
+		width: 1
+		component: (self componentOf: (indices at: 'componentType')).
+	replacements := self
+		values: (values at: 'bufferView')
+		offset: (values at: 'byteOffset' ifAbsent: [ 0 ])
+		count: count
+		width: aWidthInteger
+		component: aComponentSceneGltfRudesheim.
+	places doWithIndex:
+	[ :place :index |
+		aValueArray
+			replaceFrom: place * aWidthInteger + 1
+			to: place + 1 * aWidthInteger
+			with: replacements
+			startingAt: index - 1 * aWidthInteger + 1.
+	].
+]
+
+{ #category : 'accessing' }
 DocumentSceneGltfRudesheim >> valuesOfAccessor: anInteger [
 	|
 		accessor
 		component
 		width
-		view
-		start
-		stride
+		values
 		divisor
-		buffer
 	|
 
 	accessor := (self list: 'accessors') at: anInteger + 1.
-	(accessor includesKey: 'sparse') ifTrue: [ Error signal: 'sparse accessors are not supported' ].
-	component := ComponentSceneGltfRudesheim all detect: [ :each | each code = (accessor at: 'componentType') ].
+	component := self componentOf: (accessor at: 'componentType').
 	width := #( 1 2 3 4 16 ) at: (#( 'SCALAR' 'VEC2' 'VEC3' 'VEC4' 'MAT4' ) indexOf: (accessor at: 'type')).
-	view := (self list: 'bufferViews') at: (accessor at: 'bufferView') + 1.
-	start := (view at: 'byteOffset' ifAbsent: [ 0 ]) + (accessor at: 'byteOffset' ifAbsent: [ 0 ]).
-	stride := view at: 'byteStride' ifAbsent: [ component size * width ].
+	values := self denseValuesOf: accessor width: width component: component.
+	(accessor includesKey: 'sparse')
+		ifTrue: [ self apply: (accessor at: 'sparse') to: values width: width component: component ].
 	divisor := 1.
 	(accessor at: 'normalized' ifAbsent: [ false ]) ifTrue: [ divisor := component divisor ].
-	buffer := self buffer: (view at: 'buffer').
 
-	^ (0 to: (accessor at: 'count') - 1) asArray flatCollect:
-	[ :element |
-		(0 to: width - 1) asArray collect:
-		[ :each |
-			|
-				value
-			|
-
-			value := component reading value: buffer value: start + (element * stride) + (each * component size).
-			value / divisor.
-		].
-	].
+	^ values collect: [ :each | each / divisor ].
 ]

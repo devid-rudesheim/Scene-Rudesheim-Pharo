@@ -1,4 +1,5 @@
 "
+edgeScales: float32 per vertex, the factor on the edge width of the material; empty when the source has none.
 One ByteArray per attribute. Right handed Y up, metres, texture origin at the top left.
 "
 Class {
@@ -10,7 +11,9 @@ Class {
 		'normals',
 		'textureCoordinates',
 		'jointIndices',
-		'jointWeights'
+		'jointWeights',
+		'edgeScales',
+		'sphericalDeform'
 	],
 	#category : 'Rudesheim-Scene-Assets',
 	#package : 'Rudesheim-Scene',
@@ -105,4 +108,34 @@ VerticesSceneRudesheim >> jointWeights [
 { #category : 'accessing' }
 VerticesSceneRudesheim >> jointWeights: aByteArray [
 	jointWeights := aByteArray.
+]
+
+{ #category : 'defaults' }
+VerticesSceneRudesheim >> defaultEdgeScales [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+VerticesSceneRudesheim >> edgeScales [
+	^ edgeScales ifNil: [ edgeScales := self defaultEdgeScales ].
+]
+
+{ #category : 'accessing' }
+VerticesSceneRudesheim >> edgeScales: aByteArray [
+	edgeScales := aByteArray.
+]
+
+{ #category : 'defaults' }
+VerticesSceneRudesheim >> defaultSphericalDeform [
+	^ SphericalDeformSceneRudesheim new.
+]
+
+{ #category : 'accessing' }
+VerticesSceneRudesheim >> sphericalDeform [
+	^ sphericalDeform ifNil: [ sphericalDeform := self defaultSphericalDeform ].
+]
+
+{ #category : 'accessing' }
+VerticesSceneRudesheim >> sphericalDeform: aSphericalDeformSceneRudesheim [
+	sphericalDeform := aSphericalDeformSceneRudesheim.
 ]

@@ -1,5 +1,5 @@
 "
-uint32 vertex indices and float32 x 3 position deltas.
+uint32 vertex indices and float32 x 3 position deltas. normalDeltas: float32 x 3 per index, empty when the source has none.
 "
 Class {
 	#name : 'MorphSceneRudesheim',
@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'name',
 		'vertexIndices',
-		'deltas'
+		'deltas',
+		'normalDeltas'
 	],
 	#category : 'Rudesheim-Scene-Assets',
 	#package : 'Rudesheim-Scene',
@@ -57,4 +58,19 @@ MorphSceneRudesheim >> deltas [
 { #category : 'accessing' }
 MorphSceneRudesheim >> deltas: aByteArray [
 	deltas := aByteArray.
+]
+
+{ #category : 'defaults' }
+MorphSceneRudesheim >> defaultNormalDeltas [
+	^ ByteArray new.
+]
+
+{ #category : 'accessing' }
+MorphSceneRudesheim >> normalDeltas [
+	^ normalDeltas ifNil: [ normalDeltas := self defaultNormalDeltas ].
+]
+
+{ #category : 'accessing' }
+MorphSceneRudesheim >> normalDeltas: aByteArray [
+	normalDeltas := aByteArray.
 ]

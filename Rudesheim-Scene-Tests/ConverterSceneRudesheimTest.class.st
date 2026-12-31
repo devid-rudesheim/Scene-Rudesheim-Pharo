@@ -149,3 +149,125 @@ ConverterSceneRudesheimTest >> testMissingTextureCoordinatesBecomeZeros [
 	Rudesheim Scene Attribute TextureCoordinate SourcePart write: ByteArray new to: part.
 	self assert: part textureCoordinates equals: (ByteArray new: 24).
 ]
+
+{ #category : 'tests' }
+ConverterSceneRudesheimTest >> testJointsKeepTheirLocalAxesUnderAnyBasis [
+	"rotation, sizes and limits: the converted frame, applied to the mirrored local vector, is the world vector moved by the basis"
+	|
+		rotation
+		local
+	|
+
+	rotation := QuaternionSceneRudesheim normalized: #( 0.3 -0.5 0.2 0.7 ).
+	local := #( 0.4 1.1 -0.7 ).
+	{ AffineSceneRudesheim identity.
+	AffineSceneRudesheim scaleX: 1 y: 1 z: -1.
+	AffineSceneRudesheim rows: #( 1 0 0 0 0 0 1 0 0 -1 0 0 ).
+	AffineSceneRudesheim rows: #( 1 0 0 0 0 0 1 0 0 1 0 0 ) } do:
+	[ :basis |
+		|
+			physics
+			converted
+			mirrored
+			expected
+			found
+		|
+
+		physics := PhysicsConverterSceneRudesheim on: (ConventionSceneRudesheim new basis: basis; yourself).
+		converted := QuaternionSceneRudesheim normalized:
+			(BytesSceneRudesheim floats: (physics rotations: (BytesSceneRudesheim bytesOfFloats: rotation asArray)) at: 0 size: 4).
+		mirrored := { local first. local second. local third * physics mirrorSign }.
+		expected := basis transformVector: (rotation rotate: local).
+		found := converted rotate: mirrored.
+		found with: expected do: [ :mine :theirs | self assert: (mine - theirs) abs < 1.0e-5 ].
+	].
+]
+
+{ #category : 'tests' }
+ConverterSceneRudesheimTest >> testJointLimitsAreMirroredAndSwapped [
+	|
+		physics
+		bytes
+		joints
+	|
+
+	physics := PhysicsConverterSceneRudesheim on:
+		(ConventionSceneRudesheim new unit: 0.5; basis: (AffineSceneRudesheim scaleX: 1 y: 1 z: -1); yourself).
+	bytes := [ :values | BytesSceneRudesheim bytesOfFloats: values ].
+	joints := physics joints:
+		(JointsPhysicsSceneRudesheim new
+			translationLower: (bytes value: #( 1 2 3 ));
+			translationUpper: (bytes value: #( 4 5 6 ));
+			rotationLower: (bytes value: #( 1 2 3 ));
+			rotationUpper: (bytes value: #( 4 5 6 ));
+			yourself).
+	self assert: (BytesSceneRudesheim floats: joints translationLower at: 0 size: 3) equals: #( 0.5 1.0 -3.0 ).
+	self assert: (BytesSceneRudesheim floats: joints translationUpper at: 0 size: 3) equals: #( 2.0 2.5 -1.5 ).
+	self assert: (BytesSceneRudesheim floats: joints rotationLower at: 0 size: 3) equals: #( -4.0 -5.0 3.0 ).
+	self assert: (BytesSceneRudesheim floats: joints rotationUpper at: 0 size: 3) equals: #( -1.0 -2.0 6.0 ).
+]
+
+{ #category : 'tests' }
+ConverterSceneRudesheimTest >> testEdgeScalesAndSphericalDeformFollowTheVertices [
+	|
+		model
+		plain
+		converted
+	|
+
+	model := self triangleModel.
+	plain := self triangleModel parts first.
+	model parts first
+		edgeScales: (BytesSceneRudesheim bytesOfFloats: #( 0 0.5 1 ));
+		sphericalDeform:
+		(SphericalDeformSceneRudesheim new
+			vertexIndices: (BytesSceneRudesheim bytesOfIntegers: #( 2 ));
+			parameters: (BytesSceneRudesheim bytesOfFloats: #( 0 0 1 0 0 2 0 0 4 ));
+			yourself).
+	model parts: { plain. model parts first }.
+	converted := ConverterSceneRudesheim convert: model.
+	self
+		assert: ((0 to: 5) collect: [ :each | converted vertices edgeScales float32AtOffset: each * 4 ]) asArray
+		equals: #( 1.0 1.0 1.0 0.0 0.5 1.0 ).
+	self assert: (converted vertices sphericalDeform vertexIndices unsignedLongAt: 1) equals: 5.
+	self
+		assert: (BytesSceneRudesheim floats: converted vertices sphericalDeform parameters at: 2 size: 3)
+		equals: #( 0.0 0.0 -2.0 ).
+]
+
+{ #category : 'tests' }
+ConverterSceneRudesheimTest >> testMorphNormalDeltasAreTurnedButNotScaled [
+	|
+		model
+		morph
+	|
+
+	model := self triangleModel.
+	model parts first morphs:
+	{ MorphSceneRudesheim new
+		name: 'smile';
+		vertexIndices: (BytesSceneRudesheim bytesOfIntegers: #( 1 ));
+		deltas: (BytesSceneRudesheim bytesOfFloats: #( 0 0 1 ));
+		normalDeltas: (BytesSceneRudesheim bytesOfFloats: #( 0 0 1 ));
+		yourself }.
+	morph := (ConverterSceneRudesheim convert: model) morphs at: 'smile'.
+	self assert: (BytesSceneRudesheim floats: morph deltas at: 0 size: 3) equals: #( 0.0 0.0 -0.5 ).
+	self assert: (BytesSceneRudesheim floats: morph normalDeltas at: 0 size: 3) equals: #( 0.0 0.0 -1.0 ).
+]
+
+{ #category : 'tests' }
+ConverterSceneRudesheimTest >> testSparseAccessorReplacesValues [
+	"two scalars over zeros: indices 1 and 3 as bytes, values 5.0 and 7.0"
+	|
+		bytes
+		document
+	|
+
+	bytes := #[ 1 3 0 0 ] , (BytesSceneRudesheim bytesOfFloats: #( 5 7 )).
+	document := DocumentSceneGltfRudesheim new
+		binaryChunk: bytes;
+		json: (DocumentSceneGltfRudesheim parse:
+			'{"buffers":[{"byteLength":12}],"bufferViews":[{"buffer":0,"byteLength":2},{"buffer":0,"byteOffset":4,"byteLength":8}],"accessors":[{"componentType":5126,"type":"SCALAR","count":4,"sparse":{"count":2,"indices":{"bufferView":0,"componentType":5121},"values":{"bufferView":1}}}]}' utf8Encoded);
+		yourself.
+	self assert: (document valuesOfAccessor: 0) equals: #( 0 5.0 0 7.0 ).
+]
