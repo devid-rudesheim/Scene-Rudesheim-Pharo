@@ -50,3 +50,12 @@ SwitchKeySceneVmdRudesheim >> isEnabled [
 SwitchKeySceneVmdRudesheim >> isEnabled: aBoolean [
 	isEnabled := aBoolean.
 ]
+
+{ #category : 'instance creation' }
+SwitchKeySceneVmdRudesheim class >> frame: aFrameInteger
+isEnabled: aBoolean [
+	^ self new
+		frame:	aFrameInteger;
+		isEnabled:	aBoolean;
+		yourself.
+]

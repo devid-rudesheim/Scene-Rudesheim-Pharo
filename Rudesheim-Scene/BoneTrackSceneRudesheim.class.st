@@ -169,3 +169,14 @@ BoneTrackSceneRudesheim >> translationAt: aPositionNumber [
 			).
 		].
 ]
+
+{ #category : 'instance creation' }
+BoneTrackSceneRudesheim class >> boneName: aNameString
+rotations: aRotationByteArray
+translations: aTranslationByteArray [
+	^ self new
+		boneName:	aNameString;
+		rotations:	aRotationByteArray;
+		translations:	aTranslationByteArray;
+		yourself.
+]

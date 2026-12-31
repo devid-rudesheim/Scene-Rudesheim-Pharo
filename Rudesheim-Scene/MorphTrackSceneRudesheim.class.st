@@ -82,3 +82,12 @@ MorphTrackSceneRudesheim >> weightAt: aPositionNumber [
 		( ( to - from ) ) * ( aPositionNumber - aPositionNumber floor )
 	).
 ]
+
+{ #category : 'instance creation' }
+MorphTrackSceneRudesheim class >> morphName: aNameString
+weights: aByteArray [
+	^ self new
+		morphName:	aNameString;
+		weights:	aByteArray;
+		yourself.
+]

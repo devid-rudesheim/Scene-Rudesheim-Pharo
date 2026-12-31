@@ -156,3 +156,14 @@ EncodedTextureSceneRudesheim >> rgbaOf: aForm [
 
 	^ pixels.
 ]
+
+{ #category : 'instance creation' }
+EncodedTextureSceneRudesheim class >> bytes: aByteArray
+isClamped: aClampBoolean
+isMipmapped: aMipmapBoolean [
+	^ self new
+		bytes:	aByteArray;
+		isClamped:	aClampBoolean;
+		isMipmapped:	aMipmapBoolean;
+		yourself.
+]

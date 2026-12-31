@@ -70,3 +70,21 @@ SourceBoneSceneRudesheim >> rest [
 SourceBoneSceneRudesheim >> rest: anAffineSceneRudesheim [
 	rest := anAffineSceneRudesheim.
 ]
+
+{ #category : 'instance creation' }
+SourceBoneSceneRudesheim class >> name: aNameString
+parent: aParentInteger
+rest: aRestAffineSceneRudesheim [
+	^ self new
+		name:	aNameString;
+		parent:	aParentInteger;
+		rest:	aRestAffineSceneRudesheim;
+		yourself.
+]
+
+{ #category : 'instance creation' }
+SourceBoneSceneRudesheim class >> named: aNameString [
+	^ self new
+		name:	aNameString;
+		yourself.
+]

@@ -91,3 +91,16 @@ InverseKinematicsSceneVmdRudesheim >> links [
 InverseKinematicsSceneVmdRudesheim >> links: anArray [
 	links := anArray.
 ]
+
+{ #category : 'instance creation' }
+InverseKinematicsSceneVmdRudesheim class >> target: aTargetInteger
+loopCount: aCountInteger
+unitAngle: anAngleNumber
+links: aLinkArray [
+	^ self new
+		target:	aTargetInteger;
+		loopCount:	aCountInteger;
+		unitAngle:	anAngleNumber;
+		links:	aLinkArray;
+		yourself.
+]

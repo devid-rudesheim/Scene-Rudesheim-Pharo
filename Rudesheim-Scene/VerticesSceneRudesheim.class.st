@@ -171,3 +171,14 @@ VerticesSceneRudesheim >> sphericalDeform [
 VerticesSceneRudesheim >> sphericalDeform: aSphericalDeformSceneRudesheim [
 	sphericalDeform := aSphericalDeformSceneRudesheim.
 ]
+
+{ #category : 'instance creation' }
+VerticesSceneRudesheim class >> count: aCountInteger
+edgeScales: aByteArray
+sphericalDeform: aSphericalDeformSceneRudesheim [
+	^ self new
+		count:	aCountInteger;
+		edgeScales:	aByteArray;
+		sphericalDeform:	aSphericalDeformSceneRudesheim;
+		yourself.
+]

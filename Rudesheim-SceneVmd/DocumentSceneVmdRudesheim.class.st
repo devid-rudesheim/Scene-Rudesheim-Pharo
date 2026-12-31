@@ -216,67 +216,54 @@ in: aDictionary [
 DocumentSceneVmdRudesheim >> readBoneKey [
 	|
 		name
-		key
-		rotation
-		curves
-		curveVmdClass
 		sceneNamespace
 		vmdClass
 	|
 
 	sceneNamespace := Rudesheim Scene.
 	vmdClass := sceneNamespace Vmd.
-	curveVmdClass := vmdClass Curve.
 
 	name :=
 		self
 			nextName:	15.
-
-	key :=
-		vmdClass BoneKey new
-			frame:
-			(
-				self
-					nextUnsigned:	4
-			);
-			position:
-			(
-				self
-					nextFloats:	3
-			);
-			yourself.
-
-	rotation :=
-		self
-			nextFloats:	4.
-
-	curves :=
-		self
-			next:	64.
-
-	key
-		rotation:
-		(
-			sceneNamespace Quaternion
-				normalized:	rotation
-		);
-		curves:
-		(
-			#( 1 17 33 49 )
-				collect:
-				[ :each |
-					curveVmdClass
-						bytes:	curves
-						at:	each.
-				]
-		).
 
 	(
 		self
 			keys:	name
 			in:	self boneKeys
 	)
-		add:	key.
+		add:
+		(
+			vmdClass BoneKey
+				frame:
+				(
+					self
+						nextUnsigned:	4
+				)
+				position:
+				(
+					self
+						nextFloats:	3
+				)
+				rotation:
+				(
+					sceneNamespace Quaternion
+						normalized:
+						(
+							self
+								nextFloats:	4
+						)
+				)
+				curves:
+				(
+					self
+						curvesFrom:
+						(
+							self
+								next:	64
+						)
+				)
+		).
 ]
 
 { #category : 'reading' }
@@ -296,18 +283,17 @@ DocumentSceneVmdRudesheim >> readMorphKey [
 	)
 		add:
 		(
-			Rudesheim Scene Vmd MorphKey new
+			Rudesheim Scene Vmd MorphKey
 				frame:
 				(
 					self
 						nextUnsigned:	4
-				);
+				)
 				weight:
 				(
 					self
 						nextFloats:	1
-				) first;
-				yourself
+				) first
 		).
 ]
 
@@ -345,14 +331,13 @@ DocumentSceneVmdRudesheim >> readSwitchFrame [
 			)
 				add:
 				(
-					switchKeyVmdClass new
-						frame:	frame;
+					switchKeyVmdClass
+						frame:	frame
 						isEnabled:
 						(
 							self
 								nextUnsigned:	1
-						) = 1;
-						yourself
+						) = 1
 				).
 		].
 ]
@@ -470,4 +455,21 @@ DocumentSceneVmdRudesheim >> upToZero: aByteArray [
 
 	^ aByteArray
 		first:	end - 1.
+]
+
+{ #category : 'reading' }
+DocumentSceneVmdRudesheim >> curvesFrom: aByteArray [
+	|
+		curveVmdClass
+	|
+
+	curveVmdClass := Rudesheim Scene Vmd Curve.
+
+	^ #( 1 17 33 49 )
+		collect:
+		[ :each |
+			curveVmdClass
+				bytes:	aByteArray
+				at:	each.
+		].
 ]

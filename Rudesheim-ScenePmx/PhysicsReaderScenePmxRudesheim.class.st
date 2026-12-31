@@ -139,13 +139,7 @@ PhysicsReaderScenePmxRudesheim >> nextQuaternion [
 PhysicsReaderScenePmxRudesheim >> readBodies [
 	|
 		count
-		names
-		bones
-		small
-		masks
-		vectors
-		rotations
-		factors
+		bodies
 		bytesClass
 		sceneNamespace
 	|
@@ -157,66 +151,21 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 		self bytes
 			nextSigned:	4.
 
-	names :=
-		Array
-			new:	count.
-
-	bones :=
-		ByteArray
-			new:	count * 4.
-
-	small :=
-	(
-		1
-			to:	3
-	)
-		collect:
-		[ :each |
-			ByteArray
-				new:	count.
-		].
-
-	masks :=
-		ByteArray
-			new:	count * 2.
-
-	vectors :=
-	(
-		1
-			to:	2
-	)
-		collect:
-		[ :each |
-			ByteArray
-				new:	count * 12.
-		].
-
-	rotations :=
-		ByteArray
-			new:	count * 16.
-
-	factors :=
-	(
-		1
-			to:	5
-	)
-		collect:
-		[ :each |
-			ByteArray
-				new:	count * 4.
-		].
+	bodies :=
+		sceneNamespace BodiesPhysics
+			count:	count.
 
 	0
 		to:	count - 1
 		do:
 		[ :index |
-			names
+			bodies names
 				at:	index + 1
 				put:	self bytes nextText.
 
 			self bytes nextText.
 
-			bones
+			bodies bones
 				signedLongAt:	index * 4 + 1
 				put:
 				(
@@ -224,7 +173,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 						nextSigned:	self pmxReader boneIndexSize
 				).
 
-			small first
+			bodies groups
 				at:	index + 1
 				put:
 				(
@@ -232,7 +181,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 						nextUnsigned:	1
 				).
 
-			masks
+			bodies masks
 				unsignedShortAt:	index * 2 + 1
 				put:
 				(
@@ -240,7 +189,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 						nextUnsigned:	2
 				).
 
-			small second
+			bodies shapes
 				at:	index + 1
 				put:
 				(
@@ -248,7 +197,10 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 						nextUnsigned:	1
 				).
 
-			vectors
+			{
+				bodies sizes.
+				bodies positions
+			}
 				do:
 				[ :each |
 					bytesClass
@@ -262,11 +214,17 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 				].
 
 			bytesClass
-				floats:	rotations
+				floats:	bodies rotations
 				at:	index
 				put:	self nextQuaternion.
 
-			factors
+			{
+				bodies masses.
+				bodies linearDampings.
+				bodies angularDampings.
+				bodies restitutions.
+				bodies frictions
+			}
 				do:
 				[ :each |
 					each
@@ -274,7 +232,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 						put:	self bytes nextFloat.
 				].
 
-			small third
+			bodies modes
 				at:	index + 1
 				put:
 				(
@@ -283,34 +241,14 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 				).
 		].
 
-	^ sceneNamespace BodiesPhysics new
-		names:	names;
-		bones:	bones;
-		groups:	small first;
-		masks:	masks;
-		shapes:	small second;
-		sizes:	vectors first;
-		positions:	vectors second;
-		rotations:	rotations;
-		masses:	factors first;
-		linearDampings:	factors second;
-		angularDampings:	factors third;
-		restitutions:	factors fourth;
-		frictions:	factors fifth;
-		modes:	small third;
-		yourself.
+	^ bodies.
 ]
 
 { #category : 'reading' }
 PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 	|
 		count
-		names
-		types
-		ends
-		positions
-		rotations
-		vectors
+		joints
 		bytesClass
 		sceneNamespace
 	|
@@ -322,55 +260,21 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 		self bytes
 			nextSigned:	4.
 
-	names :=
-		Array
-			new:	count.
-
-	types :=
-		ByteArray
-			new:	count.
-
-	ends :=
-	(
-		1
-			to:	2
-	)
-		collect:
-		[ :each |
-			ByteArray
-				new:	count * 4.
-		].
-
-	positions :=
-		ByteArray
-			new:	count * 12.
-
-	rotations :=
-		ByteArray
-			new:	count * 16.
-
-	vectors :=
-	(
-		1
-			to:	6
-	)
-		collect:
-		[ :each |
-			ByteArray
-				new:	count * 12.
-		].
+	joints :=
+		sceneNamespace JointsPhysics
+			count:	count.
 
 	0
 		to:	count - 1
 		do:
 		[ :index |
-			names
+			joints names
 				at:	index + 1
 				put:	self bytes nextText.
 
 			self bytes nextText.
 
-			types
+			joints types
 				at:	index + 1
 				put:
 				(
@@ -378,7 +282,10 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 						nextUnsigned:	1
 				).
 
-			ends
+			{
+				joints bodiesA.
+				joints bodiesB
+			}
 				do:
 				[ :each |
 					each
@@ -391,7 +298,7 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 				].
 
 			bytesClass
-				floats:	positions
+				floats:	joints positions
 				at:	index
 				put:
 				(
@@ -400,11 +307,18 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 				).
 
 			bytesClass
-				floats:	rotations
+				floats:	joints rotations
 				at:	index
 				put:	self nextQuaternion.
 
-			vectors
+			{
+				joints translationLower.
+				joints translationUpper.
+				joints rotationLower.
+				joints rotationUpper.
+				joints translationSprings.
+				joints rotationSprings
+			}
 				do:
 				[ :each |
 					bytesClass
@@ -418,44 +332,7 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 				].
 		].
 
-	^ sceneNamespace JointsPhysics new
-		names:	names;
-		types:	types;
-		bodiesA:	ends first;
-		bodiesB:	ends second;
-		positions:	positions;
-		rotations:	rotations;
-		translationLower:
-		(
-			vectors
-				at:	1
-		);
-		translationUpper:
-		(
-			vectors
-				at:	2
-		);
-		rotationLower:
-		(
-			vectors
-				at:	3
-		);
-		rotationUpper:
-		(
-			vectors
-				at:	4
-		);
-		translationSprings:
-		(
-			vectors
-				at:	5
-		);
-		rotationSprings:
-		(
-			vectors
-				at:	6
-		);
-		yourself.
+	^ joints.
 ]
 
 { #category : 'reading' }

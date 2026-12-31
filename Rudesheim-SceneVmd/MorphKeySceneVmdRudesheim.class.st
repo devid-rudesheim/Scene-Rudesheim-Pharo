@@ -50,3 +50,12 @@ MorphKeySceneVmdRudesheim >> weight [
 MorphKeySceneVmdRudesheim >> weight: aNumber [
 	weight := aNumber.
 ]
+
+{ #category : 'instance creation' }
+MorphKeySceneVmdRudesheim class >> frame: aFrameInteger
+weight: aWeightNumber [
+	^ self new
+		frame:	aFrameInteger;
+		weight:	aWeightNumber;
+		yourself.
+]

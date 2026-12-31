@@ -139,7 +139,7 @@ SkeletonConverterSceneRudesheim >> skeleton [
 				].
 		].
 
-	^ sceneNamespace Skeleton new
+	^ sceneNamespace Skeleton
 		names:
 		(
 			bones
@@ -147,8 +147,8 @@ SkeletonConverterSceneRudesheim >> skeleton [
 				[ :each |
 					each name.
 				]
-		);
-		parents:	parents;
+		)
+		parents:	parents
 		heads:
 		(
 			bytesClass
@@ -160,7 +160,7 @@ SkeletonConverterSceneRudesheim >> skeleton [
 							each first.
 						]
 				)
-		);
+		)
 		rotations:
 		(
 			bytesClass
@@ -172,14 +172,13 @@ SkeletonConverterSceneRudesheim >> skeleton [
 							each second asArray.
 						]
 				)
-		);
-		jointSlots:	slots;
+		)
+		jointSlots:	slots
 		inverseBindMatrices:
 		(
 			bytesClass
 				bytesOfFloats:	inverses
-		);
-		yourself.
+		).
 ]
 
 { #category : 'converting' }

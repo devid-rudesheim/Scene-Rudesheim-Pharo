@@ -435,7 +435,7 @@ ReaderSceneGltfRudesheim >> bones [
 	)
 		collectWithIndex:
 		[ :node :index |
-			sourceBoneClass new
+			sourceBoneClass
 				name:
 				(
 					(
@@ -447,12 +447,12 @@ ReaderSceneGltfRudesheim >> bones [
 						[
 							'joint' , ( index - 1 ) printString.
 						]
-				);
+				)
 				parent:
 				(
 					self
 						jointParentOf:	node
-				);
+				)
 				rest:
 				(
 					self bindPlacement
@@ -461,8 +461,7 @@ ReaderSceneGltfRudesheim >> bones [
 							inverses
 								at:	index
 						) inverse
-				);
-				yourself.
+				).
 		].
 ]
 
@@ -539,7 +538,7 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 						) + 1.
 				].
 
-			Rudesheim Scene EncodedTexture new
+			Rudesheim Scene EncodedTexture
 				bytes:
 				(
 					self
@@ -548,7 +547,7 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 							texture
 								at:	'source'
 						)
-				);
+				)
 				isClamped:
 					33071 =
 					(
@@ -558,7 +557,7 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 							[
 								10497.
 							]
-					);
+					)
 				isMipmapped:
 					9984 <=
 					(
@@ -568,8 +567,7 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 							[
 								9987.
 							]
-					);
-				yourself.
+					).
 		].
 ]
 
@@ -726,7 +724,6 @@ node: aNodeInteger [
 { #category : 'converting' }
 ReaderSceneGltfRudesheim >> parts [
 	|
-		parts
 		meshNodes
 	|
 
@@ -741,10 +738,8 @@ ReaderSceneGltfRudesheim >> parts [
 					includesKey:	'mesh'.
 			].
 
-	parts := OrderedCollection new.
-
-	meshNodes
-		do:
+	^ meshNodes
+		flatCollect:
 		[ :node |
 			|
 				mesh
@@ -767,21 +762,15 @@ ReaderSceneGltfRudesheim >> parts [
 			(
 				mesh
 					at:	'primitives'
-			)
-				do:
+			) asArray
+				collect:
 				[ :each |
-					parts
-						add:
-						(
-							self
-								partOf:	each
-								mesh:	mesh
-								node:	node
-						).
+					self
+						partOf:	each
+						mesh:	mesh
+						node:	node.
 				].
 		].
-
-	^ parts asArray.
 ]
 
 { #category : 'reading' }
@@ -875,9 +864,8 @@ ReaderSceneGltfRudesheim >> convention [
 
 { #category : 'reading' }
 ReaderSceneGltfRudesheim class >> convention [
-	^ Rudesheim Scene Convention new
-		isColorLinear:	true;
-		yourself.
+	^ Rudesheim Scene Convention
+		isColorLinear:	true.
 ]
 
 { #category : 'reading' }
@@ -973,12 +961,12 @@ names: aNameArray [
 					read:	target
 					in:	self document.
 
-			morphClass new
+			morphClass
 				name:
 				(
 					aNameArray
 						at:	index
-				);
+				)
 				vertexIndices:
 				(
 					bytesClass
@@ -987,13 +975,12 @@ names: aNameArray [
 							0
 								to:	deltas size // 12 - 1
 						)
-				);
-				deltas:	deltas;
+				)
+				deltas:	deltas
 				normalDeltas:
 				(
 					self
 						normalDeltasOf:	target
-				);
-				yourself.
+				).
 		].
 ]

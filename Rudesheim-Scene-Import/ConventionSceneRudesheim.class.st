@@ -140,3 +140,19 @@ ConventionSceneRudesheim >> color: anArray [
 			value.
 		].
 ]
+
+{ #category : 'instance creation' }
+ConventionSceneRudesheim class >> unit: aUnitNumber
+basis: aBasisAffineSceneRudesheim [
+	^ self new
+		unit:	aUnitNumber;
+		basis:	aBasisAffineSceneRudesheim;
+		yourself.
+]
+
+{ #category : 'instance creation' }
+ConventionSceneRudesheim class >> isColorLinear: aBoolean [
+	^ self new
+		isColorLinear:	aBoolean;
+		yourself.
+]

@@ -247,9 +247,8 @@ SourceModelSceneRudesheim >> bindUnweightedParts [
 		bones:
 			self bones asArray ,
 			{
-				Rudesheim Scene SourceBone new
-					name:	self unusedBoneName;
-					yourself
+				Rudesheim Scene SourceBone
+					named:	self unusedBoneName
 			}.
 
 	unweighted

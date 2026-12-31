@@ -104,3 +104,16 @@ BoneKeySceneVmdRudesheim >> curves [
 BoneKeySceneVmdRudesheim >> curves: anArray [
 	curves := anArray.
 ]
+
+{ #category : 'instance creation' }
+BoneKeySceneVmdRudesheim class >> frame: aFrameInteger
+position: aPositionArray
+rotation: aQuaternionSceneRudesheim
+curves: aCurveArray [
+	^ self new
+		frame:	aFrameInteger;
+		position:	aPositionArray;
+		rotation:	aQuaternionSceneRudesheim;
+		curves:	aCurveArray;
+		yourself.
+]

@@ -250,3 +250,75 @@ JointsPhysicsSceneRudesheim >> rotationSprings [
 JointsPhysicsSceneRudesheim >> rotationSprings: aByteArray [
 	rotationSprings := aByteArray.
 ]
+
+{ #category : 'instance creation' }
+JointsPhysicsSceneRudesheim class >> count: aCountInteger [
+	^ self new
+		allocate:	aCountInteger;
+		yourself.
+]
+
+{ #category : 'initialization' }
+JointsPhysicsSceneRudesheim >> allocate: aCountInteger [
+	self
+		names:
+		(
+			Array
+				new:	aCountInteger
+		);
+		types:
+		(
+			ByteArray
+				new:	aCountInteger
+		);
+		bodiesA:
+		(
+			ByteArray
+				new:	aCountInteger * 4
+		);
+		bodiesB:
+		(
+			ByteArray
+				new:	aCountInteger * 4
+		);
+		positions:
+		(
+			ByteArray
+				new:	aCountInteger * 12
+		);
+		rotations:
+		(
+			ByteArray
+				new:	aCountInteger * 16
+		);
+		translationLower:
+		(
+			ByteArray
+				new:	aCountInteger * 12
+		);
+		translationUpper:
+		(
+			ByteArray
+				new:	aCountInteger * 12
+		);
+		rotationLower:
+		(
+			ByteArray
+				new:	aCountInteger * 12
+		);
+		rotationUpper:
+		(
+			ByteArray
+				new:	aCountInteger * 12
+		);
+		translationSprings:
+		(
+			ByteArray
+				new:	aCountInteger * 12
+		);
+		rotationSprings:
+		(
+			ByteArray
+				new:	aCountInteger * 12
+		).
+]

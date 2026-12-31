@@ -50,3 +50,12 @@ SphericalDeformSceneRudesheim >> parameters [
 SphericalDeformSceneRudesheim >> parameters: aByteArray [
 	parameters := aByteArray.
 ]
+
+{ #category : 'instance creation' }
+SphericalDeformSceneRudesheim class >> vertexIndices: aVertexByteArray
+parameters: aParameterByteArray [
+	^ self new
+		vertexIndices:	aVertexByteArray;
+		parameters:	aParameterByteArray;
+		yourself.
+]

@@ -290,3 +290,85 @@ BodiesPhysicsSceneRudesheim >> modes [
 BodiesPhysicsSceneRudesheim >> modes: aByteArray [
 	modes := aByteArray.
 ]
+
+{ #category : 'instance creation' }
+BodiesPhysicsSceneRudesheim class >> count: aCountInteger [
+	^ self new
+		allocate:	aCountInteger;
+		yourself.
+]
+
+{ #category : 'initialization' }
+BodiesPhysicsSceneRudesheim >> allocate: aCountInteger [
+	self
+		names:
+		(
+			Array
+				new:	aCountInteger
+		);
+		bones:
+		(
+			ByteArray
+				new:	aCountInteger * 4
+		);
+		groups:
+		(
+			ByteArray
+				new:	aCountInteger
+		);
+		masks:
+		(
+			ByteArray
+				new:	aCountInteger * 2
+		);
+		shapes:
+		(
+			ByteArray
+				new:	aCountInteger
+		);
+		sizes:
+		(
+			ByteArray
+				new:	aCountInteger * 12
+		);
+		positions:
+		(
+			ByteArray
+				new:	aCountInteger * 12
+		);
+		rotations:
+		(
+			ByteArray
+				new:	aCountInteger * 16
+		);
+		masses:
+		(
+			ByteArray
+				new:	aCountInteger * 4
+		);
+		linearDampings:
+		(
+			ByteArray
+				new:	aCountInteger * 4
+		);
+		angularDampings:
+		(
+			ByteArray
+				new:	aCountInteger * 4
+		);
+		restitutions:
+		(
+			ByteArray
+				new:	aCountInteger * 4
+		);
+		frictions:
+		(
+			ByteArray
+				new:	aCountInteger * 4
+		);
+		modes:
+		(
+			ByteArray
+				new:	aCountInteger
+		).
+]

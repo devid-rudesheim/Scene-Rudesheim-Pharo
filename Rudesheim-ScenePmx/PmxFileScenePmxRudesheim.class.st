@@ -225,44 +225,37 @@ PmxFileScenePmxRudesheim >> readSphericalSkinOf: aVertexInteger [
 
 { #category : 'reading' }
 PmxFileScenePmxRudesheim >> skipInverseKinematics [
-	|
-		solver
-	|
-
-	solver :=
-		Rudesheim Scene Vmd InverseKinematics new
-			target:
-			(
-				self byteReader
-					nextSigned:	self boneIndexSize
-			);
-			loopCount:
-			(
-				self byteReader
-					nextSigned:	4
-			);
-			unitAngle:	self byteReader nextFloat;
-			yourself.
-
-	solver
-		links:
-		(
-			(
-				1
-					to:
-					(
-						self byteReader
-							nextSigned:	4
-					)
-			) asArray
-				collect:
-				[ :each |
-					self readLink.
-				]
-		).
-
 	self pendingSolvers
-		add:	solver.
+		add:
+		(
+			Rudesheim Scene Vmd InverseKinematics
+				target:
+				(
+					self byteReader
+						nextSigned:	self boneIndexSize
+				)
+				loopCount:
+				(
+					self byteReader
+						nextSigned:	4
+				)
+				unitAngle:	self byteReader nextFloat
+				links:
+				(
+					(
+						1
+							to:
+							(
+								self byteReader
+									nextSigned:	4
+							)
+					) asArray
+						collect:
+						[ :each |
+							self readLink.
+						]
+				)
+		).
 ]
 
 { #category : 'reading' }
@@ -272,13 +265,12 @@ PmxFileScenePmxRudesheim >> readLink [
 	|
 
 	link :=
-		Rudesheim Scene Vmd Link new
+		Rudesheim Scene Vmd Link
 			bone:
 			(
 				self byteReader
 					nextSigned:	self boneIndexSize
-			);
-			yourself.
+			).
 
 	(
 		self byteReader

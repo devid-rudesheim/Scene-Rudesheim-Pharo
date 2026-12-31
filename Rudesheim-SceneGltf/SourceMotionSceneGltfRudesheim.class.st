@@ -218,20 +218,21 @@ SourceMotionSceneGltfRudesheim >> boneTransformsAt: aSecondsNumber [
 SourceMotionSceneGltfRudesheim >> morphWeightsAt: aSecondsNumber [
 	|
 		weights
+		names
 		weightsPathGltfClass
 	|
 
 	weightsPathGltfClass := Rudesheim Scene Gltf WeightsPath.
-	weights := Dictionary new.
 
+	weights :=
 	(
 		self channels
 			select:
 			[ :each |
 				each path = weightsPathGltfClass.
 			]
-	)
-		do:
+	) asArray
+		flatCollect:
 		[ :channel |
 			|
 				node
@@ -256,31 +257,41 @@ SourceMotionSceneGltfRudesheim >> morphWeightsAt: aSecondsNumber [
 			(
 				self reader
 					morphNamesOf:	mesh
-			)
+			) asArray
 				with:
 				(
 					channel
 						valueAt:	aSecondsNumber
-				)
-				do:
+				) asArray
+				collect:
 				[ :name :weight |
-					(
-						weights
-							includesKey:	name
-					)
-						ifTrue:
-						[
-							Error
-								signal:	'two meshes animate a morph named ' , name.
-						].
-
-					weights
-						at:	name
-						put:	weight.
+					name -> weight.
 				].
 		].
 
-	^ weights.
+	names :=
+		weights
+			collect:
+			[ :each |
+				each key.
+			].
+
+	names
+		detect:
+		[ :each |
+			1 <
+			(
+				names
+					occurrencesOf:	each
+			).
+		]
+		ifFound:
+		[ :each |
+			Error
+				signal:	'two meshes animate a morph named ' , each.
+		].
+
+	^ weights asDictionary.
 ]
 
 { #category : 'instance creation' }

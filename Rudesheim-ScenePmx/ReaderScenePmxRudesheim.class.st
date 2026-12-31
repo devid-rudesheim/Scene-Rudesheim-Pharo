@@ -94,9 +94,9 @@ ReaderScenePmxRudesheim class >> bonesOf: aMikuSurfModel [
 	^ aMikuSurfModel bones asArray
 		collect:
 		[ :each |
-			sourceBoneClass new
-				name:	each name;
-				parent:	each parent;
+			sourceBoneClass
+				name:	each name
+				parent:	each parent
 				rest:
 				(
 					affineClass
@@ -115,8 +115,7 @@ ReaderScenePmxRudesheim class >> bonesOf: aMikuSurfModel [
 							1.
 							each head third negated
 						}
-				);
-				yourself.
+				).
 		].
 ]
 
@@ -183,16 +182,15 @@ ReaderScenePmxRudesheim class >> convention [
 
 	sceneNamespace := Rudesheim Scene.
 
-	^ sceneNamespace Convention new
-		unit:	0.08;
+	^ sceneNamespace Convention
+		unit:	0.08
 		basis:
 		(
 			sceneNamespace Affine
 				scaleX:	1
 				y:	1
 				z:	-1
-		);
-		yourself.
+		).
 ]
 
 { #category : 'converting' }
@@ -280,7 +278,7 @@ ReaderScenePmxRudesheim >> readRig: aFileReference [
 
 	pmxModel := pmxReader read.
 
-	^ sceneNamespace Vmd Rig new
+	^ sceneNamespace Vmd Rig
 		bones:
 		(
 			pmxModel bones asArray
@@ -294,7 +292,7 @@ ReaderScenePmxRudesheim >> readRig: aFileReference [
 								at:	index
 						).
 				]
-		);
+		)
 		morphNames:
 		(
 			pmxModel morphs asArray
@@ -302,7 +300,6 @@ ReaderScenePmxRudesheim >> readRig: aFileReference [
 				[ :each |
 					each name.
 				]
-		);
-		convention:	self convention;
-		yourself.
+		)
+		convention:	self convention.
 ]
