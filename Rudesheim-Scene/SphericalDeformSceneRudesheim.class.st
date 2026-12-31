@@ -20,7 +20,11 @@ SphericalDeformSceneRudesheim >> defaultVertexIndices [
 
 { #category : 'accessing' }
 SphericalDeformSceneRudesheim >> vertexIndices [
-	^ vertexIndices ifNil: [ vertexIndices := self defaultVertexIndices ].
+	^ vertexIndices
+		ifNil:
+		[
+			vertexIndices := self defaultVertexIndices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -35,7 +39,11 @@ SphericalDeformSceneRudesheim >> defaultParameters [
 
 { #category : 'accessing' }
 SphericalDeformSceneRudesheim >> parameters [
-	^ parameters ifNil: [ parameters := self defaultParameters ].
+	^ parameters
+		ifNil:
+		[
+			parameters := self defaultParameters.
+		].
 ]
 
 { #category : 'accessing' }

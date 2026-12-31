@@ -17,12 +17,17 @@ Class {
 
 { #category : 'defaults' }
 InverseKinematicsSceneVmdRudesheim >> defaultTarget [
-	^ self error: 'target is not set'.
+	^ self
+		error:	'target is not set'.
 ]
 
 { #category : 'accessing' }
 InverseKinematicsSceneVmdRudesheim >> target [
-	^ target ifNil: [ target := self defaultTarget ].
+	^ target
+		ifNil:
+		[
+			target := self defaultTarget.
+		].
 ]
 
 { #category : 'accessing' }
@@ -37,7 +42,11 @@ InverseKinematicsSceneVmdRudesheim >> defaultLoopCount [
 
 { #category : 'accessing' }
 InverseKinematicsSceneVmdRudesheim >> loopCount [
-	^ loopCount ifNil: [ loopCount := self defaultLoopCount ].
+	^ loopCount
+		ifNil:
+		[
+			loopCount := self defaultLoopCount.
+		].
 ]
 
 { #category : 'accessing' }
@@ -52,7 +61,11 @@ InverseKinematicsSceneVmdRudesheim >> defaultUnitAngle [
 
 { #category : 'accessing' }
 InverseKinematicsSceneVmdRudesheim >> unitAngle [
-	^ unitAngle ifNil: [ unitAngle := self defaultUnitAngle ].
+	^ unitAngle
+		ifNil:
+		[
+			unitAngle := self defaultUnitAngle.
+		].
 ]
 
 { #category : 'accessing' }
@@ -62,12 +75,16 @@ InverseKinematicsSceneVmdRudesheim >> unitAngle: aNumber [
 
 { #category : 'defaults' }
 InverseKinematicsSceneVmdRudesheim >> defaultLinks [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 InverseKinematicsSceneVmdRudesheim >> links [
-	^ links ifNil: [ links := self defaultLinks ].
+	^ links
+		ifNil:
+		[
+			links := self defaultLinks.
+		].
 ]
 
 { #category : 'accessing' }

@@ -17,12 +17,17 @@ Class {
 
 { #category : 'defaults' }
 ManifestEntrySceneRudesheim >> defaultName [
-	^ self error: 'name is not set'.
+	^ self
+		error:	'name is not set'.
 ]
 
 { #category : 'accessing' }
 ManifestEntrySceneRudesheim >> name [
-	^ name ifNil: [ name := self defaultName ].
+	^ name
+		ifNil:
+		[
+			name := self defaultName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -32,12 +37,17 @@ ManifestEntrySceneRudesheim >> name: aString [
 
 { #category : 'defaults' }
 ManifestEntrySceneRudesheim >> defaultPath [
-	^ self error: 'path is not set'.
+	^ self
+		error:	'path is not set'.
 ]
 
 { #category : 'accessing' }
 ManifestEntrySceneRudesheim >> path [
-	^ path ifNil: [ path := self defaultPath ].
+	^ path
+		ifNil:
+		[
+			path := self defaultPath.
+		].
 ]
 
 { #category : 'accessing' }
@@ -47,12 +57,17 @@ ManifestEntrySceneRudesheim >> path: aString [
 
 { #category : 'defaults' }
 ManifestEntrySceneRudesheim >> defaultLicense [
-	^ self error: 'license is not set'.
+	^ self
+		error:	'license is not set'.
 ]
 
 { #category : 'accessing' }
 ManifestEntrySceneRudesheim >> license [
-	^ license ifNil: [ license := self defaultLicense ].
+	^ license
+		ifNil:
+		[
+			license := self defaultLicense.
+		].
 ]
 
 { #category : 'accessing' }
@@ -62,12 +77,16 @@ ManifestEntrySceneRudesheim >> license: aString [
 
 { #category : 'defaults' }
 ManifestEntrySceneRudesheim >> defaultAppliedMorphNames [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 ManifestEntrySceneRudesheim >> appliedMorphNames [
-	^ appliedMorphNames ifNil: [ appliedMorphNames := self defaultAppliedMorphNames ].
+	^ appliedMorphNames
+		ifNil:
+		[
+			appliedMorphNames := self defaultAppliedMorphNames.
+		].
 ]
 
 { #category : 'accessing' }
@@ -76,6 +95,12 @@ ManifestEntrySceneRudesheim >> appliedMorphNames: anArray [
 ]
 
 { #category : 'building' }
-ManifestEntrySceneRudesheim >> addTo: aCatalogSceneRudesheim from: aBuilderSceneRudesheim [
-	aCatalogSceneRudesheim add: (aBuilderSceneRudesheim graphicsModelFor: self).
+ManifestEntrySceneRudesheim >> addTo: aCatalogSceneRudesheim
+from: aBuilderSceneRudesheim [
+	aCatalogSceneRudesheim
+		add:
+		(
+			aBuilderSceneRudesheim
+				graphicsModelFor:	self
+		).
 ]

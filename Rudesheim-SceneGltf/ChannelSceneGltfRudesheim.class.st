@@ -18,12 +18,17 @@ Class {
 
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultNode [
-	^ self error: 'node is not set'.
+	^ self
+		error:	'node is not set'.
 ]
 
 { #category : 'accessing' }
 ChannelSceneGltfRudesheim >> node [
-	^ node ifNil: [ node := self defaultNode ].
+	^ node
+		ifNil:
+		[
+			node := self defaultNode.
+		].
 ]
 
 { #category : 'accessing' }
@@ -33,12 +38,17 @@ ChannelSceneGltfRudesheim >> node: anInteger [
 
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultPath [
-	^ self error: 'path is not set'.
+	^ self
+		error:	'path is not set'.
 ]
 
 { #category : 'accessing' }
 ChannelSceneGltfRudesheim >> path [
-	^ path ifNil: [ path := self defaultPath ].
+	^ path
+		ifNil:
+		[
+			path := self defaultPath.
+		].
 ]
 
 { #category : 'accessing' }
@@ -48,12 +58,17 @@ ChannelSceneGltfRudesheim >> path: aPathClass [
 
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultTimes [
-	^ self error: 'times is not set'.
+	^ self
+		error:	'times is not set'.
 ]
 
 { #category : 'accessing' }
 ChannelSceneGltfRudesheim >> times [
-	^ times ifNil: [ times := self defaultTimes ].
+	^ times
+		ifNil:
+		[
+			times := self defaultTimes.
+		].
 ]
 
 { #category : 'accessing' }
@@ -63,12 +78,17 @@ ChannelSceneGltfRudesheim >> times: anArray [
 
 { #category : 'defaults' }
 ChannelSceneGltfRudesheim >> defaultValues [
-	^ self error: 'values is not set'.
+	^ self
+		error:	'values is not set'.
 ]
 
 { #category : 'accessing' }
 ChannelSceneGltfRudesheim >> values [
-	^ values ifNil: [ values := self defaultValues ].
+	^ values
+		ifNil:
+		[
+			values := self defaultValues.
+		].
 ]
 
 { #category : 'accessing' }
@@ -83,7 +103,11 @@ ChannelSceneGltfRudesheim >> defaultIsStep [
 
 { #category : 'accessing' }
 ChannelSceneGltfRudesheim >> isStep [
-	^ isStep ifNil: [ isStep := self defaultIsStep ].
+	^ isStep
+		ifNil:
+		[
+			isStep := self defaultIsStep.
+		].
 ]
 
 { #category : 'accessing' }
@@ -92,18 +116,37 @@ ChannelSceneGltfRudesheim >> isStep: aBoolean [
 ]
 
 { #category : 'instance creation' }
-ChannelSceneGltfRudesheim class >> allOf: anAnimationDictionary in: aDocumentSceneGltfRudesheim [
-	^ (anAnimationDictionary at: 'channels') asArray collect:
-	[ :each |
-		self
-			of:	each
-			sampler:	((anAnimationDictionary at: 'samplers') at: (each at: 'sampler') + 1)
-			in:	aDocumentSceneGltfRudesheim.
-	].
+ChannelSceneGltfRudesheim class >> allOf: anAnimationDictionary
+in: aDocumentSceneGltfRudesheim [
+	^
+	(
+		anAnimationDictionary
+			at:	'channels'
+	) asArray
+		collect:
+		[ :each |
+			self
+				of:	each
+				sampler:
+				(
+					(
+						anAnimationDictionary
+							at:	'samplers'
+					)
+						at:
+						(
+							each
+								at:	'sampler'
+						) + 1
+				)
+				in:	aDocumentSceneGltfRudesheim.
+		].
 ]
 
 { #category : 'instance creation' }
-ChannelSceneGltfRudesheim class >> of: aChannelDictionary sampler: aSamplerDictionary in: aDocumentSceneGltfRudesheim [
+ChannelSceneGltfRudesheim class >> of: aChannelDictionary
+sampler: aSamplerDictionary
+in: aDocumentSceneGltfRudesheim [
 	|
 		interpolation
 		times
@@ -112,20 +155,78 @@ ChannelSceneGltfRudesheim class >> of: aChannelDictionary sampler: aSamplerDicti
 		target
 	|
 
-	interpolation := aSamplerDictionary at: 'interpolation' ifAbsent: [ 'LINEAR' ].
-	(#( 'LINEAR' 'STEP' ) includes: interpolation)
-		ifFalse: [ Error signal: 'unsupported interpolation: ' , interpolation ].
-	times := aDocumentSceneGltfRudesheim valuesOfAccessor: (aSamplerDictionary at: 'input').
-	values := aDocumentSceneGltfRudesheim valuesOfAccessor: (aSamplerDictionary at: 'output').
+	interpolation :=
+		aSamplerDictionary
+			at:	'interpolation'
+			ifAbsent:
+			[
+				'LINEAR'.
+			].
+
+	(
+		#( 'LINEAR' 'STEP' )
+			includes:	interpolation
+	)
+		ifFalse:
+		[
+			Error
+				signal:	'unsupported interpolation: ' , interpolation.
+		].
+
+	times :=
+		aDocumentSceneGltfRudesheim
+			valuesOfAccessor:
+			(
+				aSamplerDictionary
+					at:	'input'
+			).
+
+	values :=
+		aDocumentSceneGltfRudesheim
+			valuesOfAccessor:
+			(
+				aSamplerDictionary
+					at:	'output'
+			).
+
 	width := values size // times size.
-	target := aChannelDictionary at: 'target'.
+
+	target :=
+		aChannelDictionary
+			at:	'target'.
 
 	^ self new
-		node: (target at: 'node');
-		path: (ChannelPathSceneGltfRudesheim forKey: (target at: 'path'));
-		times: times;
-		values: ((1 to: times size) asArray collect: [ :each | (values copyFrom: each - 1 * width + 1 to: each * width) asArray ]);
-		isStep: interpolation = 'STEP';
+		node:
+		(
+			target
+				at:	'node'
+		);
+		path:
+		(
+			Rudesheim Scene Gltf ChannelPath
+				forKey:
+				(
+					target
+						at:	'path'
+				)
+		);
+		times:	times;
+		values:
+		(
+			(
+				1
+					to:	times size
+			) asArray
+				collect:
+				[ :each |
+					(
+						values
+							copyFrom:	( each - 1 ) * width + 1
+							to:	each * width
+					) asArray.
+				]
+		);
+		isStep:	interpolation = 'STEP';
 		yourself.
 ]
 
@@ -137,12 +238,58 @@ ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
 		fraction
 	|
 
-	next := self times findFirst: [ :each | aSecondsNumber < each ].
-	0 = next ifTrue: [ ^ self values last ].
-	1 = next ifTrue: [ ^ self values first ].
-	from := self values at: next - 1.
-	self isStep ifTrue: [ ^ from ].
-	fraction := aSecondsNumber - (self times at: next - 1) / ((self times at: next) - (self times at: next - 1)).
+	next :=
+		self times
+			findFirst:
+			[ :each |
+				aSecondsNumber < each.
+			].
 
-	^ self path interpolate: from to: (self values at: next) by: fraction.
+	0 = next
+		ifTrue:
+		[
+			^ self values last.
+		].
+
+	1 = next
+		ifTrue:
+		[
+			^ self values first.
+		].
+
+	from :=
+		self values
+			at:	next - 1.
+
+	self isStep
+		ifTrue:
+		[
+			^ from.
+		].
+
+	fraction :=
+		aSecondsNumber -
+		(
+			self times
+				at:	next - 1
+		) /
+		(
+			(
+				self times
+					at:	next
+			) -
+			(
+				self times
+					at:	next - 1
+			)
+		).
+
+	^ self path
+		interpolate:	from
+		to:
+		(
+			self values
+				at:	next
+		)
+		by:	fraction.
 ]

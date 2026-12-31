@@ -27,12 +27,16 @@ Class {
 
 { #category : 'defaults' }
 BodiesPhysicsSceneRudesheim >> defaultNames [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> names [
-	^ names ifNil: [ names := self defaultNames ].
+	^ names
+		ifNil:
+		[
+			names := self defaultNames.
+		].
 ]
 
 { #category : 'accessing' }
@@ -47,7 +51,11 @@ BodiesPhysicsSceneRudesheim >> defaultBones [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> bones [
-	^ bones ifNil: [ bones := self defaultBones ].
+	^ bones
+		ifNil:
+		[
+			bones := self defaultBones.
+		].
 ]
 
 { #category : 'accessing' }
@@ -62,7 +70,11 @@ BodiesPhysicsSceneRudesheim >> defaultGroups [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> groups [
-	^ groups ifNil: [ groups := self defaultGroups ].
+	^ groups
+		ifNil:
+		[
+			groups := self defaultGroups.
+		].
 ]
 
 { #category : 'accessing' }
@@ -77,7 +89,11 @@ BodiesPhysicsSceneRudesheim >> defaultMasks [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> masks [
-	^ masks ifNil: [ masks := self defaultMasks ].
+	^ masks
+		ifNil:
+		[
+			masks := self defaultMasks.
+		].
 ]
 
 { #category : 'accessing' }
@@ -92,7 +108,11 @@ BodiesPhysicsSceneRudesheim >> defaultShapes [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> shapes [
-	^ shapes ifNil: [ shapes := self defaultShapes ].
+	^ shapes
+		ifNil:
+		[
+			shapes := self defaultShapes.
+		].
 ]
 
 { #category : 'accessing' }
@@ -107,7 +127,11 @@ BodiesPhysicsSceneRudesheim >> defaultSizes [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> sizes [
-	^ sizes ifNil: [ sizes := self defaultSizes ].
+	^ sizes
+		ifNil:
+		[
+			sizes := self defaultSizes.
+		].
 ]
 
 { #category : 'accessing' }
@@ -122,7 +146,11 @@ BodiesPhysicsSceneRudesheim >> defaultPositions [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> positions [
-	^ positions ifNil: [ positions := self defaultPositions ].
+	^ positions
+		ifNil:
+		[
+			positions := self defaultPositions.
+		].
 ]
 
 { #category : 'accessing' }
@@ -137,7 +165,11 @@ BodiesPhysicsSceneRudesheim >> defaultRotations [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> rotations [
-	^ rotations ifNil: [ rotations := self defaultRotations ].
+	^ rotations
+		ifNil:
+		[
+			rotations := self defaultRotations.
+		].
 ]
 
 { #category : 'accessing' }
@@ -152,7 +184,11 @@ BodiesPhysicsSceneRudesheim >> defaultMasses [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> masses [
-	^ masses ifNil: [ masses := self defaultMasses ].
+	^ masses
+		ifNil:
+		[
+			masses := self defaultMasses.
+		].
 ]
 
 { #category : 'accessing' }
@@ -167,7 +203,11 @@ BodiesPhysicsSceneRudesheim >> defaultLinearDampings [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> linearDampings [
-	^ linearDampings ifNil: [ linearDampings := self defaultLinearDampings ].
+	^ linearDampings
+		ifNil:
+		[
+			linearDampings := self defaultLinearDampings.
+		].
 ]
 
 { #category : 'accessing' }
@@ -182,7 +222,11 @@ BodiesPhysicsSceneRudesheim >> defaultAngularDampings [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> angularDampings [
-	^ angularDampings ifNil: [ angularDampings := self defaultAngularDampings ].
+	^ angularDampings
+		ifNil:
+		[
+			angularDampings := self defaultAngularDampings.
+		].
 ]
 
 { #category : 'accessing' }
@@ -197,7 +241,11 @@ BodiesPhysicsSceneRudesheim >> defaultRestitutions [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> restitutions [
-	^ restitutions ifNil: [ restitutions := self defaultRestitutions ].
+	^ restitutions
+		ifNil:
+		[
+			restitutions := self defaultRestitutions.
+		].
 ]
 
 { #category : 'accessing' }
@@ -212,7 +260,11 @@ BodiesPhysicsSceneRudesheim >> defaultFrictions [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> frictions [
-	^ frictions ifNil: [ frictions := self defaultFrictions ].
+	^ frictions
+		ifNil:
+		[
+			frictions := self defaultFrictions.
+		].
 ]
 
 { #category : 'accessing' }
@@ -227,7 +279,11 @@ BodiesPhysicsSceneRudesheim >> defaultModes [
 
 { #category : 'accessing' }
 BodiesPhysicsSceneRudesheim >> modes [
-	^ modes ifNil: [ modes := self defaultModes ].
+	^ modes
+		ifNil:
+		[
+			modes := self defaultModes.
+		].
 ]
 
 { #category : 'accessing' }

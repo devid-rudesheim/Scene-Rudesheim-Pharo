@@ -27,7 +27,11 @@ VerticesSceneRudesheim >> defaultCount [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> count [
-	^ count ifNil: [ count := self defaultCount ].
+	^ count
+		ifNil:
+		[
+			count := self defaultCount.
+		].
 ]
 
 { #category : 'accessing' }
@@ -42,7 +46,11 @@ VerticesSceneRudesheim >> defaultPositions [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> positions [
-	^ positions ifNil: [ positions := self defaultPositions ].
+	^ positions
+		ifNil:
+		[
+			positions := self defaultPositions.
+		].
 ]
 
 { #category : 'accessing' }
@@ -57,7 +65,11 @@ VerticesSceneRudesheim >> defaultNormals [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> normals [
-	^ normals ifNil: [ normals := self defaultNormals ].
+	^ normals
+		ifNil:
+		[
+			normals := self defaultNormals.
+		].
 ]
 
 { #category : 'accessing' }
@@ -72,7 +84,11 @@ VerticesSceneRudesheim >> defaultTextureCoordinates [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> textureCoordinates [
-	^ textureCoordinates ifNil: [ textureCoordinates := self defaultTextureCoordinates ].
+	^ textureCoordinates
+		ifNil:
+		[
+			textureCoordinates := self defaultTextureCoordinates.
+		].
 ]
 
 { #category : 'accessing' }
@@ -87,7 +103,11 @@ VerticesSceneRudesheim >> defaultJointIndices [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> jointIndices [
-	^ jointIndices ifNil: [ jointIndices := self defaultJointIndices ].
+	^ jointIndices
+		ifNil:
+		[
+			jointIndices := self defaultJointIndices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -102,7 +122,11 @@ VerticesSceneRudesheim >> defaultJointWeights [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> jointWeights [
-	^ jointWeights ifNil: [ jointWeights := self defaultJointWeights ].
+	^ jointWeights
+		ifNil:
+		[
+			jointWeights := self defaultJointWeights.
+		].
 ]
 
 { #category : 'accessing' }
@@ -117,7 +141,11 @@ VerticesSceneRudesheim >> defaultEdgeScales [
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> edgeScales [
-	^ edgeScales ifNil: [ edgeScales := self defaultEdgeScales ].
+	^ edgeScales
+		ifNil:
+		[
+			edgeScales := self defaultEdgeScales.
+		].
 ]
 
 { #category : 'accessing' }
@@ -127,12 +155,16 @@ VerticesSceneRudesheim >> edgeScales: aByteArray [
 
 { #category : 'defaults' }
 VerticesSceneRudesheim >> defaultSphericalDeform [
-	^ SphericalDeformSceneRudesheim new.
+	^ Rudesheim Scene SphericalDeform new.
 ]
 
 { #category : 'accessing' }
 VerticesSceneRudesheim >> sphericalDeform [
-	^ sphericalDeform ifNil: [ sphericalDeform := self defaultSphericalDeform ].
+	^ sphericalDeform
+		ifNil:
+		[
+			sphericalDeform := self defaultSphericalDeform.
+		].
 ]
 
 { #category : 'accessing' }

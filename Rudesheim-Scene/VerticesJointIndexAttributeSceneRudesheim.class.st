@@ -12,6 +12,8 @@ VerticesJointIndexAttributeSceneRudesheim class >> read: aVerticesSceneRudesheim
 ]
 
 { #category : 'writing' }
-VerticesJointIndexAttributeSceneRudesheim class >> write: aByteArray to: aVerticesSceneRudesheim [
-	aVerticesSceneRudesheim jointIndices: aByteArray.
+VerticesJointIndexAttributeSceneRudesheim class >> write: aByteArray
+to: aVerticesSceneRudesheim [
+	aVerticesSceneRudesheim
+		jointIndices:	aByteArray.
 ]

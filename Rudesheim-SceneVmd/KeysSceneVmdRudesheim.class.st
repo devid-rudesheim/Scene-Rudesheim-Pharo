@@ -19,7 +19,11 @@ KeysSceneVmdRudesheim >> defaultKeys [
 
 { #category : 'accessing' }
 KeysSceneVmdRudesheim >> keys [
-	^ keys ifNil: [ keys := self defaultKeys ].
+	^ keys
+		ifNil:
+		[
+			keys := self defaultKeys.
+		].
 ]
 
 { #category : 'accessing' }
@@ -29,12 +33,19 @@ KeysSceneVmdRudesheim >> keys: anOrderedCollection [
 
 { #category : 'building' }
 KeysSceneVmdRudesheim >> add: aKeyObject [
-	self keys add: aKeyObject.
+	self keys
+		add:	aKeyObject.
 ]
 
 { #category : 'building' }
 KeysSceneVmdRudesheim >> sort [
-	keys := self keys asSortedCollection: [ :first :second | first frame <= second frame ].
+	keys :=
+		self keys
+			asSortedCollection:
+			[ :first :second |
+				first frame <= second frame.
+			].
+
 	keys := keys asArray.
 ]
 
@@ -49,17 +60,44 @@ KeysSceneVmdRudesheim >> indexAt: aFrameNumber [
 
 	low := 0.
 	high := self keys size.
-	[ low < high ] whileTrue:
 	[
-		middle := low + high + 1 // 2.
-		(self keys at: middle) frame <= aFrameNumber ifTrue: [ low := middle ].
-		aFrameNumber < (self keys at: middle) frame ifTrue: [ high := middle - 1 ].
-	].
+		low < high.
+	]
+		whileTrue:
+		[
+			middle :=
+			( ( low + high + 1 ) ) // 2.
+
+			(
+				self keys
+					at:	middle
+			) frame <= aFrameNumber
+				ifTrue:
+				[
+					low := middle.
+				].
+
+			aFrameNumber <
+			(
+				self keys
+					at:	middle
+			) frame
+				ifTrue:
+				[
+					high := middle - 1.
+				].
+		].
 
 	^ low.
 ]
 
 { #category : 'accessing' }
 KeysSceneVmdRudesheim >> lastFrame [
-	^ self keys inject: 0 into: [ :last :each | last max: each frame ].
+	^ self keys
+		inject:	0
+		into:
+		[ :last :each |
+			last
+				max:	each frame.
+		].
 ]

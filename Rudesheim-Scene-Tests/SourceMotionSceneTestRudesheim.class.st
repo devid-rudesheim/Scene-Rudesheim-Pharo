@@ -15,12 +15,17 @@ Class {
 
 { #category : 'defaults' }
 SourceMotionSceneTestRudesheim >> defaultTransforming [
-	^ self error: 'transforming is not set'.
+	^ self
+		error:	'transforming is not set'.
 ]
 
 { #category : 'accessing' }
 SourceMotionSceneTestRudesheim >> transforming [
-	^ transforming ifNil: [ transforming := self defaultTransforming ].
+	^ transforming
+		ifNil:
+		[
+			transforming := self defaultTransforming.
+		].
 ]
 
 { #category : 'accessing' }
@@ -30,12 +35,19 @@ SourceMotionSceneTestRudesheim >> transforming: aBlockClosure [
 
 { #category : 'defaults' }
 SourceMotionSceneTestRudesheim >> defaultWeighting [
-	^ [ :seconds | Dictionary new ].
+	^
+	[ :seconds |
+		Dictionary new.
+	].
 ]
 
 { #category : 'accessing' }
 SourceMotionSceneTestRudesheim >> weighting [
-	^ weighting ifNil: [ weighting := self defaultWeighting ].
+	^ weighting
+		ifNil:
+		[
+			weighting := self defaultWeighting.
+		].
 ]
 
 { #category : 'accessing' }
@@ -55,10 +67,12 @@ SourceMotionSceneTestRudesheim >> endTime [
 
 { #category : 'sampling' }
 SourceMotionSceneTestRudesheim >> boneTransformsAt: aSecondsNumber [
-	^ self transforming value: aSecondsNumber.
+	^ self transforming
+		value:	aSecondsNumber.
 ]
 
 { #category : 'sampling' }
 SourceMotionSceneTestRudesheim >> morphWeightsAt: aSecondsNumber [
-	^ self weighting value: aSecondsNumber.
+	^ self weighting
+		value:	aSecondsNumber.
 ]

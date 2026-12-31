@@ -20,7 +20,11 @@ MorphTrackSceneRudesheim >> defaultMorphName [
 
 { #category : 'accessing' }
 MorphTrackSceneRudesheim >> morphName [
-	^ morphName ifNil: [ morphName := self defaultMorphName ].
+	^ morphName
+		ifNil:
+		[
+			morphName := self defaultMorphName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -35,7 +39,11 @@ MorphTrackSceneRudesheim >> defaultWeights [
 
 { #category : 'accessing' }
 MorphTrackSceneRudesheim >> weights [
-	^ weights ifNil: [ weights := self defaultWeights ].
+	^ weights
+		ifNil:
+		[
+			weights := self defaultWeights.
+		].
 ]
 
 { #category : 'accessing' }
@@ -52,8 +60,25 @@ MorphTrackSceneRudesheim >> weightAt: aPositionNumber [
 	|
 
 	last := self weights size // 4 - 1.
-	from := self weights float32AtOffset: (aPositionNumber floor min: last) * 4.
-	to := self weights float32AtOffset: (aPositionNumber floor + 1 min: last) * 4.
 
-	^ from + ((to - from) * (aPositionNumber - aPositionNumber floor)).
+	from :=
+		self weights
+			float32AtOffset:
+			(
+				aPositionNumber floor
+					min:	last
+			) * 4.
+
+	to :=
+		self weights
+			float32AtOffset:
+			(
+				aPositionNumber floor + 1
+					min:	last
+			) * 4.
+
+	^ from +
+	(
+		( ( to - from ) ) * ( aPositionNumber - aPositionNumber floor )
+	).
 ]

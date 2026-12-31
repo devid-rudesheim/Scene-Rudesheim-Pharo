@@ -21,7 +21,11 @@ BoneTrackSceneRudesheim >> defaultBoneName [
 
 { #category : 'accessing' }
 BoneTrackSceneRudesheim >> boneName [
-	^ boneName ifNil: [ boneName := self defaultBoneName ].
+	^ boneName
+		ifNil:
+		[
+			boneName := self defaultBoneName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -36,7 +40,11 @@ BoneTrackSceneRudesheim >> defaultRotations [
 
 { #category : 'accessing' }
 BoneTrackSceneRudesheim >> rotations [
-	^ rotations ifNil: [ rotations := self defaultRotations ].
+	^ rotations
+		ifNil:
+		[
+			rotations := self defaultRotations.
+		].
 ]
 
 { #category : 'accessing' }
@@ -51,7 +59,11 @@ BoneTrackSceneRudesheim >> defaultTranslations [
 
 { #category : 'accessing' }
 BoneTrackSceneRudesheim >> translations [
-	^ translations ifNil: [ translations := self defaultTranslations ].
+	^ translations
+		ifNil:
+		[
+			translations := self defaultTranslations.
+		].
 ]
 
 { #category : 'accessing' }
@@ -60,16 +72,27 @@ BoneTrackSceneRudesheim >> translations: aByteArray [
 ]
 
 { #category : 'accessing' }
-BoneTrackSceneRudesheim >> values: aByteArray width: aWidthInteger index: anIndexInteger [
-	^ self class values: aByteArray width: aWidthInteger index: anIndexInteger.
+BoneTrackSceneRudesheim >> values: aByteArray
+width: aWidthInteger
+index: anIndexInteger [
+	^ self class
+		values:	aByteArray
+		width:	aWidthInteger
+		index:	anIndexInteger.
 ]
 
 { #category : 'accessing' }
-BoneTrackSceneRudesheim class >> values: aByteArray width: aWidthInteger index: anIndexInteger [
-	^ BytesSceneRudesheim
-		floats: aByteArray
-		at: (anIndexInteger min: aByteArray size // (aWidthInteger * 4) - 1)
-		size: aWidthInteger.
+BoneTrackSceneRudesheim class >> values: aByteArray
+width: aWidthInteger
+index: anIndexInteger [
+	^ Rudesheim Scene Bytes
+		floats:	aByteArray
+		at:
+		(
+			anIndexInteger
+				min:	aByteArray size // ( aWidthInteger * 4 ) - 1
+		)
+		size:	aWidthInteger.
 ]
 
 { #category : 'accessing' }
@@ -78,16 +101,42 @@ BoneTrackSceneRudesheim >> rotationAt: aPositionNumber [
 		index
 		from
 		to
+		quaternionClass
 	|
 
 	"the stored keys are unit quaternions, and the interpolation normalizes its result"
+	quaternionClass := Rudesheim Scene Quaternion.
 	index := aPositionNumber floor.
-	from := self values: self rotations width: 4 index: index.
-	to := self values: self rotations width: 4 index: index + 1.
 
-	^ (QuaternionSceneRudesheim x: from first y: from second z: from third w: from fourth)
-		interpolatedTo: (QuaternionSceneRudesheim x: to first y: to second z: to third w: to fourth)
-		by: aPositionNumber - index.
+	from :=
+		self
+			values:	self rotations
+			width:	4
+			index:	index.
+
+	to :=
+		self
+			values:	self rotations
+			width:	4
+			index:	index + 1.
+
+	^
+	(
+		quaternionClass
+			x:	from first
+			y:	from second
+			z:	from third
+			w:	from fourth
+	)
+		interpolatedTo:
+		(
+			quaternionClass
+				x:	to first
+				y:	to second
+				z:	to third
+				w:	to fourth
+		)
+		by:	aPositionNumber - index.
 ]
 
 { #category : 'accessing' }
@@ -98,7 +147,25 @@ BoneTrackSceneRudesheim >> translationAt: aPositionNumber [
 
 	index := aPositionNumber floor.
 
-	^ (self values: self translations width: 3 index: index)
-		with:	(self values: self translations width: 3 index: index + 1)
-		collect:	[ :from :to | from + ((to - from) * (aPositionNumber - index)) ].
+	^
+	(
+		self
+			values:	self translations
+			width:	3
+			index:	index
+	)
+		with:
+		(
+			self
+				values:	self translations
+				width:	3
+				index:	index + 1
+		)
+		collect:
+		[ :from :to |
+			from +
+			(
+				( ( to - from ) ) * ( aPositionNumber - index )
+			).
+		].
 ]

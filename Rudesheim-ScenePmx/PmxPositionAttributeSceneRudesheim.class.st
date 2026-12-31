@@ -8,5 +8,7 @@ Class {
 
 { #category : 'reading' }
 PmxPositionAttributeSceneRudesheim class >> read: aMikuSurfModel [
-	^ self unmirrored: aMikuSurfModel vertexData offset: 0.
+	^ self
+		unmirrored:	aMikuSurfModel vertexData
+		offset:	0.
 ]

@@ -22,7 +22,11 @@ EncodedTextureSceneRudesheim >> defaultBytes [
 
 { #category : 'accessing' }
 EncodedTextureSceneRudesheim >> bytes [
-	^ bytes ifNil: [ bytes := self defaultBytes ].
+	^ bytes
+		ifNil:
+		[
+			bytes := self defaultBytes.
+		].
 ]
 
 { #category : 'accessing' }
@@ -37,7 +41,11 @@ EncodedTextureSceneRudesheim >> defaultIsClamped [
 
 { #category : 'accessing' }
 EncodedTextureSceneRudesheim >> isClamped [
-	^ isClamped ifNil: [ isClamped := self defaultIsClamped ].
+	^ isClamped
+		ifNil:
+		[
+			isClamped := self defaultIsClamped.
+		].
 ]
 
 { #category : 'accessing' }
@@ -52,7 +60,11 @@ EncodedTextureSceneRudesheim >> defaultIsMipmapped [
 
 { #category : 'accessing' }
 EncodedTextureSceneRudesheim >> isMipmapped [
-	^ isMipmapped ifNil: [ isMipmapped := self defaultIsMipmapped ].
+	^ isMipmapped
+		ifNil:
+		[
+			isMipmapped := self defaultIsMipmapped.
+		].
 ]
 
 { #category : 'accessing' }
@@ -67,7 +79,11 @@ EncodedTextureSceneRudesheim >> defaultTexture [
 
 { #category : 'accessing' }
 EncodedTextureSceneRudesheim >> texture [
-	^ texture ifNil: [ texture := self defaultTexture ].
+	^ texture
+		ifNil:
+		[
+			texture := self defaultTexture.
+		].
 ]
 
 { #category : 'converting' }
@@ -78,23 +94,68 @@ EncodedTextureSceneRudesheim >> decodedTexture [
 		offset
 	|
 
-	form := (ImageReadWriter formFromStream: self bytes readStream) asFormOfDepth: 32.
-	pixels := ByteArray new: form width * form height * 4.
-	offset := 1.
-	form bits do:
-	[ :each |
-		pixels at: offset put: ((each bitShift: -16) bitAnd: 255).
-		pixels at: offset + 1 put: ((each bitShift: -8) bitAnd: 255).
-		pixels at: offset + 2 put: (each bitAnd: 255).
-		pixels at: offset + 3 put: (each bitShift: -24).
-		offset := offset + 4.
-	].
+	form :=
+	(
+		ImageReadWriter
+			formFromStream:	self bytes readStream
+	)
+		asFormOfDepth:	32.
 
-	^ TextureSceneRudesheim new
-		extent: form extent;
-		pixels: pixels;
-		isClamped: self isClamped;
-		isMipmapped: self isMipmapped;
+	pixels :=
+		ByteArray
+			new:	form width * form height * 4.
+
+	offset := 1.
+
+	form bits
+		do:
+		[ :each |
+			pixels
+				at:	offset
+				put:
+				(
+					(
+						each
+							bitShift:	-16
+					)
+						bitAnd:	255
+				).
+
+			pixels
+				at:	offset + 1
+				put:
+				(
+					(
+						each
+							bitShift:	-8
+					)
+						bitAnd:	255
+				).
+
+			pixels
+				at:	offset + 2
+				put:
+				(
+					each
+						bitAnd:	255
+				).
+
+			pixels
+				at:	offset + 3
+				put:
+				(
+					each
+						bitShift:	-24
+				).
+
+			offset := offset + 4.
+		].
+
+	^ Rudesheim Scene Texture new
+		extent:	form extent;
+		pixels:	pixels;
+		isClamped:	self isClamped;
+		isMipmapped:	self isMipmapped;
 		yourself.
 ]
 

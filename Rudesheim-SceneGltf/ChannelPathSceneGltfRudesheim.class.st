@@ -11,17 +11,33 @@ Class {
 
 { #category : 'accessing' }
 ChannelPathSceneGltfRudesheim class >> all [
-	^ {
-		TranslationPathSceneGltfRudesheim.
-		RotationPathSceneGltfRudesheim.
-		ScalePathSceneGltfRudesheim.
-		WeightsPathSceneGltfRudesheim.
+	|
+		gltfClass
+	|
+
+	gltfClass := Rudesheim Scene Gltf.
+
+	^
+	{
+		gltfClass TranslationPath.
+		gltfClass RotationPath.
+		gltfClass ScalePath.
+		gltfClass WeightsPath
 	}.
 ]
 
 { #category : 'accessing' }
 ChannelPathSceneGltfRudesheim class >> forKey: aString [
-	^ self all detect: [ :each | each key = aString ] ifNone: [ Error signal: 'unknown animation path: ' , aString ].
+	^ self all
+		detect:
+		[ :each |
+			each key = aString.
+		]
+		ifNone:
+		[
+			Error
+				signal:	'unknown animation path: ' , aString.
+		].
 ]
 
 { #category : 'accessing' }
@@ -36,10 +52,17 @@ ChannelPathSceneGltfRudesheim class >> defaultValue [
 
 { #category : 'accessing' }
 ChannelPathSceneGltfRudesheim class >> valueOf: aDictionary [
-	^ aDictionary at: self key ifAbsent: [ self defaultValue ].
+	^ aDictionary
+		at:	self key
+		ifAbsent:
+		[
+			self defaultValue.
+		].
 ]
 
 { #category : 'sampling' }
-ChannelPathSceneGltfRudesheim class >> interpolate: aValueArray to: aTargetValueArray by: aFractionNumber [
-	^ aTargetValueArray - aValueArray * aFractionNumber + aValueArray.
+ChannelPathSceneGltfRudesheim class >> interpolate: aValueArray
+to: aTargetValueArray
+by: aFractionNumber [
+	^ ( ( aTargetValueArray - aValueArray ) ) * aFractionNumber + aValueArray.
 ]

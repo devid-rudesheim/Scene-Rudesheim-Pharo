@@ -26,7 +26,11 @@ SourceMotionSceneRudesheim >> defaultName [
 
 { #category : 'accessing' }
 SourceMotionSceneRudesheim >> name [
-	^ name ifNil: [ name := self defaultName ].
+	^ name
+		ifNil:
+		[
+			name := self defaultName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -41,7 +45,11 @@ SourceMotionSceneRudesheim >> defaultSource [
 
 { #category : 'accessing' }
 SourceMotionSceneRudesheim >> source [
-	^ source ifNil: [ source := self defaultSource ].
+	^ source
+		ifNil:
+		[
+			source := self defaultSource.
+		].
 ]
 
 { #category : 'accessing' }
@@ -56,7 +64,11 @@ SourceMotionSceneRudesheim >> defaultLicense [
 
 { #category : 'accessing' }
 SourceMotionSceneRudesheim >> license [
-	^ license ifNil: [ license := self defaultLicense ].
+	^ license
+		ifNil:
+		[
+			license := self defaultLicense.
+		].
 ]
 
 { #category : 'accessing' }
@@ -71,7 +83,11 @@ SourceMotionSceneRudesheim >> defaultContentHash [
 
 { #category : 'accessing' }
 SourceMotionSceneRudesheim >> contentHash [
-	^ contentHash ifNil: [ contentHash := self defaultContentHash ].
+	^ contentHash
+		ifNil:
+		[
+			contentHash := self defaultContentHash.
+		].
 ]
 
 { #category : 'accessing' }
@@ -86,7 +102,11 @@ SourceMotionSceneRudesheim >> defaultFrameRate [
 
 { #category : 'accessing' }
 SourceMotionSceneRudesheim >> frameRate [
-	^ frameRate ifNil: [ frameRate := self defaultFrameRate ].
+	^ frameRate
+		ifNil:
+		[
+			frameRate := self defaultFrameRate.
+		].
 ]
 
 { #category : 'accessing' }
@@ -101,7 +121,11 @@ SourceMotionSceneRudesheim >> defaultIsLooping [
 
 { #category : 'accessing' }
 SourceMotionSceneRudesheim >> isLooping [
-	^ isLooping ifNil: [ isLooping := self defaultIsLooping ].
+	^ isLooping
+		ifNil:
+		[
+			isLooping := self defaultIsLooping.
+		].
 ]
 
 { #category : 'accessing' }
@@ -111,12 +135,16 @@ SourceMotionSceneRudesheim >> isLooping: aBoolean [
 
 { #category : 'defaults' }
 SourceMotionSceneRudesheim >> defaultConvention [
-	^ ConventionSceneRudesheim new.
+	^ Rudesheim Scene Convention new.
 ]
 
 { #category : 'accessing' }
 SourceMotionSceneRudesheim >> convention [
-	^ convention ifNil: [ convention := self defaultConvention ].
+	^ convention
+		ifNil:
+		[
+			convention := self defaultConvention.
+		].
 ]
 
 { #category : 'accessing' }
@@ -126,12 +154,16 @@ SourceMotionSceneRudesheim >> convention: aConventionSceneRudesheim [
 
 { #category : 'defaults' }
 SourceMotionSceneRudesheim >> defaultBones [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 SourceMotionSceneRudesheim >> bones [
-	^ bones ifNil: [ bones := self defaultBones ].
+	^ bones
+		ifNil:
+		[
+			bones := self defaultBones.
+		].
 ]
 
 { #category : 'accessing' }

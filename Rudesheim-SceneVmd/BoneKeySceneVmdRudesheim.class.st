@@ -22,7 +22,11 @@ BoneKeySceneVmdRudesheim >> defaultFrame [
 
 { #category : 'accessing' }
 BoneKeySceneVmdRudesheim >> frame [
-	^ frame ifNil: [ frame := self defaultFrame ].
+	^ frame
+		ifNil:
+		[
+			frame := self defaultFrame.
+		].
 ]
 
 { #category : 'accessing' }
@@ -37,7 +41,11 @@ BoneKeySceneVmdRudesheim >> defaultPosition [
 
 { #category : 'accessing' }
 BoneKeySceneVmdRudesheim >> position [
-	^ position ifNil: [ position := self defaultPosition ].
+	^ position
+		ifNil:
+		[
+			position := self defaultPosition.
+		].
 ]
 
 { #category : 'accessing' }
@@ -47,12 +55,16 @@ BoneKeySceneVmdRudesheim >> position: anArray [
 
 { #category : 'defaults' }
 BoneKeySceneVmdRudesheim >> defaultRotation [
-	^ QuaternionSceneRudesheim new.
+	^ Rudesheim Scene Quaternion new.
 ]
 
 { #category : 'accessing' }
 BoneKeySceneVmdRudesheim >> rotation [
-	^ rotation ifNil: [ rotation := self defaultRotation ].
+	^ rotation
+		ifNil:
+		[
+			rotation := self defaultRotation.
+		].
 ]
 
 { #category : 'accessing' }
@@ -62,12 +74,30 @@ BoneKeySceneVmdRudesheim >> rotation: aQuaternionSceneRudesheim [
 
 { #category : 'defaults' }
 BoneKeySceneVmdRudesheim >> defaultCurves [
-	^ (1 to: 4) asArray collect: [ :each | CurveSceneVmdRudesheim new ].
+	|
+		curveVmdClass
+	|
+
+	curveVmdClass := Rudesheim Scene Vmd Curve.
+
+	^
+	(
+		1
+			to:	4
+	) asArray
+		collect:
+		[ :each |
+			curveVmdClass new.
+		].
 ]
 
 { #category : 'accessing' }
 BoneKeySceneVmdRudesheim >> curves [
-	^ curves ifNil: [ curves := self defaultCurves ].
+	^ curves
+		ifNil:
+		[
+			curves := self defaultCurves.
+		].
 ]
 
 { #category : 'accessing' }

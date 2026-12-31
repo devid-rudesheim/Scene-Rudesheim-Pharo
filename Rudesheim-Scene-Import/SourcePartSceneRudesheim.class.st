@@ -24,12 +24,16 @@ Class {
 
 { #category : 'defaults' }
 SourcePartSceneRudesheim >> defaultPlacement [
-	^ AffineSceneRudesheim identity.
+	^ Rudesheim Scene Affine identity.
 ]
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> placement [
-	^ placement ifNil: [ placement := self defaultPlacement ].
+	^ placement
+		ifNil:
+		[
+			placement := self defaultPlacement.
+		].
 ]
 
 { #category : 'accessing' }
@@ -44,7 +48,11 @@ SourcePartSceneRudesheim >> defaultPositions [
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> positions [
-	^ positions ifNil: [ positions := self defaultPositions ].
+	^ positions
+		ifNil:
+		[
+			positions := self defaultPositions.
+		].
 ]
 
 { #category : 'accessing' }
@@ -59,7 +67,11 @@ SourcePartSceneRudesheim >> defaultNormals [
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> normals [
-	^ normals ifNil: [ normals := self defaultNormals ].
+	^ normals
+		ifNil:
+		[
+			normals := self defaultNormals.
+		].
 ]
 
 { #category : 'accessing' }
@@ -74,7 +86,11 @@ SourcePartSceneRudesheim >> defaultTextureCoordinates [
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> textureCoordinates [
-	^ textureCoordinates ifNil: [ textureCoordinates := self defaultTextureCoordinates ].
+	^ textureCoordinates
+		ifNil:
+		[
+			textureCoordinates := self defaultTextureCoordinates.
+		].
 ]
 
 { #category : 'accessing' }
@@ -89,7 +105,11 @@ SourcePartSceneRudesheim >> defaultJointIndices [
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> jointIndices [
-	^ jointIndices ifNil: [ jointIndices := self defaultJointIndices ].
+	^ jointIndices
+		ifNil:
+		[
+			jointIndices := self defaultJointIndices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -104,7 +124,11 @@ SourcePartSceneRudesheim >> defaultJointWeights [
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> jointWeights [
-	^ jointWeights ifNil: [ jointWeights := self defaultJointWeights ].
+	^ jointWeights
+		ifNil:
+		[
+			jointWeights := self defaultJointWeights.
+		].
 ]
 
 { #category : 'accessing' }
@@ -119,7 +143,11 @@ SourcePartSceneRudesheim >> defaultIndices [
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> indices [
-	^ indices ifNil: [ indices := self defaultIndices ].
+	^ indices
+		ifNil:
+		[
+			indices := self defaultIndices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -129,12 +157,16 @@ SourcePartSceneRudesheim >> indices: aByteArray [
 
 { #category : 'defaults' }
 SourcePartSceneRudesheim >> defaultMaterials [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> materials [
-	^ materials ifNil: [ materials := self defaultMaterials ].
+	^ materials
+		ifNil:
+		[
+			materials := self defaultMaterials.
+		].
 ]
 
 { #category : 'accessing' }
@@ -144,12 +176,16 @@ SourcePartSceneRudesheim >> materials: anArray [
 
 { #category : 'defaults' }
 SourcePartSceneRudesheim >> defaultMorphs [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> morphs [
-	^ morphs ifNil: [ morphs := self defaultMorphs ].
+	^ morphs
+		ifNil:
+		[
+			morphs := self defaultMorphs.
+		].
 ]
 
 { #category : 'accessing' }
@@ -169,7 +205,11 @@ SourcePartSceneRudesheim >> defaultEdgeScales [
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> edgeScales [
-	^ edgeScales ifNil: [ edgeScales := self defaultEdgeScales ].
+	^ edgeScales
+		ifNil:
+		[
+			edgeScales := self defaultEdgeScales.
+		].
 ]
 
 { #category : 'accessing' }
@@ -179,12 +219,16 @@ SourcePartSceneRudesheim >> edgeScales: aByteArray [
 
 { #category : 'defaults' }
 SourcePartSceneRudesheim >> defaultSphericalDeform [
-	^ SphericalDeformSceneRudesheim new.
+	^ Rudesheim Scene SphericalDeform new.
 ]
 
 { #category : 'accessing' }
 SourcePartSceneRudesheim >> sphericalDeform [
-	^ sphericalDeform ifNil: [ sphericalDeform := self defaultSphericalDeform ].
+	^ sphericalDeform
+		ifNil:
+		[
+			sphericalDeform := self defaultSphericalDeform.
+		].
 ]
 
 { #category : 'accessing' }
@@ -202,14 +246,29 @@ SourcePartSceneRudesheim >> bindToBone: aBoneInteger [
 	|
 
 	count := self vertexCount.
-	indices := ByteArray new: count * 8.
-	weights := ByteArray new: count * 16.
-	0 to: count - 1 do:
-	[ :each |
-		indices unsignedShortAt: each * 8 + 1 put: aBoneInteger.
-		weights float32AtOffset: each * 16 put: 1.
-	].
+
+	indices :=
+		ByteArray
+			new:	count * 8.
+
+	weights :=
+		ByteArray
+			new:	count * 16.
+
+	0
+		to:	count - 1
+		do:
+		[ :each |
+			indices
+				unsignedShortAt:	each * 8 + 1
+				put:	aBoneInteger.
+
+			weights
+				float32AtOffset:	each * 16
+				put:	1.
+		].
+
 	self
-		jointIndices: indices;
-		jointWeights: weights.
+		jointIndices:	indices;
+		jointWeights:	weights.
 ]

@@ -16,12 +16,17 @@ Class {
 
 { #category : 'defaults' }
 LinkSceneVmdRudesheim >> defaultBone [
-	^ self error: 'bone is not set'.
+	^ self
+		error:	'bone is not set'.
 ]
 
 { #category : 'accessing' }
 LinkSceneVmdRudesheim >> bone [
-	^ bone ifNil: [ bone := self defaultBone ].
+	^ bone
+		ifNil:
+		[
+			bone := self defaultBone.
+		].
 ]
 
 { #category : 'accessing' }
@@ -31,12 +36,16 @@ LinkSceneVmdRudesheim >> bone: anInteger [
 
 { #category : 'defaults' }
 LinkSceneVmdRudesheim >> defaultLower [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 LinkSceneVmdRudesheim >> lower [
-	^ lower ifNil: [ lower := self defaultLower ].
+	^ lower
+		ifNil:
+		[
+			lower := self defaultLower.
+		].
 ]
 
 { #category : 'accessing' }
@@ -46,12 +55,16 @@ LinkSceneVmdRudesheim >> lower: anArray [
 
 { #category : 'defaults' }
 LinkSceneVmdRudesheim >> defaultUpper [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 LinkSceneVmdRudesheim >> upper [
-	^ upper ifNil: [ upper := self defaultUpper ].
+	^ upper
+		ifNil:
+		[
+			upper := self defaultUpper.
+		].
 ]
 
 { #category : 'accessing' }
@@ -66,9 +79,22 @@ LinkSceneVmdRudesheim >> isLimited [
 
 { #category : 'testing' }
 LinkSceneVmdRudesheim >> isAxisFree: anAxisInteger [
-	(self lower at: anAxisInteger) = 0 ifFalse: [ ^ true ].
+	(
+		self lower
+			at:	anAxisInteger
+	) = 0
+		ifFalse:
+		[
+			^ true.
+		].
 
-	^ ((self upper at: anAxisInteger) = 0) not.
+	^
+	(
+		(
+			self upper
+				at:	anAxisInteger
+		) = 0
+	) not.
 ]
 
 { #category : 'accessing' }
@@ -78,8 +104,19 @@ LinkSceneVmdRudesheim >> singleAxis [
 		free
 	|
 
-	free := #( 1 2 3 ) select: [ :each | self isAxisFree: each ].
-	free size = 1 ifFalse: [ ^ 0 ].
+	free :=
+		#( 1 2 3 )
+			select:
+			[ :each |
+				self
+					isAxisFree:	each.
+			].
+
+	free size = 1
+		ifFalse:
+		[
+			^ 0.
+		].
 
 	^ free first.
 ]

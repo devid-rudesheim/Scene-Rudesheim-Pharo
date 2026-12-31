@@ -27,7 +27,11 @@ SourceModelSceneRudesheim >> defaultName [
 
 { #category : 'accessing' }
 SourceModelSceneRudesheim >> name [
-	^ name ifNil: [ name := self defaultName ].
+	^ name
+		ifNil:
+		[
+			name := self defaultName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -42,7 +46,11 @@ SourceModelSceneRudesheim >> defaultSource [
 
 { #category : 'accessing' }
 SourceModelSceneRudesheim >> source [
-	^ source ifNil: [ source := self defaultSource ].
+	^ source
+		ifNil:
+		[
+			source := self defaultSource.
+		].
 ]
 
 { #category : 'accessing' }
@@ -57,7 +65,11 @@ SourceModelSceneRudesheim >> defaultLicense [
 
 { #category : 'accessing' }
 SourceModelSceneRudesheim >> license [
-	^ license ifNil: [ license := self defaultLicense ].
+	^ license
+		ifNil:
+		[
+			license := self defaultLicense.
+		].
 ]
 
 { #category : 'accessing' }
@@ -72,7 +84,11 @@ SourceModelSceneRudesheim >> defaultContentHash [
 
 { #category : 'accessing' }
 SourceModelSceneRudesheim >> contentHash [
-	^ contentHash ifNil: [ contentHash := self defaultContentHash ].
+	^ contentHash
+		ifNil:
+		[
+			contentHash := self defaultContentHash.
+		].
 ]
 
 { #category : 'accessing' }
@@ -82,12 +98,16 @@ SourceModelSceneRudesheim >> contentHash: aString [
 
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultConvention [
-	^ ConventionSceneRudesheim new.
+	^ Rudesheim Scene Convention new.
 ]
 
 { #category : 'accessing' }
 SourceModelSceneRudesheim >> convention [
-	^ convention ifNil: [ convention := self defaultConvention ].
+	^ convention
+		ifNil:
+		[
+			convention := self defaultConvention.
+		].
 ]
 
 { #category : 'accessing' }
@@ -97,12 +117,16 @@ SourceModelSceneRudesheim >> convention: aConventionSceneRudesheim [
 
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultParts [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 SourceModelSceneRudesheim >> parts [
-	^ parts ifNil: [ parts := self defaultParts ].
+	^ parts
+		ifNil:
+		[
+			parts := self defaultParts.
+		].
 ]
 
 { #category : 'accessing' }
@@ -112,12 +136,16 @@ SourceModelSceneRudesheim >> parts: anArray [
 
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultBones [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 SourceModelSceneRudesheim >> bones [
-	^ bones ifNil: [ bones := self defaultBones ].
+	^ bones
+		ifNil:
+		[
+			bones := self defaultBones.
+		].
 ]
 
 { #category : 'accessing' }
@@ -127,12 +155,16 @@ SourceModelSceneRudesheim >> bones: anArray [
 
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultBodies [
-	^ BodiesPhysicsSceneRudesheim new.
+	^ Rudesheim Scene BodiesPhysics new.
 ]
 
 { #category : 'accessing' }
 SourceModelSceneRudesheim >> bodies [
-	^ bodies ifNil: [ bodies := self defaultBodies ].
+	^ bodies
+		ifNil:
+		[
+			bodies := self defaultBodies.
+		].
 ]
 
 { #category : 'accessing' }
@@ -142,12 +174,16 @@ SourceModelSceneRudesheim >> bodies: aBodiesPhysicsSceneRudesheim [
 
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultJoints [
-	^ JointsPhysicsSceneRudesheim new.
+	^ Rudesheim Scene JointsPhysics new.
 ]
 
 { #category : 'accessing' }
 SourceModelSceneRudesheim >> joints [
-	^ joints ifNil: [ joints := self defaultJoints ].
+	^ joints
+		ifNil:
+		[
+			joints := self defaultJoints.
+		].
 ]
 
 { #category : 'accessing' }
@@ -163,14 +199,26 @@ SourceModelSceneRudesheim >> unusedBoneName [
 		number
 	|
 
-	names := (self bones collect: [ :each | each name ]) asSet.
+	names :=
+	(
+		self bones
+			collect:
+			[ :each |
+				each name.
+			]
+	) asSet.
+
 	name := 'modelRoot'.
 	number := 1.
-	[ names includes: name ] whileTrue:
 	[
-		number := number + 1.
-		name := 'modelRoot' , number printString.
-	].
+		names
+			includes:	name.
+	]
+		whileTrue:
+		[
+			number := number + 1.
+			name := 'modelRoot' , number printString.
+		].
 
 	^ name.
 ]
@@ -182,8 +230,32 @@ SourceModelSceneRudesheim >> bindUnweightedParts [
 		unweighted
 	|
 
-	unweighted := self parts select: [ :each | each jointWeights isEmpty ].
-	unweighted isEmpty ifTrue: [ ^ self ].
-	self bones: self bones asArray , { SourceBoneSceneRudesheim new name: self unusedBoneName; yourself }.
-	unweighted do: [ :each | each bindToBone: self bones size - 1 ].
+	unweighted :=
+		self parts
+			select:
+			[ :each |
+				each jointWeights isEmpty.
+			].
+
+	unweighted isEmpty
+		ifTrue:
+		[
+			^ self.
+		].
+
+	self
+		bones:
+			self bones asArray ,
+			{
+				Rudesheim Scene SourceBone new
+					name:	self unusedBoneName;
+					yourself
+			}.
+
+	unweighted
+		do:
+		[ :each |
+			each
+				bindToBone:	self bones size - 1.
+		].
 ]

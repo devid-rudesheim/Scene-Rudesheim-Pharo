@@ -29,7 +29,11 @@ GraphicsModelSceneRudesheim >> defaultName [
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> name [
-	^ name ifNil: [ name := self defaultName ].
+	^ name
+		ifNil:
+		[
+			name := self defaultName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -44,7 +48,11 @@ GraphicsModelSceneRudesheim >> defaultSource [
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> source [
-	^ source ifNil: [ source := self defaultSource ].
+	^ source
+		ifNil:
+		[
+			source := self defaultSource.
+		].
 ]
 
 { #category : 'accessing' }
@@ -59,7 +67,11 @@ GraphicsModelSceneRudesheim >> defaultLicense [
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> license [
-	^ license ifNil: [ license := self defaultLicense ].
+	^ license
+		ifNil:
+		[
+			license := self defaultLicense.
+		].
 ]
 
 { #category : 'accessing' }
@@ -74,7 +86,11 @@ GraphicsModelSceneRudesheim >> defaultContentHash [
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> contentHash [
-	^ contentHash ifNil: [ contentHash := self defaultContentHash ].
+	^ contentHash
+		ifNil:
+		[
+			contentHash := self defaultContentHash.
+		].
 ]
 
 { #category : 'accessing' }
@@ -84,12 +100,16 @@ GraphicsModelSceneRudesheim >> contentHash: aString [
 
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultVertices [
-	^ VerticesSceneRudesheim new.
+	^ Rudesheim Scene Vertices new.
 ]
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> vertices [
-	^ vertices ifNil: [ vertices := self defaultVertices ].
+	^ vertices
+		ifNil:
+		[
+			vertices := self defaultVertices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -104,7 +124,11 @@ GraphicsModelSceneRudesheim >> defaultIndices [
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> indices [
-	^ indices ifNil: [ indices := self defaultIndices ].
+	^ indices
+		ifNil:
+		[
+			indices := self defaultIndices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -114,12 +138,16 @@ GraphicsModelSceneRudesheim >> indices: aByteArray [
 
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultMaterials [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> materials [
-	^ materials ifNil: [ materials := self defaultMaterials ].
+	^ materials
+		ifNil:
+		[
+			materials := self defaultMaterials.
+		].
 ]
 
 { #category : 'accessing' }
@@ -134,7 +162,11 @@ GraphicsModelSceneRudesheim >> defaultMorphs [
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> morphs [
-	^ morphs ifNil: [ morphs := self defaultMorphs ].
+	^ morphs
+		ifNil:
+		[
+			morphs := self defaultMorphs.
+		].
 ]
 
 { #category : 'accessing' }
@@ -144,12 +176,16 @@ GraphicsModelSceneRudesheim >> morphs: aDictionary [
 
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultSkeleton [
-	^ SkeletonSceneRudesheim new.
+	^ Rudesheim Scene Skeleton new.
 ]
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> skeleton [
-	^ skeleton ifNil: [ skeleton := self defaultSkeleton ].
+	^ skeleton
+		ifNil:
+		[
+			skeleton := self defaultSkeleton.
+		].
 ]
 
 { #category : 'accessing' }
@@ -159,12 +195,16 @@ GraphicsModelSceneRudesheim >> skeleton: aSkeletonSceneRudesheim [
 
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultBodies [
-	^ BodiesPhysicsSceneRudesheim new.
+	^ Rudesheim Scene BodiesPhysics new.
 ]
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> bodies [
-	^ bodies ifNil: [ bodies := self defaultBodies ].
+	^ bodies
+		ifNil:
+		[
+			bodies := self defaultBodies.
+		].
 ]
 
 { #category : 'accessing' }
@@ -174,12 +214,16 @@ GraphicsModelSceneRudesheim >> bodies: aBodiesPhysicsSceneRudesheim [
 
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultJoints [
-	^ JointsPhysicsSceneRudesheim new.
+	^ Rudesheim Scene JointsPhysics new.
 ]
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> joints [
-	^ joints ifNil: [ joints := self defaultJoints ].
+	^ joints
+		ifNil:
+		[
+			joints := self defaultJoints.
+		].
 ]
 
 { #category : 'accessing' }
@@ -195,18 +239,28 @@ GraphicsModelSceneRudesheim >> textures [
 
 	"yourself: references loaded from Soil can be distinct proxies of one texture"
 	textures := IdentitySet new.
-	self materials do:
-	[ :each |
-		each baseTextures , each sphereTextures , each toonTextures do:
-		[ :texture |
-			textures add: texture yourself.
+
+	self materials
+		do:
+		[ :each |
+			each baseTextures , each sphereTextures , each toonTextures
+				do:
+				[ :texture |
+					textures
+						add:	texture yourself.
+				].
 		].
-	].
 
 	^ textures asArray.
 ]
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> sharedObjects [
-	^ self textures , { self skeleton. self bodies. self joints. self }.
+	^ self textures ,
+	{
+		self skeleton.
+		self bodies.
+		self joints.
+		self
+	}.
 ]

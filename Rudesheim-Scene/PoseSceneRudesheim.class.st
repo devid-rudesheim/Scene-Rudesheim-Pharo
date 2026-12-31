@@ -17,12 +17,17 @@ Class {
 
 { #category : 'defaults' }
 PoseSceneRudesheim >> defaultSkeleton [
-	^ self error: 'skeleton is not set'.
+	^ self
+		error:	'skeleton is not set'.
 ]
 
 { #category : 'accessing' }
 PoseSceneRudesheim >> skeleton [
-	^ skeleton ifNil: [ skeleton := self defaultSkeleton ].
+	^ skeleton
+		ifNil:
+		[
+			skeleton := self defaultSkeleton.
+		].
 ]
 
 { #category : 'accessing' }
@@ -32,12 +37,17 @@ PoseSceneRudesheim >> skeleton: aSkeletonSceneRudesheim [
 
 { #category : 'defaults' }
 PoseSceneRudesheim >> defaultMotion [
-	^ self error: 'motion is not set'.
+	^ self
+		error:	'motion is not set'.
 ]
 
 { #category : 'accessing' }
 PoseSceneRudesheim >> motion [
-	^ motion ifNil: [ motion := self defaultMotion ].
+	^ motion
+		ifNil:
+		[
+			motion := self defaultMotion.
+		].
 ]
 
 { #category : 'accessing' }
@@ -52,7 +62,11 @@ PoseSceneRudesheim >> defaultTracksByName [
 
 { #category : 'accessing' }
 PoseSceneRudesheim >> tracksByName [
-	^ tracksByName ifNil: [ tracksByName := self defaultTracksByName ].
+	^ tracksByName
+		ifNil:
+		[
+			tracksByName := self defaultTracksByName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -61,10 +75,11 @@ PoseSceneRudesheim >> tracksByName: aDictionary [
 ]
 
 { #category : 'instance creation' }
-PoseSceneRudesheim class >> skeleton: aSkeletonSceneRudesheim motion: aMotionSceneRudesheim [
+PoseSceneRudesheim class >> skeleton: aSkeletonSceneRudesheim
+motion: aMotionSceneRudesheim [
 	^ self new
-		skeleton: aSkeletonSceneRudesheim;
-		motion: aMotionSceneRudesheim;
+		skeleton:	aSkeletonSceneRudesheim;
+		motion:	aMotionSceneRudesheim;
 		yourself.
 ]
 
@@ -75,60 +90,124 @@ PoseSceneRudesheim >> collectTracksByName [
 	|
 
 	tracks := Dictionary new.
-	self motion boneTracks do: [ :each | tracks at: each boneName put: each ].
+
+	self motion boneTracks
+		do:
+		[ :each |
+			tracks
+				at:	each boneName
+				put:	each.
+		].
 
 	^ tracks.
 ]
 
 { #category : 'accessing' }
 PoseSceneRudesheim >> headOfBone: aBoneInteger [
-	^ self heads at: aBoneInteger + 1.
+	^ self heads
+		at:	aBoneInteger + 1.
 ]
 
 { #category : 'posing' }
-PoseSceneRudesheim >> differenceOfBone: aBoneInteger at: aPositionNumber [
+PoseSceneRudesheim >> differenceOfBone: aBoneInteger
+at: aPositionNumber [
 	|
 		track
 	|
 
-	track := self tracksByName
-		at:	(self skeleton names at: aBoneInteger + 1)
-		ifAbsent:	[ ^ { QuaternionSceneRudesheim new. #( 0 0 0 ) } ].
+	track :=
+		self tracksByName
+			at:
+			(
+				self skeleton names
+					at:	aBoneInteger + 1
+			)
+			ifAbsent:
+			[
+				^
+				{
+					Rudesheim Scene Quaternion new.
+					#( 0 0 0 )
+				}.
+			].
 
-	^ { track rotationAt: aPositionNumber. track translationAt: aPositionNumber }.
+	^
+	{
+		track
+			rotationAt:	aPositionNumber.
+		track
+			translationAt:	aPositionNumber
+	}.
 ]
 
 { #category : 'posing' }
-PoseSceneRudesheim >> worldOfBone: aBoneInteger at: aPositionNumber into: aWorldDictionary [
+PoseSceneRudesheim >> worldOfBone: aBoneInteger
+at: aPositionNumber
+into: aWorldDictionary [
 	"rotation from the rest pose and position of the head, both in model space"
-	^ aWorldDictionary at: aBoneInteger ifAbsent:
-	[
-		|
-			parent
-			above
-			parentHead
-			difference
-			world
-		|
+	^ aWorldDictionary
+		at:	aBoneInteger
+		ifAbsent:
+		[
+			|
+				parent
+				above
+				parentHead
+				difference
+				world
+			|
 
-		parent := self skeleton parents signedLongAt: aBoneInteger * 4 + 1.
-		above := { QuaternionSceneRudesheim new. #( 0 0 0 ) }.
-		parentHead := #( 0 0 0 ).
-		-1 < parent
-			ifTrue:
-			[
-				above := self worldOfBone: parent at: aPositionNumber into: aWorldDictionary.
-				parentHead := self headOfBone: parent.
-			].
-		difference := self differenceOfBone: aBoneInteger at: aPositionNumber.
-		world :=
-		{
-			above first * difference first.
-			above second + (above first rotate: (self headOfBone: aBoneInteger) - parentHead + difference second).
-		}.
-		aWorldDictionary at: aBoneInteger put: world.
-		world.
-	].
+			parent :=
+				self skeleton parents
+					signedLongAt:	aBoneInteger * 4 + 1.
+
+			above :=
+			{
+				Rudesheim Scene Quaternion new.
+				#( 0 0 0 )
+			}.
+
+			parentHead := #( 0 0 0 ).
+
+			-1 < parent
+				ifTrue:
+				[
+					above :=
+						self
+							worldOfBone:	parent
+							at:	aPositionNumber
+							into:	aWorldDictionary.
+
+					parentHead :=
+						self
+							headOfBone:	parent.
+				].
+
+			difference :=
+				self
+					differenceOfBone:	aBoneInteger
+					at:	aPositionNumber.
+
+			world :=
+			{
+				( above first * difference first ).
+				above second +
+				(
+					above first
+						rotate:
+						(
+							self
+								headOfBone:	aBoneInteger
+						) - parentHead + difference second
+				)
+			}.
+
+			aWorldDictionary
+				at:	aBoneInteger
+				put:	world.
+
+			world.
+		].
 ]
 
 { #category : 'posing' }
@@ -139,33 +218,64 @@ PoseSceneRudesheim >> paletteAt: aSecondsNumber [
 		palette
 	|
 
-	position := self motion framePositionAt: aSecondsNumber.
+	position :=
+		self motion
+			framePositionAt:	aSecondsNumber.
+
 	worlds := Dictionary new.
-	palette := Array new: self skeleton jointCount * 12.
-	0 to: self skeleton boneCount - 1 do:
-	[ :each |
-		|
-			slot
-			world
-			head
-			moved
-		|
 
-		slot := self skeleton jointSlots signedLongAt: each * 4 + 1.
-		-1 < slot
-			ifTrue:
-			[
-				world := self worldOfBone: each at: position into: worlds.
-				head := self headOfBone: each.
-				moved := world second - (world first rotate: head).
-				palette
-					replaceFrom:	slot * 12 + 1
-					to:	slot + 1 * 12
-					with:	(world first asAffineWithTranslation: moved) rows.
-			].
-	].
+	palette :=
+		Array
+			new:	self skeleton jointCount * 12.
 
-	^ BytesSceneRudesheim bytesOfFloats: palette.
+	0
+		to:	self skeleton boneCount - 1
+		do:
+		[ :each |
+			|
+				slot
+				world
+				head
+				moved
+			|
+
+			slot :=
+				self skeleton jointSlots
+					signedLongAt:	each * 4 + 1.
+
+			-1 < slot
+				ifTrue:
+				[
+					world :=
+						self
+							worldOfBone:	each
+							at:	position
+							into:	worlds.
+
+					head :=
+						self
+							headOfBone:	each.
+
+					moved :=
+						world second -
+						(
+							world first
+								rotate:	head
+						).
+
+					palette
+						replaceFrom:	slot * 12 + 1
+						to:	( slot + 1 ) * 12
+						with:
+						(
+							world first
+								asAffineWithTranslation:	moved
+						) rows.
+				].
+		].
+
+	^ Rudesheim Scene Bytes
+		bytesOfFloats:	palette.
 ]
 
 { #category : 'defaults' }
@@ -175,7 +285,11 @@ PoseSceneRudesheim >> defaultHeads [
 
 { #category : 'accessing' }
 PoseSceneRudesheim >> heads [
-	^ heads ifNil: [ heads := self defaultHeads ].
+	^ heads
+		ifNil:
+		[
+			heads := self defaultHeads.
+		].
 ]
 
 { #category : 'accessing' }
@@ -186,5 +300,22 @@ PoseSceneRudesheim >> heads: anArray [
 { #category : 'accessing' }
 PoseSceneRudesheim >> collectHeads [
 	"decoded once: every frame reads each head several times"
-	^ (0 to: self skeleton boneCount - 1) asArray collect: [ :each | BytesSceneRudesheim floats: self skeleton heads at: each size: 3 ].
+	|
+		bytesClass
+	|
+
+	bytesClass := Rudesheim Scene Bytes.
+
+	^
+	(
+		0
+			to:	self skeleton boneCount - 1
+	) asArray
+		collect:
+		[ :each |
+			bytesClass
+				floats:	self skeleton heads
+				at:	each
+				size:	3.
+		].
 ]

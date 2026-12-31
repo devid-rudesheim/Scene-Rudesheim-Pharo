@@ -22,7 +22,11 @@ MorphSceneRudesheim >> defaultName [
 
 { #category : 'accessing' }
 MorphSceneRudesheim >> name [
-	^ name ifNil: [ name := self defaultName ].
+	^ name
+		ifNil:
+		[
+			name := self defaultName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -37,7 +41,11 @@ MorphSceneRudesheim >> defaultVertexIndices [
 
 { #category : 'accessing' }
 MorphSceneRudesheim >> vertexIndices [
-	^ vertexIndices ifNil: [ vertexIndices := self defaultVertexIndices ].
+	^ vertexIndices
+		ifNil:
+		[
+			vertexIndices := self defaultVertexIndices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -52,7 +60,11 @@ MorphSceneRudesheim >> defaultDeltas [
 
 { #category : 'accessing' }
 MorphSceneRudesheim >> deltas [
-	^ deltas ifNil: [ deltas := self defaultDeltas ].
+	^ deltas
+		ifNil:
+		[
+			deltas := self defaultDeltas.
+		].
 ]
 
 { #category : 'accessing' }
@@ -67,7 +79,11 @@ MorphSceneRudesheim >> defaultNormalDeltas [
 
 { #category : 'accessing' }
 MorphSceneRudesheim >> normalDeltas [
-	^ normalDeltas ifNil: [ normalDeltas := self defaultNormalDeltas ].
+	^ normalDeltas
+		ifNil:
+		[
+			normalDeltas := self defaultNormalDeltas.
+		].
 ]
 
 { #category : 'accessing' }

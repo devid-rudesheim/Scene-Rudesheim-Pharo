@@ -12,6 +12,8 @@ VerticesPositionAttributeSceneRudesheim class >> read: aVerticesSceneRudesheim [
 ]
 
 { #category : 'writing' }
-VerticesPositionAttributeSceneRudesheim class >> write: aByteArray to: aVerticesSceneRudesheim [
-	aVerticesSceneRudesheim positions: aByteArray.
+VerticesPositionAttributeSceneRudesheim class >> write: aByteArray
+to: aVerticesSceneRudesheim [
+	aVerticesSceneRudesheim
+		positions:	aByteArray.
 ]
