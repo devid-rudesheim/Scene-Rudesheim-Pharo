@@ -40,35 +40,21 @@ PhysicsConverterSceneRudesheim class >> on: aConventionSceneRudesheim [
 PhysicsConverterSceneRudesheim >> vectors: aSourceByteArray
 with: aChangeBlockClosure [
 	|
-		bytes
 		bytesClass
 	|
 
 	bytesClass := Rudesheim Scene Bytes.
-	bytes := aSourceByteArray copy.
 
-	0
-		to:	bytes size // 12 - 1
-		do:
-		[ :index |
-			bytesClass
-				floats:	bytes
-				at:	index
-				put:
-				(
-					aChangeBlockClosure
-						value:	index
-						value:
-						(
-							bytesClass
-								floats:	aSourceByteArray
-								at:	index
-								size:	3
-						)
-				).
-		].
-
-	^ bytes.
+	^ bytesClass
+		bytesOfFloats:
+		(
+			(
+				bytesClass
+					vectorsOf:	aSourceByteArray
+					size:	3
+			)
+				flatCollect:	aChangeBlockClosure
+		).
 ]
 
 { #category : 'converting' }
@@ -76,7 +62,7 @@ PhysicsConverterSceneRudesheim >> points: aByteArray [
 	^ self
 		vectors:	aByteArray
 		with:
-		[ :index :each |
+		[ :each |
 			self convention conversion
 				transformPoint:	each.
 		].
@@ -128,22 +114,17 @@ PhysicsConverterSceneRudesheim >> rotations: aByteArray [
 		bytesOfFloats:
 		(
 			(
-				0
-					to:	aByteArray size // 16 - 1
-			) asArray
+				bytesClass
+					vectorsOf:	aByteArray
+					size:	4
+			)
 				flatCollect:
-				[ :index |
+				[ :each |
 					(
 						(
 							(
 								quaternionClass
-									normalized:
-									(
-										bytesClass
-											floats:	aByteArray
-											at:	index
-											size:	4
-									)
+									normalized:	each
 							)
 								changedBy:	self convention basis
 						) * self localCorrection
@@ -158,7 +139,7 @@ times: aNumber [
 	^ self
 		vectors:	aByteArray
 		with:
-		[ :index :each |
+		[ :each |
 			each * aNumber.
 		].
 ]
@@ -170,57 +151,79 @@ factors: aFactorArray [
 	|
 		lower
 		upper
+		ends
+		bytesClass
 	|
 
-	lower := aLowerByteArray copy.
-	upper := anUpperByteArray copy.
+	bytesClass := Rudesheim Scene Bytes.
 
-	0
-		to:	lower size // 4 - 1
-		do:
+	lower :=
+		bytesClass
+			floatsOf:	aLowerByteArray.
+
+	upper :=
+		bytesClass
+			floatsOf:	anUpperByteArray.
+
+	ends :=
+	(
+		1
+			to:	lower size
+	) asArray
+		collect:
 		[ :index |
 			|
 				factor
-				ends
+				pair
 			|
 
 			factor :=
 				aFactorArray
-					at:	index \\ 3 + 1.
+					at:	( index - 1 ) \\ 3 + 1.
 
-			ends :=
+			pair :=
 			{
 				factor *
 				(
-					aLowerByteArray
-						float32AtOffset:	index * 4
+					lower
+						at:	index
 				).
 				factor *
 				(
-					anUpperByteArray
-						float32AtOffset:	index * 4
+					upper
+						at:	index
 				)
 			}.
 
 			factor < 0
 				ifTrue:
 				[
-					ends := ends reversed.
+					pair := pair reversed.
 				].
 
-			lower
-				float32AtOffset:	index * 4
-				put:	ends first.
-
-			upper
-				float32AtOffset:	index * 4
-				put:	ends second.
+			pair.
 		].
 
 	^
 	{
-		lower.
-		upper
+		bytesClass
+			bytesOfFloats:
+			(
+				ends
+					collect:
+					[ :each |
+						each first.
+					]
+			).
+		bytesClass
+			bytesOfFloats:
+			(
+				ends
+					collect:
+					[ :each |
+						each second.
+					]
+			)
 	}.
 ]
 

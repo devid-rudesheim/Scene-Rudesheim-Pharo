@@ -95,3 +95,108 @@ BytesSceneRudesheim class >> bytesOfIntegers: aCollection [
 
 	^ bytes.
 ]
+
+{ #category : 'converting' }
+BytesSceneRudesheim class >> floatsOf: aByteArray [
+	^
+	(
+		0
+			to:	aByteArray size // 4 - 1
+	) asArray
+		collect:
+		[ :each |
+			aByteArray
+				float32AtOffset:	each * 4.
+		].
+]
+
+{ #category : 'converting' }
+BytesSceneRudesheim class >> vectorsOf: aByteArray
+size: aSizeInteger [
+	"the floats of the whole array, cut into arrays of the size"
+	^
+	(
+		0
+			to:	aByteArray size // ( aSizeInteger * 4 ) - 1
+	) asArray
+		collect:
+		[ :each |
+			self
+				floats:	aByteArray
+				at:	each
+				size:	aSizeInteger.
+		].
+]
+
+{ #category : 'converting' }
+BytesSceneRudesheim class >> unsignedShortsOf: aByteArray [
+	^
+	(
+		0
+			to:	aByteArray size // 2 - 1
+	) asArray
+		collect:
+		[ :each |
+			aByteArray
+				unsignedShortAt:	each * 2 + 1.
+		].
+]
+
+{ #category : 'converting' }
+BytesSceneRudesheim class >> unsignedLongsOf: aByteArray [
+	^
+	(
+		0
+			to:	aByteArray size // 4 - 1
+	) asArray
+		collect:
+		[ :each |
+			aByteArray
+				unsignedLongAt:	each * 4 + 1.
+		].
+]
+
+{ #category : 'converting' }
+BytesSceneRudesheim class >> bytesOfShorts: aCollection [
+	|
+		bytes
+	|
+
+	bytes :=
+		ByteArray
+			new:	aCollection size * 2.
+
+	aCollection asArray
+		doWithIndex:
+		[ :each :index |
+			bytes
+				unsignedShortAt:	( index - 1 ) * 2 + 1
+				put:	each.
+		].
+
+	^ bytes.
+]
+
+{ #category : 'converting' }
+BytesSceneRudesheim class >> columnOf: aByteArray
+at: aFirstInteger
+size: aSizeInteger
+stride: aStrideInteger [
+	"the same bytes of every record, the records being one stride long"
+	^ ByteArray
+		streamContents:
+		[ :stream |
+			0
+				to:	aByteArray size // aStrideInteger - 1
+				do:
+				[ :each |
+					stream
+						nextPutAll:
+						(
+							aByteArray
+								copyFrom:	each * aStrideInteger + aFirstInteger
+								to:	each * aStrideInteger + aFirstInteger + aSizeInteger - 1
+						).
+				].
+		].
+]

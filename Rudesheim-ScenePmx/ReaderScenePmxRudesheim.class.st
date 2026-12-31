@@ -205,29 +205,11 @@ reader: aReaderPmxFileScenePmxRudesheim [
 { #category : 'converting' }
 ReaderScenePmxRudesheim >> edgeScalesOf: aMikuSurfModel [
 	"the ninth number of the 36 byte vertex"
-	|
-		source
-		bytes
-	|
-
-	source := aMikuSurfModel vertexData.
-
-	bytes :=
-		ByteArray
-			new:	source size // 9.
-
-	0
-		to:	bytes size // 4 - 1
-		do:
-		[ :each |
-			bytes
-				replaceFrom:	each * 4 + 1
-				to:	( each + 1 ) * 4
-				with:	source
-				startingAt:	each * 36 + 33.
-		].
-
-	^ bytes.
+	^ Rudesheim Scene Bytes
+		columnOf:	aMikuSurfModel vertexData
+		at:	33
+		size:	4
+		stride:	36.
 ]
 
 { #category : 'converting' }

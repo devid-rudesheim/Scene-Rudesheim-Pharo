@@ -73,7 +73,10 @@ GeometryConverterSceneRudesheim class >> on: aSourceModelSceneRudesheim [
 GeometryConverterSceneRudesheim >> collectUsedBones [
 	|
 		used
+		bytesClass
 	|
+
+	bytesClass := Rudesheim Scene Bytes.
 
 	used :=
 	(
@@ -81,21 +84,27 @@ GeometryConverterSceneRudesheim >> collectUsedBones [
 			flatCollect:
 			[ :part |
 				(
-					0
-						to:	part jointWeights size // 4 - 1
+					(
+						bytesClass
+							floatsOf:	part jointWeights
+					)
+						with:
+						(
+							bytesClass
+								unsignedShortsOf:	part jointIndices
+						)
+						collect:
+						[ :weight :joint |
+							weight -> joint.
+						]
 				)
 					select:
-					[ :index |
-						0 <
-						(
-							part jointWeights
-								float32AtOffset:	index * 4
-						).
+					[ :each |
+						0 < each key.
 					]
 					thenCollect:
-					[ :index |
-						part jointIndices
-							unsignedShortAt:	index * 2 + 1.
+					[ :each |
+						each value.
 					].
 			]
 	) asSet.
@@ -153,101 +162,91 @@ with: aTransformBlockClosure [
 
 	bytesClass := Rudesheim Scene Bytes.
 
-	^ ByteArray
-		streamContents:
-		[ :stream |
-			self sourceModel parts
-				do:
+	^ bytesClass
+		bytesOfFloats:
+		(
+			self sourceModel parts asArray
+				flatCollect:
 				[ :part |
 					|
-						bytes
 						transform
 					|
-
-					bytes :=
-					(
-						anAttributeSceneRudesheim SourcePart
-							read:	part
-					) copy.
 
 					transform :=
 						self
 							transformOf:	part.
 
-					0
-						to:	bytes size // 12 - 1
-						do:
-						[ :index |
-							bytesClass
-								floats:	bytes
-								at:	index
-								put:
-								(
-									aTransformBlockClosure
-										value:	transform
-										value:
-										(
-											bytesClass
-												floats:	bytes
-												at:	index
-												size:	3
-										)
-								).
+					(
+						bytesClass
+							vectorsOf:
+							(
+								anAttributeSceneRudesheim SourcePart
+									read:	part
+							)
+							size:	3
+					)
+						flatCollect:
+						[ :each |
+							aTransformBlockClosure
+								value:	transform
+								value:	each.
 						].
-
-					stream
-						nextPutAll:	bytes.
-				].
-		].
+				]
+		).
 ]
 
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> jointIndices [
 	|
-		bytes
+		joints
 		weights
+		bytesClass
+		attributeClass
 	|
 
-	bytes :=
-		self
-			attributeOf:	Rudesheim Scene Attribute JointIndex.
+	bytesClass := Rudesheim Scene Bytes.
+	attributeClass := Rudesheim Scene Attribute.
+
+	joints :=
+		bytesClass
+			unsignedShortsOf:
+			(
+				self
+					attributeOf:	attributeClass JointIndex
+			).
 
 	weights :=
-		self
-			attributeOf:	Rudesheim Scene Attribute JointWeight.
-
-	0
-		to:	bytes size // 2 - 1
-		do:
-		[ :index |
-			|
-				slot
-			|
-
-			slot := 0.
-
-			0 <
+		bytesClass
+			floatsOf:
 			(
-				weights
-					float32AtOffset:	index * 4
-			)
-				ifTrue:
-				[
-					slot :=
-						self slotsByBone
-							at:
-							(
-								bytes
-									unsignedShortAt:	index * 2 + 1
-							).
-				].
+				self
+					attributeOf:	attributeClass JointWeight
+			).
 
-			bytes
-				unsignedShortAt:	index * 2 + 1
-				put:	slot.
-		].
+	^ bytesClass
+		bytesOfShorts:
+		(
+			joints
+				with:	weights
+				collect:
+				[ :joint :weight |
+					|
+						slot
+					|
 
-	^ bytes.
+					slot := 0.
+
+					0 < weight
+						ifTrue:
+						[
+							slot :=
+								self slotsByBone
+									at:	joint.
+						].
+
+					slot.
+				]
+		).
 ]
 
 { #category : 'converting' }
@@ -289,9 +288,12 @@ GeometryConverterSceneRudesheim >> vertices [
 GeometryConverterSceneRudesheim >> indicesOf: aSourcePartSceneRudesheim
 from: aFirstVertexInteger [
 	|
-		bytes
+		indices
 		isFlipped
+		bytesClass
 	|
+
+	bytesClass := Rudesheim Scene Bytes.
 
 	isFlipped :=
 	(
@@ -305,53 +307,32 @@ from: aFirstVertexInteger [
 			isFlipped := isFlipped not.
 		].
 
-	bytes := aSourcePartSceneRudesheim indices copy.
-
-	0
-		to:	bytes size // 4 - 1
-		do:
-		[ :index |
-			bytes
-				unsignedLongAt:	index * 4 + 1
-				put:
-				(
-					bytes
-						unsignedLongAt:	index * 4 + 1
-				) + aFirstVertexInteger.
+	indices :=
+	(
+		bytesClass
+			unsignedLongsOf:	aSourcePartSceneRudesheim indices
+	)
+		collect:
+		[ :each |
+			each + aFirstVertexInteger.
 		].
 
 	isFlipped
-		ifFalse:
+		ifTrue:
 		[
-			^ bytes.
+			1
+				to:	indices size
+				by:	3
+				do:
+				[ :index |
+					indices
+						swap:	index + 1
+						with:	index + 2.
+				].
 		].
 
-	0
-		to:	bytes size // 12 - 1
-		do:
-		[ :index |
-			|
-				second
-			|
-
-			second :=
-				bytes
-					unsignedLongAt:	index * 12 + 5.
-
-			bytes
-				unsignedLongAt:	index * 12 + 5
-				put:
-				(
-					bytes
-						unsignedLongAt:	index * 12 + 9
-				).
-
-			bytes
-				unsignedLongAt:	index * 12 + 9
-				put:	second.
-		].
-
-	^ bytes.
+	^ bytesClass
+		bytesOfIntegers:	indices.
 ]
 
 { #category : 'converting' }
@@ -505,15 +486,12 @@ GeometryConverterSceneRudesheim >> sphericalDeform [
 				deform := part sphericalDeform.
 
 				(
-					0
-						to:	deform vertexIndices size // 4 - 1
+					bytesClass
+						unsignedLongsOf:	deform vertexIndices
 				)
 					collect:
-					[ :index |
-						(
-							deform vertexIndices
-								unsignedLongAt:	index * 4 + 1
-						) + firstVertex.
+					[ :each |
+						each + firstVertex.
 					].
 			].
 
@@ -533,19 +511,14 @@ GeometryConverterSceneRudesheim >> sphericalDeform [
 						transformOf:	part.
 
 				(
-					0
-						to:	deform vertexIndices size // 4 * 3 - 1
+					bytesClass
+						vectorsOf:	deform parameters
+						size:	3
 				)
 					flatCollect:
-					[ :index |
+					[ :each |
 						transform
-							transformPoint:
-							(
-								bytesClass
-									floats:	deform parameters
-									at:	index
-									size:	3
-							).
+							transformPoint:	each.
 					].
 			].
 
@@ -690,16 +663,19 @@ from: anOccurrenceArray [
 		anOccurrenceArray
 			flatCollect:
 			[ :each |
+				|
+					firstVertex
+				|
+
+				firstVertex := each third.
+
 				(
-					0
-						to:	each first vertexIndices size // 4 - 1
+					bytesClass
+						unsignedLongsOf:	each first vertexIndices
 				)
 					collect:
-					[ :index |
-						(
-							each first vertexIndices
-								unsignedLongAt:	index * 4 + 1
-						) + each third.
+					[ :vertex |
+						vertex + firstVertex.
 					].
 			].
 
@@ -707,20 +683,21 @@ from: anOccurrenceArray [
 		anOccurrenceArray
 			flatCollect:
 			[ :each |
+				|
+					transform
+				|
+
+				transform := each second.
+
 				(
-					0
-						to:	each first vertexIndices size // 4 - 1
+					bytesClass
+						vectorsOf:	each first deltas
+						size:	3
 				)
 					flatCollect:
-					[ :index |
-						each second
-							transformVector:
-							(
-								bytesClass
-									floats:	each first deltas
-									at:	index
-									size:	3
-							).
+					[ :delta |
+						transform
+							transformVector:	delta.
 					].
 			].
 
