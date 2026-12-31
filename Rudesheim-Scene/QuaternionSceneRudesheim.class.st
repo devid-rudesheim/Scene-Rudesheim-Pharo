@@ -122,16 +122,17 @@ QuaternionSceneRudesheim class >> rotationOf: anAffineSceneRudesheim [
 { #category : 'instance creation' }
 QuaternionSceneRudesheim class >> normalized: anArray [
 	|
-		length
+		unit
 	|
 
-	length := (anArray inject: 0 into: [ :sum :each | sum + (each * each) ]) sqrt.
+	"a zero length has to fail here, so this does not use normalizedRudesheim"
+	unit := anArray / anArray lengthRudesheim.
 
 	^ self
-		x: anArray first / length
-		y: anArray second / length
-		z: anArray third / length
-		w: anArray fourth / length.
+		x: unit first
+		y: unit second
+		z: unit third
+		w: unit fourth.
 ]
 
 { #category : 'converting' }
@@ -158,16 +159,12 @@ QuaternionSceneRudesheim >> * aQuaternionSceneRudesheim [
 QuaternionSceneRudesheim >> changedBy: anAffineSceneRudesheim [
 	|
 		vector
-		sign
 	|
 
-	sign := anAffineSceneRudesheim determinant sign.
-	vector := anAffineSceneRudesheim transformVector: { self x. self y. self z }.
+	vector := anAffineSceneRudesheim transformVector: self vector.
 
 	^ self class
-		x: sign * vector first
-		y: sign * vector second
-		z: sign * vector third
+		vector: vector * anAffineSceneRudesheim determinant sign
 		w: self w.
 ]
 
@@ -197,52 +194,34 @@ QuaternionSceneRudesheim >> asAffineWithTranslation: anArray [
 
 { #category : 'accessing' }
 QuaternionSceneRudesheim >> conjugate [
-	^ self class
-		x: self x negated
-		y: self y negated
-		z: self z negated
-		w: self w.
+	^ self class vector: self vector negated w: self w.
 ]
 
 { #category : 'transforming' }
 QuaternionSceneRudesheim >> alignedTo: aReferenceQuaternionSceneRudesheim [
-	|
-		products
-	|
-
 	"q and its negation are the same rotation: take the one on the side of the reference"
-	products := self asArray with: aReferenceQuaternionSceneRudesheim asArray collect: [ :mine :theirs | mine * theirs ].
-	products sum < 0 ifFalse: [ ^ self ].
+	(self asArray * aReferenceQuaternionSceneRudesheim asArray) sum < 0 ifFalse: [ ^ self ].
 
-	^ self class
-		x: self x negated
-		y: self y negated
-		z: self z negated
-		w: self w negated.
+	^ self class vector: self vector negated w: self w negated.
 ]
 
 { #category : 'transforming' }
 QuaternionSceneRudesheim >> interpolatedTo: aTargetQuaternionSceneRudesheim by: aFractionNumber [
-	^ self class normalized:
-		(self asArray
-			with:	(aTargetQuaternionSceneRudesheim alignedTo: self) asArray
-			collect:	[ :from :to | from + ((to - from) * aFractionNumber) ]).
+	|
+		from
+		to
+	|
+
+	from := self asArray.
+	to := (aTargetQuaternionSceneRudesheim alignedTo: self) asArray.
+
+	^ self class normalized: to - from * aFractionNumber + from.
 ]
 
 { #category : 'instance creation' }
-QuaternionSceneRudesheim class >> x: anXNumber y: aYNumber z: aZNumber angle: anAngleNumber [
+QuaternionSceneRudesheim class >> axis: anArray angle: anAngleNumber [
 	"the rotation by anAngleNumber radians about a unit axis"
-	|
-		sine
-	|
-
-	sine := (anAngleNumber / 2) sin.
-
-	^ self
-		x: anXNumber * sine
-		y: aYNumber * sine
-		z: aZNumber * sine
-		w: (anAngleNumber / 2) cos.
+	^ self vector: anArray * (anAngleNumber / 2) sin w: (anAngleNumber / 2) cos.
 ]
 
 { #category : 'transforming' }
@@ -251,19 +230,15 @@ QuaternionSceneRudesheim >> scaledBy: aNumber [
 	|
 		short
 		sine
-		angle
 	|
 
 	short := self alignedTo: self class new.
-	sine := ((short x squared + short y squared) + short z squared) sqrt.
+	sine := short vector lengthRudesheim.
 	sine < 1.0e-9 ifTrue: [ ^ self class new ].
-	angle := 2 * (sine arcTan: short w) * aNumber.
 
 	^ self class
-		x: short x / sine
-		y: short y / sine
-		z: short z / sine
-		angle: angle.
+		axis: short vector / sine
+		angle: 2 * (sine arcTan: short w) * aNumber.
 ]
 
 { #category : 'transforming' }
@@ -275,15 +250,24 @@ QuaternionSceneRudesheim >> sphericallyInterpolatedTo: aTargetQuaternionSceneRud
 QuaternionSceneRudesheim >> rotate: anArray [
 	"v + w t + q x t, where t = 2 q x v"
 	|
-		tx ty tz
+		t
 	|
 
-	tx := 2 * ((self y * anArray third) - (self z * anArray second)).
-	ty := 2 * ((self z * anArray first) - (self x * anArray third)).
-	tz := 2 * ((self x * anArray second) - (self y * anArray first)).
+	t := (self vector crossRudesheim: anArray) * 2.
 
-	^ {
-		anArray first + (self w * tx) + (self y * tz) - (self z * ty).
-		anArray second + (self w * ty) + (self z * tx) - (self x * tz).
-		anArray third + (self w * tz) + (self x * ty) - (self y * tx) }.
+	^ t * self w + anArray + (self vector crossRudesheim: t).
+]
+
+{ #category : 'instance creation' }
+QuaternionSceneRudesheim class >> vector: anArray w: aNumber [
+	^ self
+		x: anArray first
+		y: anArray second
+		z: anArray third
+		w: aNumber.
+]
+
+{ #category : 'accessing' }
+QuaternionSceneRudesheim >> vector [
+	^ { self x. self y. self z }.
 ]

@@ -61,10 +61,7 @@ AffineSceneRudesheim >> translation [
 
 { #category : 'transforming' }
 AffineSceneRudesheim >> transformVector: anArray [
-	^ #( 1 2 3 ) collect:
-	[ :row |
-		(1 to: 3) inject: 0 into: [ :sum :column | sum + ((self atRow: row column: column) * (anArray at: column)) ].
-	].
+	^ #( 1 2 3 ) collect: [ :each | ((self row: each) * anArray) sum ].
 ]
 
 { #category : 'transforming' }
@@ -79,10 +76,7 @@ AffineSceneRudesheim >> composedWith: anAffineSceneRudesheim [
 		moved
 	|
 
-	columns := #( 1 2 3 ) collect:
-	[ :column |
-		self transformVector: (#( 1 2 3 ) collect: [ :row | anAffineSceneRudesheim atRow: row column: column ]).
-	].
+	columns := #( 1 2 3 ) collect: [ :each | self transformVector: (anAffineSceneRudesheim column: each) ].
 	moved := self transformPoint: anAffineSceneRudesheim translation.
 
 	^ self class rows:
@@ -91,44 +85,24 @@ AffineSceneRudesheim >> composedWith: anAffineSceneRudesheim [
 
 { #category : 'accessing' }
 AffineSceneRudesheim >> cofactors [
-	^ #( 1 2 3 ) collect:
-	[ :row |
-		#( 1 2 3 ) collect:
-		[ :column |
-			((self atRow: row \\ 3 + 1 column: column \\ 3 + 1) * (self atRow: row + 1 \\ 3 + 1 column: column + 1 \\ 3 + 1))
-				- ((self atRow: row \\ 3 + 1 column: column + 1 \\ 3 + 1) * (self atRow: row + 1 \\ 3 + 1 column: column \\ 3 + 1)).
-		].
-	].
+	"each row is the cross product of the other two rows"
+	^ #( ( 2 3 ) ( 3 1 ) ( 1 2 ) ) collect: [ :each | (self row: each first) crossRudesheim: (self row: each second) ].
 ]
 
 { #category : 'accessing' }
 AffineSceneRudesheim >> determinant [
-	|
-		cofactors
-	|
-
-	cofactors := self cofactors.
-
-	^ (1 to: 3) inject: 0 into: [ :sum :column | sum + ((self atRow: 1 column: column) * (cofactors first at: column)) ].
+	^ ((self row: 1) * self cofactors first) sum.
 ]
 
 { #category : 'transforming' }
 AffineSceneRudesheim >> transformNormal: anArray [
 	|
 		sign
-		moved
-		length
 	|
 
 	sign := self determinant sign.
-	moved := self cofactors collect:
-	[ :each |
-		sign * ((1 to: 3) inject: 0 into: [ :sum :column | sum + ((each at: column) * (anArray at: column)) ]).
-	].
-	length := (moved inject: 0 into: [ :sum :each | sum + (each * each) ]) sqrt.
-	0 = length ifTrue: [ ^ moved ].
 
-	^ moved / length.
+	^ (self cofactors collect: [ :each | sign * (each * anArray) sum ]) normalizedRudesheim.
 ]
 
 { #category : 'transforming' }
@@ -143,11 +117,8 @@ AffineSceneRudesheim >> inverse [
 	determinant := self determinant.
 	0 = determinant ifTrue: [ ZeroDivide signalWithDividend: 1 ].
 	cofactors := self cofactors.
-	linear := #( 1 2 3 ) collect: [ :row | #( 1 2 3 ) collect: [ :column | ((cofactors at: column) at: row) / determinant ] ].
-	back := linear collect:
-	[ :each |
-		((1 to: 3) inject: 0 into: [ :sum :column | sum + ((each at: column) * (self translation at: column)) ]) negated.
-	].
+	linear := #( 1 2 3 ) collect: [ :row | (cofactors collect: [ :each | each at: row ]) / determinant ].
+	back := linear collect: [ :each | (each * self translation) sum negated ].
 
 	^ self class rows: ((#( 1 2 3 ) flatCollect: [ :row | (linear at: row) , { back at: row } ]) asArray).
 ]
@@ -160,7 +131,17 @@ AffineSceneRudesheim >> checkRigid [
 			squared
 		|
 
-		squared := (1 to: 3) inject: 0 into: [ :sum :row | sum + (self atRow: row column: column) squared ].
+		squared := (self column: column) squared sum.
 		0.01 < (squared - 1) abs ifTrue: [ Error signal: 'a bone transform has a scale: ' , squared sqrt printString ].
 	].
+]
+
+{ #category : 'accessing' }
+AffineSceneRudesheim >> row: aRowInteger [
+	^ self rows copyFrom: aRowInteger - 1 * 4 + 1 to: aRowInteger - 1 * 4 + 3.
+]
+
+{ #category : 'accessing' }
+AffineSceneRudesheim >> column: aColumnInteger [
+	^ #( 1 2 3 ) collect: [ :each | self atRow: each column: aColumnInteger ].
 ]

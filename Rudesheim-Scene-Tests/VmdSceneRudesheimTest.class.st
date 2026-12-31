@@ -103,10 +103,10 @@ VmdSceneRudesheimTest >> testAppendTurnsByARatioOfTheSource [
 			isTranslationAppended: true;
 			yourself }.
 	pose := PoseSceneVmdRudesheim on: bones.
-	pose rotations at: 1 put: (QuaternionSceneRudesheim x: 0 y: 0 z: 1 angle: 1).
+	pose rotations at: 1 put: (QuaternionSceneRudesheim axis: #( 0 0 1 ) angle: 1).
 	pose translations at: 1 put: #( 0 2 0 ).
 	pose solve.
-	half := QuaternionSceneRudesheim x: 0 y: 0 z: 1 angle: 0.5.
+	half := QuaternionSceneRudesheim axis: #( 0 0 1 ) angle: 0.5.
 	self assert: (pose worldOf: 2) second asArray near: half asArray within: 1.0e-9.
 	self assert: (pose worldOf: 2) first near: #( 1 1 0 ) within: 1.0e-9.
 ]
@@ -166,7 +166,7 @@ VmdSceneRudesheimTest >> vmdBytes [
 			nextPutAll: header;
 			nextPutAll: (ByteArray new: 20);
 			nextPutAll: (self integer: 2).
-		{ { 30. #( 0 4 0 ). QuaternionSceneRudesheim x: 0 y: 1 z: 0 angle: Float pi / 2 }.
+		{ { 30. #( 0 4 0 ). QuaternionSceneRudesheim axis: #( 0 1 0 ) angle: Float pi / 2 }.
 		{ 0. #( 0 0 0 ). QuaternionSceneRudesheim new } } do:
 		[ :key |
 			stream
@@ -212,7 +212,7 @@ VmdSceneRudesheimTest >> testVmdMotionIsBakedOntoTheRig [
 	"a turn about y changes its sign when depth is mirrored"
 	self
 		assert: (track rotationAt: 30) asArray
-		near: (QuaternionSceneRudesheim x: 0 y: 1 z: 0 angle: Float pi / -2) asArray
+		near: (QuaternionSceneRudesheim axis: #( 0 1 0 ) angle: Float pi / -2) asArray
 		within: 1.0e-4.
 	self assert: (((motion morphWeightsAt: 0.5) at: 'あ') - 0.5) abs < 1.0e-4.
 ]

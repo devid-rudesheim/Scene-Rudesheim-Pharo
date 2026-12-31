@@ -256,13 +256,8 @@ PoseSceneVmdRudesheim >> worlds [
 ]
 
 { #category : 'private' }
-PoseSceneVmdRudesheim >> lengthOf: anArray [
-	^ (anArray inject: 0 into: [ :sum :each | sum + each squared ]) sqrt.
-]
-
-{ #category : 'private' }
 PoseSceneVmdRudesheim >> distanceFrom: aTargetInteger to: aGoalArray [
-	^ self lengthOf: (self worldOf: aTargetInteger) first - aGoalArray.
+	^ ((self worldOf: aTargetInteger) first - aGoalArray) lengthRudesheim.
 ]
 
 { #category : 'solving' }
@@ -326,8 +321,8 @@ PoseSceneVmdRudesheim >> turn: aLinkSceneVmdRudesheim towards: aGoalArray from: 
 	index := link bone + 1.
 	world := self worldOf: index.
 	back := world second conjugate.
-	wanted := self direction: (back rotate: aGoalArray - world first).
-	found := self direction: (back rotate: (self worldOf: aTargetInteger) first - world first).
+	wanted := (back rotate: aGoalArray - world first) normalizedRudesheim.
+	found := (back rotate: (self worldOf: aTargetInteger) first - world first) normalizedRudesheim.
 	(self isSingleAxis: link)
 		ifTrue:
 		[
@@ -339,12 +334,9 @@ PoseSceneVmdRudesheim >> turn: aLinkSceneVmdRudesheim towards: aGoalArray from: 
 				iteration: anIterationInteger
 				planes: aPlaneDictionary.
 		].
-	axis := {
-		(found second * wanted third) - (found third * wanted second).
-		(found third * wanted first) - (found first * wanted third).
-		(found first * wanted second) - (found second * wanted first) }.
-	(self lengthOf: axis) < 1.0e-9 ifTrue: [ ^ self ].
-	axis := self direction: axis.
+	axis := found crossRudesheim: wanted.
+	axis lengthRudesheim < 1.0e-9 ifTrue: [ ^ self ].
+	axis := axis normalizedRudesheim.
 	self
 		turn: link
 		by: axis
@@ -359,20 +351,8 @@ PoseSceneVmdRudesheim >> isSingleAxis: aLinkSceneVmdRudesheim [
 ]
 
 { #category : 'private' }
-PoseSceneVmdRudesheim >> direction: anArray [
-	|
-		length
-	|
-
-	length := self lengthOf: anArray.
-	length < 1.0e-12 ifTrue: [ ^ anArray ].
-
-	^ anArray / length.
-]
-
-{ #category : 'private' }
 PoseSceneVmdRudesheim >> angleBetween: aFirstArray and: aSecondArray [
-	^ ((((aFirstArray * aSecondArray) inject: 0 into: [ :sum :each | sum + each ]) max: -1) min: 1) arcCos.
+	^ (((aFirstArray * aSecondArray) sum max: -1) min: 1) arcCos.
 ]
 
 { #category : 'solving' }
@@ -385,11 +365,7 @@ PoseSceneVmdRudesheim >> turn: aLinkSceneVmdRudesheim by: anAxisArray angle: anA
 
 	index := aLinkSceneVmdRudesheim bone + 1.
 	key := self rotations at: index.
-	turned := (self turnOf: index) * (QuaternionSceneRudesheim
-		x: anAxisArray first
-		y: anAxisArray second
-		z: anAxisArray third
-		angle: anAngleNumber).
+	turned := (self turnOf: index) * (QuaternionSceneRudesheim axis: anAxisArray angle: anAngleNumber).
 	aLinkSceneVmdRudesheim isLimited ifTrue: [ turned := self limited: turned by: aLinkSceneVmdRudesheim ].
 	self ikRotations at: index put: turned * key conjugate.
 ]
@@ -403,7 +379,7 @@ PoseSceneVmdRudesheim >> axisRotation: anAxisInteger angle: anAngleNumber [
 	axis := #( 0 0 0 ) copy.
 	axis at: anAxisInteger put: 1.
 
-	^ QuaternionSceneRudesheim x: axis first y: axis second z: axis third angle: anAngleNumber.
+	^ QuaternionSceneRudesheim axis: axis angle: anAngleNumber.
 ]
 
 { #category : 'solving' }

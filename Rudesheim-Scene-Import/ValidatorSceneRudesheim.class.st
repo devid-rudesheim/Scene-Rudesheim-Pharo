@@ -90,14 +90,9 @@ ValidatorSceneRudesheim class >> reversedFaceRatio: aGraphicsModelSceneRudesheim
 		points := corners collect: [ :each | BytesSceneRudesheim floats: vertices positions at: each size: 3 ].
 		first := points second - points first.
 		second := points third - points first.
-		cross :=
-		{
-			(first second * second third) - (first third * second second).
-			(first third * second first) - (first first * second third).
-			(first first * second second) - (first second * second first).
-		}.
+		cross := first crossRudesheim: second.
 		normal := corners inject: #( 0 0 0 ) into: [ :sum :each | sum + (BytesSceneRudesheim floats: vertices normals at: each size: 3) ].
-		((cross * normal) inject: 0 into: [ :sum :each | sum + each ]) < 0 ifTrue: [ reversed := reversed + 1 ].
+		(cross * normal) sum < 0 ifTrue: [ reversed := reversed + 1 ].
 	].
 
 	^ reversed / (faces max: 1).
