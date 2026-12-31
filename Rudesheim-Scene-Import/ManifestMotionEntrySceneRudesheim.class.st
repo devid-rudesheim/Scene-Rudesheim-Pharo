@@ -1,5 +1,5 @@
 "
-One motion of a file. animationIndex counts from 0.
+One motion of a file. animationIndex counts from 0. modelPath: the model a VMD motion moves.
 "
 Class {
 	#name : 'ManifestMotionEntrySceneRudesheim',
@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'animationIndex',
 		'frameRate',
-		'isLooping'
+		'isLooping',
+		'modelPath'
 	],
 	#category : 'Rudesheim-Scene-Import-Build',
 	#package : 'Rudesheim-Scene-Import',
@@ -62,4 +63,19 @@ ManifestMotionEntrySceneRudesheim >> isLooping: aBoolean [
 { #category : 'building' }
 ManifestMotionEntrySceneRudesheim >> addTo: aCatalogSceneRudesheim from: aBuilderSceneRudesheim [
 	aCatalogSceneRudesheim addMotion: (aBuilderSceneRudesheim motionFor: self).
+]
+
+{ #category : 'defaults' }
+ManifestMotionEntrySceneRudesheim >> defaultModelPath [
+	^ ''.
+]
+
+{ #category : 'accessing' }
+ManifestMotionEntrySceneRudesheim >> modelPath [
+	^ modelPath ifNil: [ modelPath := self defaultModelPath ].
+]
+
+{ #category : 'accessing' }
+ManifestMotionEntrySceneRudesheim >> modelPath: aString [
+	modelPath := aString.
 ]

@@ -229,7 +229,61 @@ QuaternionSceneRudesheim >> interpolatedTo: aTargetQuaternionSceneRudesheim by: 
 			collect:	[ :from :to | from + ((to - from) * aFractionNumber) ]).
 ]
 
+{ #category : 'instance creation' }
+QuaternionSceneRudesheim class >> x: anXNumber y: aYNumber z: aZNumber angle: anAngleNumber [
+	"the rotation by anAngleNumber radians about a unit axis"
+	|
+		sine
+	|
+
+	sine := (anAngleNumber / 2) sin.
+
+	^ self
+		x: anXNumber * sine
+		y: aYNumber * sine
+		z: aZNumber * sine
+		w: (anAngleNumber / 2) cos.
+]
+
+{ #category : 'transforming' }
+QuaternionSceneRudesheim >> scaledBy: aNumber [
+	"the same axis, aNumber times the angle of the shorter turn"
+	|
+		short
+		sine
+		angle
+	|
+
+	short := self alignedTo: self class new.
+	sine := ((short x squared + short y squared) + short z squared) sqrt.
+	sine < 1.0e-9 ifTrue: [ ^ self class new ].
+	angle := 2 * (sine arcTan: short w) * aNumber.
+
+	^ self class
+		x: short x / sine
+		y: short y / sine
+		z: short z / sine
+		angle: angle.
+]
+
+{ #category : 'transforming' }
+QuaternionSceneRudesheim >> sphericallyInterpolatedTo: aTargetQuaternionSceneRudesheim by: aFractionNumber [
+	^ self * ((self conjugate * aTargetQuaternionSceneRudesheim) scaledBy: aFractionNumber).
+]
+
 { #category : 'transforming' }
 QuaternionSceneRudesheim >> rotate: anArray [
-	^ (self asAffineWithTranslation: #( 0 0 0 )) transformVector: anArray.
+	"v + w t + q x t, where t = 2 q x v"
+	|
+		tx ty tz
+	|
+
+	tx := 2 * ((self y * anArray third) - (self z * anArray second)).
+	ty := 2 * ((self z * anArray first) - (self x * anArray third)).
+	tz := 2 * ((self x * anArray second) - (self y * anArray first)).
+
+	^ {
+		anArray first + (self w * tx) + (self y * tz) - (self z * ty).
+		anArray second + (self w * ty) + (self z * tx) - (self x * tz).
+		anArray third + (self w * tz) + (self x * ty) - (self y * tx) }.
 ]

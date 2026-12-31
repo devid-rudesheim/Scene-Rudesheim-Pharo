@@ -12,9 +12,9 @@ Metacello new
 | group | packages | use |
 |---|---|---|
 | `core` (default) | Rudesheim-Scene | asset classes, catalog, store, posing. Needed at run time |
-| `import` | + Rudesheim-Scene-Import, Rudesheim-SceneGltf | building a database from glTF files |
+| `import` | + Rudesheim-Scene-Import, Rudesheim-SceneGltf, Rudesheim-SceneVmd | building a database from glTF files and VMD motions |
 | `pmx` | + Rudesheim-ScenePmx | PMX files. Needs the `MikuSurf` package (`MikuSurfPmxReader`), which is not part of this repository: load it first |
-| `tests` | core, Rudesheim-Scene-Import, Rudesheim-Scene-Tests | |
+| `tests` | core, Rudesheim-Scene-Import, Rudesheim-SceneGltf, Rudesheim-SceneVmd, Rudesheim-Scene-Tests | |
 
 ## Building a database
 
@@ -46,5 +46,20 @@ A manifest (STON) lists the sources. Paths are relative to the manifest.
 	(PoseSceneRudesheim skeleton: model skeleton motion: (catalog motionNamed: 'CesiumMan walk')) paletteAt: 0.5.
 ].
 ```
+
+### VMD motions
+
+A VMD motion names the model it moves with `modelPath` (needs the `pmx` group to read that model):
+
+```smalltalk
+ManifestMotionEntrySceneRudesheim {
+	#name : 'dance',
+	#path : 'dance.vmd',
+	#modelPath : 'model.pmx',
+	#license : '...'
+}
+```
+
+Inverse kinematics and appended (付与) transforms are solved while importing and baked into the motion, so playback needs neither. Bones that physics drives get the inverse kinematics result; a physics simulation at run time replaces it. Local append is rejected; camera and light keys, external parents and fixed or local bone axes are not read.
 
 The database is generated from the source files and is rebuilt as a whole. Do not commit it.
