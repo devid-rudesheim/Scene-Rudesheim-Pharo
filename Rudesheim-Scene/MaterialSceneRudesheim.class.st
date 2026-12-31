@@ -31,7 +31,11 @@ MaterialSceneRudesheim >> defaultName [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> name [
-	^ name ifNil: [ name := self defaultName ].
+	^ name
+		ifNil:
+		[
+			name := self defaultName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -46,7 +50,11 @@ MaterialSceneRudesheim >> defaultIndexStart [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> indexStart [
-	^ indexStart ifNil: [ indexStart := self defaultIndexStart ].
+	^ indexStart
+		ifNil:
+		[
+			indexStart := self defaultIndexStart.
+		].
 ]
 
 { #category : 'accessing' }
@@ -61,7 +69,11 @@ MaterialSceneRudesheim >> defaultIndexCount [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> indexCount [
-	^ indexCount ifNil: [ indexCount := self defaultIndexCount ].
+	^ indexCount
+		ifNil:
+		[
+			indexCount := self defaultIndexCount.
+		].
 ]
 
 { #category : 'accessing' }
@@ -76,7 +88,11 @@ MaterialSceneRudesheim >> defaultDiffuse [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> diffuse [
-	^ diffuse ifNil: [ diffuse := self defaultDiffuse ].
+	^ diffuse
+		ifNil:
+		[
+			diffuse := self defaultDiffuse.
+		].
 ]
 
 { #category : 'accessing' }
@@ -91,7 +107,11 @@ MaterialSceneRudesheim >> defaultAmbient [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> ambient [
-	^ ambient ifNil: [ ambient := self defaultAmbient ].
+	^ ambient
+		ifNil:
+		[
+			ambient := self defaultAmbient.
+		].
 ]
 
 { #category : 'accessing' }
@@ -106,7 +126,11 @@ MaterialSceneRudesheim >> defaultEdgeColor [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> edgeColor [
-	^ edgeColor ifNil: [ edgeColor := self defaultEdgeColor ].
+	^ edgeColor
+		ifNil:
+		[
+			edgeColor := self defaultEdgeColor.
+		].
 ]
 
 { #category : 'accessing' }
@@ -121,7 +145,11 @@ MaterialSceneRudesheim >> defaultEdgeWidth [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> edgeWidth [
-	^ edgeWidth ifNil: [ edgeWidth := self defaultEdgeWidth ].
+	^ edgeWidth
+		ifNil:
+		[
+			edgeWidth := self defaultEdgeWidth.
+		].
 ]
 
 { #category : 'accessing' }
@@ -136,7 +164,11 @@ MaterialSceneRudesheim >> defaultIsEdged [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> isEdged [
-	^ isEdged ifNil: [ isEdged := self defaultIsEdged ].
+	^ isEdged
+		ifNil:
+		[
+			isEdged := self defaultIsEdged.
+		].
 ]
 
 { #category : 'accessing' }
@@ -151,7 +183,11 @@ MaterialSceneRudesheim >> defaultIsDoubleSided [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> isDoubleSided [
-	^ isDoubleSided ifNil: [ isDoubleSided := self defaultIsDoubleSided ].
+	^ isDoubleSided
+		ifNil:
+		[
+			isDoubleSided := self defaultIsDoubleSided.
+		].
 ]
 
 { #category : 'accessing' }
@@ -161,12 +197,16 @@ MaterialSceneRudesheim >> isDoubleSided: aBoolean [
 
 { #category : 'defaults' }
 MaterialSceneRudesheim >> defaultBaseTextures [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> baseTextures [
-	^ baseTextures ifNil: [ baseTextures := self defaultBaseTextures ].
+	^ baseTextures
+		ifNil:
+		[
+			baseTextures := self defaultBaseTextures.
+		].
 ]
 
 { #category : 'accessing' }
@@ -176,12 +216,16 @@ MaterialSceneRudesheim >> baseTextures: anArray [
 
 { #category : 'defaults' }
 MaterialSceneRudesheim >> defaultSphereTextures [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> sphereTextures [
-	^ sphereTextures ifNil: [ sphereTextures := self defaultSphereTextures ].
+	^ sphereTextures
+		ifNil:
+		[
+			sphereTextures := self defaultSphereTextures.
+		].
 ]
 
 { #category : 'accessing' }
@@ -191,12 +235,16 @@ MaterialSceneRudesheim >> sphereTextures: anArray [
 
 { #category : 'defaults' }
 MaterialSceneRudesheim >> defaultToonTextures [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> toonTextures [
-	^ toonTextures ifNil: [ toonTextures := self defaultToonTextures ].
+	^ toonTextures
+		ifNil:
+		[
+			toonTextures := self defaultToonTextures.
+		].
 ]
 
 { #category : 'accessing' }
@@ -211,7 +259,11 @@ MaterialSceneRudesheim >> defaultSphereMode [
 
 { #category : 'accessing' }
 MaterialSceneRudesheim >> sphereMode [
-	^ sphereMode ifNil: [ sphereMode := self defaultSphereMode ].
+	^ sphereMode
+		ifNil:
+		[
+			sphereMode := self defaultSphereMode.
+		].
 ]
 
 { #category : 'accessing' }

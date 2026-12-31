@@ -12,11 +12,19 @@ SourcePartNormalAttributeSceneRudesheim class >> read: aSourcePartSceneRudesheim
 ]
 
 { #category : 'writing' }
-SourcePartNormalAttributeSceneRudesheim class >> write: aByteArray to: aSourcePartSceneRudesheim [
-	aSourcePartSceneRudesheim normals: aByteArray.
+SourcePartNormalAttributeSceneRudesheim class >> write: aByteArray
+to: aSourcePartSceneRudesheim [
+	aSourcePartSceneRudesheim
+		normals:	aByteArray.
 ]
 
 { #category : 'converting' }
 SourcePartNormalAttributeSceneRudesheim class >> convertedBy: aGeometryConverterSceneRudesheim [
-	^ aGeometryConverterSceneRudesheim vectorsOf: NormalAttributeSceneRudesheim with: [ :transform :each | transform transformNormal: each ].
+	^ aGeometryConverterSceneRudesheim
+		vectorsOf:	NormalAttributeSceneRudesheim
+		with:
+		[ :transform :each |
+			transform
+				transformNormal:	each.
+		].
 ]

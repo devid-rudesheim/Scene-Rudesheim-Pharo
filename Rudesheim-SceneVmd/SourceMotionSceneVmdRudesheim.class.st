@@ -18,12 +18,17 @@ Class {
 
 { #category : 'defaults' }
 SourceMotionSceneVmdRudesheim >> defaultDocument [
-	^ self error: 'document is not set'.
+	^ self
+		error:	'document is not set'.
 ]
 
 { #category : 'accessing' }
 SourceMotionSceneVmdRudesheim >> document [
-	^ document ifNil: [ document := self defaultDocument ].
+	^ document
+		ifNil:
+		[
+			document := self defaultDocument.
+		].
 ]
 
 { #category : 'accessing' }
@@ -33,12 +38,17 @@ SourceMotionSceneVmdRudesheim >> document: aDocumentSceneVmdRudesheim [
 
 { #category : 'defaults' }
 SourceMotionSceneVmdRudesheim >> defaultRig [
-	^ self error: 'rig is not set'.
+	^ self
+		error:	'rig is not set'.
 ]
 
 { #category : 'accessing' }
 SourceMotionSceneVmdRudesheim >> rig [
-	^ rig ifNil: [ rig := self defaultRig ].
+	^ rig
+		ifNil:
+		[
+			rig := self defaultRig.
+		].
 ]
 
 { #category : 'accessing' }
@@ -53,7 +63,11 @@ SourceMotionSceneVmdRudesheim >> defaultBoneNames [
 
 { #category : 'accessing' }
 SourceMotionSceneVmdRudesheim >> boneNames [
-	^ boneNames ifNil: [ boneNames := self defaultBoneNames ].
+	^ boneNames
+		ifNil:
+		[
+			boneNames := self defaultBoneNames.
+		].
 ]
 
 { #category : 'accessing' }
@@ -68,7 +82,11 @@ SourceMotionSceneVmdRudesheim >> defaultMorphNames [
 
 { #category : 'accessing' }
 SourceMotionSceneVmdRudesheim >> morphNames [
-	^ morphNames ifNil: [ morphNames := self defaultMorphNames ].
+	^ morphNames
+		ifNil:
+		[
+			morphNames := self defaultMorphNames.
+		].
 ]
 
 { #category : 'accessing' }
@@ -77,30 +95,45 @@ SourceMotionSceneVmdRudesheim >> morphNames: aDictionary [
 ]
 
 { #category : 'instance creation' }
-SourceMotionSceneVmdRudesheim class >> on: aDocumentSceneVmdRudesheim rig: aRigSceneVmdRudesheim [
+SourceMotionSceneVmdRudesheim class >> on: aDocumentSceneVmdRudesheim
+rig: aRigSceneVmdRudesheim [
 	^ self new
-		document: aDocumentSceneVmdRudesheim;
-		rig: aRigSceneVmdRudesheim;
-		bones: aRigSceneVmdRudesheim bones;
-		convention: aRigSceneVmdRudesheim convention;
+		document:	aDocumentSceneVmdRudesheim;
+		rig:	aRigSceneVmdRudesheim;
+		bones:	aRigSceneVmdRudesheim bones;
+		convention:	aRigSceneVmdRudesheim convention;
 		yourself.
 ]
 
 { #category : 'private' }
-SourceMotionSceneVmdRudesheim >> frameNameOf: aString length: aLengthInteger [
+SourceMotionSceneVmdRudesheim >> frameNameOf: aString
+length: aLengthInteger [
 	"the name as a VMD file holds it: Shift-JIS cut to the length of the field"
 	|
 		bytes
 	|
 
-	bytes := ShiftJisSceneVmdRudesheim encode: aString.
+	bytes :=
+		ShiftJisSceneVmdRudesheim
+			encode:	aString.
 
-	^ bytes first: (bytes size min: aLengthInteger).
+	^ bytes
+		first:
+		(
+			bytes size
+				min:	aLengthInteger
+		).
 ]
 
 { #category : 'private' }
 SourceMotionSceneVmdRudesheim >> collectBoneNames [
-	^ self rig bones collect: [ :each | self frameNameOf: each name length: 15 ].
+	^ self rig bones
+		collect:
+		[ :each |
+			self
+				frameNameOf:	each name
+				length:	15.
+		].
 ]
 
 { #category : 'private' }
@@ -111,17 +144,56 @@ SourceMotionSceneVmdRudesheim >> collectMorphNames [
 	|
 
 	names := Dictionary new.
-	self rig morphNames do: [ :each | names at: (self frameNameOf: each length: 15) ifAbsentPut: [ each ] ].
+
+	self rig morphNames
+		do:
+		[ :each |
+			names
+				at:
+				(
+					self
+						frameNameOf:	each
+						length:	15
+				)
+				ifAbsentPut:
+				[
+					each.
+				].
+		].
 
 	^ names.
 ]
 
 { #category : 'testing' }
 SourceMotionSceneVmdRudesheim >> checkMovesTheRig [
-	(self boneNames anySatisfy: [ :each | self document boneKeys includesKey: each ]) ifTrue: [ ^ self ].
-	(self morphNames keys anySatisfy: [ :each | self document morphKeys includesKey: each ]) ifTrue: [ ^ self ].
+	(
+		self boneNames
+			anySatisfy:
+			[ :each |
+				self document boneKeys
+					includesKey:	each.
+			]
+	)
+		ifTrue:
+		[
+			^ self.
+		].
 
-	Error signal: 'the motion names no bone and no morph of the model'.
+	(
+		self morphNames keys
+			anySatisfy:
+			[ :each |
+				self document morphKeys
+					includesKey:	each.
+			]
+	)
+		ifTrue:
+		[
+			^ self.
+		].
+
+	Error
+		signal:	'the motion names no bone and no morph of the model'.
 ]
 
 { #category : 'accessing' }
@@ -135,7 +207,10 @@ SourceMotionSceneVmdRudesheim >> endTime [
 ]
 
 { #category : 'sampling' }
-SourceMotionSceneVmdRudesheim >> pose: aPoseSceneVmdRudesheim bone: anIndexInteger keys: aKeysSceneVmdRudesheim at: aFrameNumber [
+SourceMotionSceneVmdRudesheim >> pose: aPoseSceneVmdRudesheim
+bone: anIndexInteger
+keys: aKeysSceneVmdRudesheim
+at: aFrameNumber [
 	|
 		index
 		from
@@ -144,36 +219,127 @@ SourceMotionSceneVmdRudesheim >> pose: aPoseSceneVmdRudesheim bone: anIndexInteg
 		eased
 	|
 
-	index := aKeysSceneVmdRudesheim indexAt: aFrameNumber.
-	from := aKeysSceneVmdRudesheim keys at: (index max: 1).
-	to := aKeysSceneVmdRudesheim keys at: (index + 1 min: aKeysSceneVmdRudesheim keys size).
+	index :=
+		aKeysSceneVmdRudesheim
+			indexAt:	aFrameNumber.
+
+	from :=
+		aKeysSceneVmdRudesheim keys
+			at:
+			(
+				index
+					max:	1
+			).
+
+	to :=
+		aKeysSceneVmdRudesheim keys
+			at:
+			(
+				index + 1
+					min:	aKeysSceneVmdRudesheim keys size
+			).
+
 	fraction := 0.
+
 	from frame < to frame
-		ifTrue: [ fraction := (((aFrameNumber - from frame) / (to frame - from frame)) max: 0) min: 1 ].
-	eased := to curves collect: [ :each | each valueAt: fraction ].
-	aPoseSceneVmdRudesheim translations
-		at: anIndexInteger
-		put: (#( 1 2 3 ) collect:
+		ifTrue:
+		[
+			fraction :=
+			(
+				( ( aFrameNumber - from frame ) ) / ( to frame - from frame )
+					max:	0
+			)
+				min:	1.
+		].
+
+	eased :=
+		to curves
+			collect:
 			[ :each |
-				(from position at: each) + (((to position at: each) - (from position at: each)) * (eased at: each)).
-			]).
+				each
+					valueAt:	fraction.
+			].
+
+	aPoseSceneVmdRudesheim translations
+		at:	anIndexInteger
+		put:
+		(
+			#( 1 2 3 )
+				collect:
+				[ :each |
+					(
+						from position
+							at:	each
+					) +
+					(
+						(
+							(
+								to position
+									at:	each
+							) -
+							(
+								from position
+									at:	each
+							)
+						) *
+						(
+							eased
+								at:	each
+						)
+					).
+				]
+		).
+
 	aPoseSceneVmdRudesheim rotations
-		at: anIndexInteger
-		put: (from rotation sphericallyInterpolatedTo: to rotation by: eased fourth).
+		at:	anIndexInteger
+		put:
+		(
+			from rotation
+				sphericallyInterpolatedTo:	to rotation
+				by:	eased fourth
+		).
 ]
 
 { #category : 'testing' }
-SourceMotionSceneVmdRudesheim >> isEnabled: anIndexInteger at: aFrameNumber [
+SourceMotionSceneVmdRudesheim >> isEnabled: anIndexInteger
+at: aFrameNumber [
 	|
 		keys
 		index
 	|
 
-	keys := self document switchKeys at: (self frameNameOf: (self bones at: anIndexInteger) name length: 20) ifAbsent: [ ^ true ].
-	index := keys indexAt: aFrameNumber.
-	index = 0 ifTrue: [ ^ true ].
+	keys :=
+		self document switchKeys
+			at:
+			(
+				self
+					frameNameOf:
+					(
+						self bones
+							at:	anIndexInteger
+					) name
+					length:	20
+			)
+			ifAbsent:
+			[
+				^ true.
+			].
 
-	^ (keys keys at: index) isEnabled.
+	index :=
+		keys
+			indexAt:	aFrameNumber.
+
+	index = 0
+		ifTrue:
+		[
+			^ true.
+		].
+
+	^
+	(
+		keys keys
+			at:	index
+	) isEnabled.
 ]
 
 { #category : 'sampling' }
@@ -184,33 +350,89 @@ SourceMotionSceneVmdRudesheim >> boneTransformsAt: aSecondsNumber [
 	|
 
 	frame := aSecondsNumber * 30.
-	pose := PoseSceneVmdRudesheim on: self bones.
-	pose order: self order.
-	self boneNames doWithIndex:
-	[ :each :index |
-		self document boneKeys
-			at: each
-			ifPresent: [ :keys | self pose: pose bone: index keys: keys at: frame ].
-		(self isEnabled: index at: frame) ifFalse: [ pose disabled add: index - 1 ].
-	].
+
+	pose :=
+		PoseSceneVmdRudesheim
+			on:	self bones.
+
+	pose
+		order:	self order.
+
+	self boneNames
+		doWithIndex:
+		[ :each :index |
+			self document boneKeys
+				at:	each
+				ifPresent:
+				[ :keys |
+					self
+						pose:	pose
+						bone:	index
+						keys:	keys
+						at:	frame.
+				].
+
+			(
+				self
+					isEnabled:	index
+					at:	frame
+			)
+				ifFalse:
+				[
+					pose disabled
+						add:	index - 1.
+				].
+		].
 
 	^ pose worlds.
 ]
 
 { #category : 'sampling' }
-SourceMotionSceneVmdRudesheim >> weightOf: aKeysSceneVmdRudesheim at: aFrameNumber [
+SourceMotionSceneVmdRudesheim >> weightOf: aKeysSceneVmdRudesheim
+at: aFrameNumber [
 	|
 		index
 		from
 		to
 	|
 
-	index := aKeysSceneVmdRudesheim indexAt: aFrameNumber.
-	from := aKeysSceneVmdRudesheim keys at: (index max: 1).
-	to := aKeysSceneVmdRudesheim keys at: (index + 1 min: aKeysSceneVmdRudesheim keys size).
-	to frame <= from frame ifTrue: [ ^ from weight ].
+	index :=
+		aKeysSceneVmdRudesheim
+			indexAt:	aFrameNumber.
 
-	^ from weight + ((to weight - from weight) * ((((aFrameNumber - from frame) / (to frame - from frame)) max: 0) min: 1)).
+	from :=
+		aKeysSceneVmdRudesheim keys
+			at:
+			(
+				index
+					max:	1
+			).
+
+	to :=
+		aKeysSceneVmdRudesheim keys
+			at:
+			(
+				index + 1
+					min:	aKeysSceneVmdRudesheim keys size
+			).
+
+	to frame <= from frame
+		ifTrue:
+		[
+			^ from weight.
+		].
+
+	^ from weight +
+	(
+		( ( to weight - from weight ) ) *
+		(
+			(
+				( ( aFrameNumber - from frame ) ) / ( to frame - from frame )
+					max:	0
+			)
+				min:	1
+		)
+	).
 ]
 
 { #category : 'sampling' }
@@ -220,24 +442,44 @@ SourceMotionSceneVmdRudesheim >> morphWeightsAt: aSecondsNumber [
 	|
 
 	weights := Dictionary new.
-	self document morphKeys keysAndValuesDo:
-	[ :each :keys |
-		self morphNames
-			at: each
-			ifPresent: [ :name | weights at: name put: (self weightOf: keys at: aSecondsNumber * 30) ].
-	].
+
+	self document morphKeys
+		keysAndValuesDo:
+		[ :each :keys |
+			self morphNames
+				at:	each
+				ifPresent:
+				[ :name |
+					weights
+						at:	name
+						put:
+						(
+							self
+								weightOf:	keys
+								at:	aSecondsNumber * 30
+						).
+				].
+		].
 
 	^ weights.
 ]
 
 { #category : 'defaults' }
 SourceMotionSceneVmdRudesheim >> defaultOrder [
-	^ (PoseSceneVmdRudesheim on: self bones) order.
+	^
+	(
+		PoseSceneVmdRudesheim
+			on:	self bones
+	) order.
 ]
 
 { #category : 'accessing' }
 SourceMotionSceneVmdRudesheim >> order [
-	^ order ifNil: [ order := self defaultOrder ].
+	^ order
+		ifNil:
+		[
+			order := self defaultOrder.
+		].
 ]
 
 { #category : 'accessing' }

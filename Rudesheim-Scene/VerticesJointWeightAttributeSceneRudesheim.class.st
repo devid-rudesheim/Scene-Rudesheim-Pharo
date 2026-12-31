@@ -12,6 +12,8 @@ VerticesJointWeightAttributeSceneRudesheim class >> read: aVerticesSceneRudeshei
 ]
 
 { #category : 'writing' }
-VerticesJointWeightAttributeSceneRudesheim class >> write: aByteArray to: aVerticesSceneRudesheim [
-	aVerticesSceneRudesheim jointWeights: aByteArray.
+VerticesJointWeightAttributeSceneRudesheim class >> write: aByteArray
+to: aVerticesSceneRudesheim [
+	aVerticesSceneRudesheim
+		jointWeights:	aByteArray.
 ]

@@ -15,97 +15,181 @@ ReaderScenePmxRudesheim class >> canRead: aFileReference [
 ]
 
 { #category : 'converting' }
-ReaderScenePmxRudesheim >> partOf: aSourceMikuSurfModel textures: aTextureArray [
-	^ self class partOf: aSourceMikuSurfModel textures: aTextureArray.
+ReaderScenePmxRudesheim >> partOf: aSourceMikuSurfModel
+textures: aTextureArray [
+	^ self class
+		partOf:	aSourceMikuSurfModel
+		textures:	aTextureArray.
 ]
 
 { #category : 'converting' }
-ReaderScenePmxRudesheim class >> partOf: aSourceMikuSurfModel textures: aTextureArray [
+ReaderScenePmxRudesheim class >> partOf: aSourceMikuSurfModel
+textures: aTextureArray [
 	|
 		part
 		pick
 	|
 
 	part := SourcePartSceneRudesheim new.
-	Rudesheim Scene Attribute all do:
-	[ :each |
-		each SourcePart write: (each PMX read: aSourceMikuSurfModel) to: part.
-	].
+
+	Rudesheim Scene Attribute all
+		do:
+		[ :each |
+			each SourcePart
+				write:
+				(
+					each PMX
+						read:	aSourceMikuSurfModel
+				)
+				to:	part.
+		].
+
 	pick :=
 	[ :index |
 		|
 			found
 		|
 
-		found := #().
-		-1 < index ifTrue: [ found := { aTextureArray at: index + 1 } ].
+		found := #(  ).
+
+		-1 < index
+			ifTrue:
+			[
+				found :=
+				{
+					aTextureArray
+						at:	index + 1
+				}.
+			].
+
 		found.
 	].
 
 	^ part
-		indices: aSourceMikuSurfModel indexData;
+		indices:	aSourceMikuSurfModel indexData;
 		materials:
 		(
-			aSourceMikuSurfModel materials asArray collect:
-			[ :each |
-				MaterialSceneRudesheim new
-					name: each name;
-					indexStart: each indexStart;
-					indexCount: each indexCount;
-					diffuse: each diffuse asArray;
-					ambient: each ambient asArray;
-					edgeColor: each edgeColor asArray;
-					edgeWidth: each edgeSize * 0.025;
-					isEdged: (each flags anyMask: 16);
-					isDoubleSided: (each flags anyMask: 1);
-					baseTextures: (pick value: each textureIndex);
-					sphereTextures: (pick value: each sphereIndex);
-					toonTextures: (pick value: each toonIndex);
-					sphereMode: each sphereMode;
-					yourself.
-			]
+			aSourceMikuSurfModel materials asArray
+				collect:
+				[ :each |
+					MaterialSceneRudesheim new
+						name:	each name;
+						indexStart:	each indexStart;
+						indexCount:	each indexCount;
+						diffuse:	each diffuse asArray;
+						ambient:	each ambient asArray;
+						edgeColor:	each edgeColor asArray;
+						edgeWidth:	each edgeSize * 0.025;
+						isEdged:
+						(
+							each flags
+								anyMask:	16
+						);
+						isDoubleSided:
+						(
+							each flags
+								anyMask:	1
+						);
+						baseTextures:
+						(
+							pick
+								value:	each textureIndex
+						);
+						sphereTextures:
+						(
+							pick
+								value:	each sphereIndex
+						);
+						toonTextures:
+						(
+							pick
+								value:	each toonIndex
+						);
+						sphereMode:	each sphereMode;
+						yourself.
+				]
 		);
 		morphs:
 		(
-			aSourceMikuSurfModel morphs asArray collect:
-			[ :morph |
-				MorphSceneRudesheim new
-					name: morph name;
-					vertexIndices: (BytesSceneRudesheim bytesOfIntegers: (morph offsets asArray collect: [ :each | each first ]));
-					deltas:
-					(
-						BytesSceneRudesheim bytesOfFloats:
-							(morph offsets asArray flatCollect: [ :each | { each second. each third. each fourth negated } ])
-					);
-					yourself.
-			]
+			aSourceMikuSurfModel morphs asArray
+				collect:
+				[ :morph |
+					MorphSceneRudesheim new
+						name:	morph name;
+						vertexIndices:
+						(
+							BytesSceneRudesheim
+								bytesOfIntegers:
+								(
+									morph offsets asArray
+										collect:
+										[ :each |
+											each first.
+										]
+								)
+						);
+						deltas:
+						(
+							BytesSceneRudesheim
+								bytesOfFloats:
+								(
+									morph offsets asArray
+										flatCollect:
+										[ :each |
+											{
+												each second.
+												each third.
+												each fourth negated
+											}.
+										]
+								)
+						);
+						yourself.
+				]
 		);
 		yourself.
 ]
 
 { #category : 'converting' }
 ReaderScenePmxRudesheim >> bonesOf: aMikuSurfModel [
-	^ self class bonesOf: aMikuSurfModel.
+	^ self class
+		bonesOf:	aMikuSurfModel.
 ]
 
 { #category : 'converting' }
 ReaderScenePmxRudesheim class >> bonesOf: aMikuSurfModel [
-	^ aMikuSurfModel bones asArray collect:
-	[ :each |
-		SourceBoneSceneRudesheim new
-			name: each name;
-			parent: each parent;
-			rest:
-			(
-				AffineSceneRudesheim rows:
-					{ 1. 0. 0. each head first. 0. 1. 0. each head second. 0. 0. 1. each head third negated }
-			);
-			yourself.
-	].
+	^ aMikuSurfModel bones asArray
+		collect:
+		[ :each |
+			SourceBoneSceneRudesheim new
+				name:	each name;
+				parent:	each parent;
+				rest:
+				(
+					AffineSceneRudesheim
+						rows:
+						{
+							1.
+							0.
+							0.
+							each head first.
+							0.
+							1.
+							0.
+							each head second.
+							0.
+							0.
+							1.
+							each head third negated
+						}
+				);
+				yourself.
+		].
 ]
 
 { #category : 'reading' }
-ReaderScenePmxRudesheim >> read: aSourceFileReference entry: aSourceManifestEntrySceneRudesheim [
+ReaderScenePmxRudesheim >> read: aSourceFileReference
+entry: aSourceManifestEntrySceneRudesheim [
 	|
 		pmxReader
 		pmxModel
@@ -113,24 +197,48 @@ ReaderScenePmxRudesheim >> read: aSourceFileReference entry: aSourceManifestEntr
 		sourceModel
 	|
 
-	pmxReader := PmxFileScenePmxRudesheim onFile: aSourceFileReference.
-	pmxModel := pmxReader
-		appliedMaterialMorphNames: aSourceManifestEntrySceneRudesheim appliedMorphNames;
-		read.
-	textures := pmxModel textures asArray collect:
-	[ :each |
-		TextureSceneRudesheim new
-			extent: each width @ each height;
-			pixels: each pixels;
-			isClamped: each width <= 32;
+	pmxReader :=
+		PmxFileScenePmxRudesheim
+			onFile:	aSourceFileReference.
+
+	pmxModel :=
+		pmxReader
+			appliedMaterialMorphNames:	aSourceManifestEntrySceneRudesheim appliedMorphNames;
+			read.
+
+	textures :=
+		pmxModel textures asArray
+			collect:
+			[ :each |
+				TextureSceneRudesheim new
+					extent:	each width @ each height;
+					pixels:	each pixels;
+					isClamped:	each width <= 32;
+					yourself.
+			].
+
+	sourceModel :=
+		SourceModelSceneRudesheim new
+			convention:	self convention;
+			parts:
+			{
+				self
+					partOf:	pmxModel
+					textures:	textures
+					reader:	pmxReader
+			};
+			bones:
+			(
+				self
+					bonesOf:	pmxModel
+			);
 			yourself.
-	].
-	sourceModel := SourceModelSceneRudesheim new
-		convention: self convention;
-		parts: { self partOf: pmxModel textures: textures reader: pmxReader };
-		bones: (self bonesOf: pmxModel);
-		yourself.
-	(PhysicsReaderScenePmxRudesheim on: pmxReader) readInto: sourceModel.
+
+	(
+		PhysicsReaderScenePmxRudesheim
+			on:	pmxReader
+	)
+		readInto:	sourceModel.
 
 	^ sourceModel.
 ]
@@ -143,20 +251,45 @@ ReaderScenePmxRudesheim >> convention [
 { #category : 'reading' }
 ReaderScenePmxRudesheim class >> convention [
 	^ ConventionSceneRudesheim new
-		unit: 0.08;
-		basis: (AffineSceneRudesheim scaleX: 1 y: 1 z: -1);
+		unit:	0.08;
+		basis:
+		(
+			AffineSceneRudesheim
+				scaleX:	1
+				y:	1
+				z:	-1
+		);
 		yourself.
 ]
 
 { #category : 'converting' }
-ReaderScenePmxRudesheim >> partOf: aSourceMikuSurfModel textures: aTextureArray reader: aReaderPmxFileScenePmxRudesheim [
-	^ (self partOf: aSourceMikuSurfModel textures: aTextureArray)
-		edgeScales: (self edgeScalesOf: aSourceMikuSurfModel);
+ReaderScenePmxRudesheim >> partOf: aSourceMikuSurfModel
+textures: aTextureArray
+reader: aReaderPmxFileScenePmxRudesheim [
+	^
+	(
+		self
+			partOf:	aSourceMikuSurfModel
+			textures:	aTextureArray
+	)
+		edgeScales:
+		(
+			self
+				edgeScalesOf:	aSourceMikuSurfModel
+		);
 		sphericalDeform:
 		(
 			SphericalDeformSceneRudesheim new
-				vertexIndices: (BytesSceneRudesheim bytesOfIntegers: aReaderPmxFileScenePmxRudesheim sphericalIndices);
-				parameters: (BytesSceneRudesheim bytesOfFloats: aReaderPmxFileScenePmxRudesheim sphericalParameters);
+				vertexIndices:
+				(
+					BytesSceneRudesheim
+						bytesOfIntegers:	aReaderPmxFileScenePmxRudesheim sphericalIndices
+				);
+				parameters:
+				(
+					BytesSceneRudesheim
+						bytesOfFloats:	aReaderPmxFileScenePmxRudesheim sphericalParameters
+				);
 				yourself
 		);
 		yourself.
@@ -171,43 +304,92 @@ ReaderScenePmxRudesheim >> edgeScalesOf: aMikuSurfModel [
 	|
 
 	source := aMikuSurfModel vertexData.
-	bytes := ByteArray new: source size // 9.
-	0 to: bytes size // 4 - 1 do:
-	[ :each |
-		bytes replaceFrom: each * 4 + 1 to: each + 1 * 4 with: source startingAt: each * 36 + 33.
-	].
+
+	bytes :=
+		ByteArray
+			new:	source size // 9.
+
+	0
+		to:	bytes size // 4 - 1
+		do:
+		[ :each |
+			bytes
+				replaceFrom:	each * 4 + 1
+				to:	( each + 1 ) * 4
+				with:	source
+				startingAt:	each * 36 + 33.
+		].
 
 	^ bytes.
 ]
 
 { #category : 'converting' }
-ReaderScenePmxRudesheim >> rigBoneOf: aMikuSurfBone solvers: aSolverArray [
+ReaderScenePmxRudesheim >> rigBoneOf: aMikuSurfBone
+solvers: aSolverArray [
 	"the head was mirrored by the reader of the viewer"
 	|
 		bone
 	|
 
-	(aMikuSurfBone flags anyMask: 16r80) ifTrue: [ Error signal: 'local append is not supported: ' , aMikuSurfBone name ].
-	bone := RigBoneSceneVmdRudesheim new
-		name: aMikuSurfBone name;
-		parent: aMikuSurfBone parent;
-		rest:
-		(
-			AffineSceneRudesheim rows:
-			{ 1. 0. 0. aMikuSurfBone head first. 0. 1. 0. aMikuSurfBone head second. 0. 0. 1. aMikuSurfBone head third negated }
-		);
-		level: aMikuSurfBone layer;
-		isAfterPhysics: (aMikuSurfBone flags anyMask: 16r1000);
-		inverseKinematics: aSolverArray;
-		yourself.
-	aMikuSurfBone inheritances do:
-	[ :each |
-		bone
-			appendSource: each first;
-			appendRatio: each second;
-			isRotationAppended: (aMikuSurfBone flags anyMask: 16r100);
-			isTranslationAppended: (aMikuSurfBone flags anyMask: 16r200).
-	].
+	(
+		aMikuSurfBone flags
+			anyMask:	16r80
+	)
+		ifTrue:
+		[
+			Error
+				signal:	'local append is not supported: ' , aMikuSurfBone name.
+		].
+
+	bone :=
+		RigBoneSceneVmdRudesheim new
+			name:	aMikuSurfBone name;
+			parent:	aMikuSurfBone parent;
+			rest:
+			(
+				AffineSceneRudesheim
+					rows:
+					{
+						1.
+						0.
+						0.
+						aMikuSurfBone head first.
+						0.
+						1.
+						0.
+						aMikuSurfBone head second.
+						0.
+						0.
+						1.
+						aMikuSurfBone head third negated
+					}
+			);
+			level:	aMikuSurfBone layer;
+			isAfterPhysics:
+			(
+				aMikuSurfBone flags
+					anyMask:	16r1000
+			);
+			inverseKinematics:	aSolverArray;
+			yourself.
+
+	aMikuSurfBone inheritances
+		do:
+		[ :each |
+			bone
+				appendSource:	each first;
+				appendRatio:	each second;
+				isRotationAppended:
+				(
+					aMikuSurfBone flags
+						anyMask:	16r100
+				);
+				isTranslationAppended:
+				(
+					aMikuSurfBone flags
+						anyMask:	16r200
+				).
+		].
 
 	^ bone.
 ]
@@ -219,13 +401,35 @@ ReaderScenePmxRudesheim >> readRig: aFileReference [
 		pmxModel
 	|
 
-	pmxReader := PmxFileScenePmxRudesheim onFile: aFileReference.
+	pmxReader :=
+		PmxFileScenePmxRudesheim
+			onFile:	aFileReference.
+
 	pmxModel := pmxReader read.
 
 	^ RigSceneVmdRudesheim new
-		bones: (pmxModel bones asArray collectWithIndex:
-			[ :each :index | self rigBoneOf: each solvers: (pmxReader solvers at: index) ]);
-		morphNames: (pmxModel morphs asArray collect: [ :each | each name ]);
-		convention: self convention;
+		bones:
+		(
+			pmxModel bones asArray
+				collectWithIndex:
+				[ :each :index |
+					self
+						rigBoneOf:	each
+						solvers:
+						(
+							pmxReader solvers
+								at:	index
+						).
+				]
+		);
+		morphNames:
+		(
+			pmxModel morphs asArray
+				collect:
+				[ :each |
+					each name.
+				]
+		);
+		convention:	self convention;
 		yourself.
 ]

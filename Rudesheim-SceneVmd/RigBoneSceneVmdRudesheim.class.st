@@ -25,7 +25,11 @@ RigBoneSceneVmdRudesheim >> defaultLevel [
 
 { #category : 'accessing' }
 RigBoneSceneVmdRudesheim >> level [
-	^ level ifNil: [ level := self defaultLevel ].
+	^ level
+		ifNil:
+		[
+			level := self defaultLevel.
+		].
 ]
 
 { #category : 'accessing' }
@@ -40,7 +44,11 @@ RigBoneSceneVmdRudesheim >> defaultIsAfterPhysics [
 
 { #category : 'accessing' }
 RigBoneSceneVmdRudesheim >> isAfterPhysics [
-	^ isAfterPhysics ifNil: [ isAfterPhysics := self defaultIsAfterPhysics ].
+	^ isAfterPhysics
+		ifNil:
+		[
+			isAfterPhysics := self defaultIsAfterPhysics.
+		].
 ]
 
 { #category : 'accessing' }
@@ -55,7 +63,11 @@ RigBoneSceneVmdRudesheim >> defaultAppendSource [
 
 { #category : 'accessing' }
 RigBoneSceneVmdRudesheim >> appendSource [
-	^ appendSource ifNil: [ appendSource := self defaultAppendSource ].
+	^ appendSource
+		ifNil:
+		[
+			appendSource := self defaultAppendSource.
+		].
 ]
 
 { #category : 'accessing' }
@@ -70,7 +82,11 @@ RigBoneSceneVmdRudesheim >> defaultAppendRatio [
 
 { #category : 'accessing' }
 RigBoneSceneVmdRudesheim >> appendRatio [
-	^ appendRatio ifNil: [ appendRatio := self defaultAppendRatio ].
+	^ appendRatio
+		ifNil:
+		[
+			appendRatio := self defaultAppendRatio.
+		].
 ]
 
 { #category : 'accessing' }
@@ -85,7 +101,11 @@ RigBoneSceneVmdRudesheim >> defaultIsRotationAppended [
 
 { #category : 'accessing' }
 RigBoneSceneVmdRudesheim >> isRotationAppended [
-	^ isRotationAppended ifNil: [ isRotationAppended := self defaultIsRotationAppended ].
+	^ isRotationAppended
+		ifNil:
+		[
+			isRotationAppended := self defaultIsRotationAppended.
+		].
 ]
 
 { #category : 'accessing' }
@@ -100,7 +120,11 @@ RigBoneSceneVmdRudesheim >> defaultIsTranslationAppended [
 
 { #category : 'accessing' }
 RigBoneSceneVmdRudesheim >> isTranslationAppended [
-	^ isTranslationAppended ifNil: [ isTranslationAppended := self defaultIsTranslationAppended ].
+	^ isTranslationAppended
+		ifNil:
+		[
+			isTranslationAppended := self defaultIsTranslationAppended.
+		].
 ]
 
 { #category : 'accessing' }
@@ -110,12 +134,16 @@ RigBoneSceneVmdRudesheim >> isTranslationAppended: aBoolean [
 
 { #category : 'defaults' }
 RigBoneSceneVmdRudesheim >> defaultInverseKinematics [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 RigBoneSceneVmdRudesheim >> inverseKinematics [
-	^ inverseKinematics ifNil: [ inverseKinematics := self defaultInverseKinematics ].
+	^ inverseKinematics
+		ifNil:
+		[
+			inverseKinematics := self defaultInverseKinematics.
+		].
 ]
 
 { #category : 'accessing' }

@@ -17,26 +17,40 @@ ConverterSceneRudesheim class >> convert: aSourceModelSceneRudesheim [
 	|
 
 	aSourceModelSceneRudesheim bindUnweightedParts.
-	geometry := GeometryConverterSceneRudesheim on: aSourceModelSceneRudesheim.
-	physics := PhysicsConverterSceneRudesheim on: aSourceModelSceneRudesheim convention.
+
+	geometry :=
+		GeometryConverterSceneRudesheim
+			on:	aSourceModelSceneRudesheim.
+
+	physics :=
+		PhysicsConverterSceneRudesheim
+			on:	aSourceModelSceneRudesheim convention.
 
 	^ GraphicsModelSceneRudesheim new
-		name: aSourceModelSceneRudesheim name;
-		source: aSourceModelSceneRudesheim source;
-		license: aSourceModelSceneRudesheim license;
-		contentHash: aSourceModelSceneRudesheim contentHash;
-		vertices: geometry vertices;
-		indices: geometry indices;
-		materials: geometry materials;
-		morphs: geometry morphs;
+		name:	aSourceModelSceneRudesheim name;
+		source:	aSourceModelSceneRudesheim source;
+		license:	aSourceModelSceneRudesheim license;
+		contentHash:	aSourceModelSceneRudesheim contentHash;
+		vertices:	geometry vertices;
+		indices:	geometry indices;
+		materials:	geometry materials;
+		morphs:	geometry morphs;
 		skeleton:
 		(
 			SkeletonConverterSceneRudesheim new
-				sourceModel: aSourceModelSceneRudesheim;
-				slotsByBone: geometry slotsByBone;
+				sourceModel:	aSourceModelSceneRudesheim;
+				slotsByBone:	geometry slotsByBone;
 				skeleton
 		);
-		bodies: (physics bodies: aSourceModelSceneRudesheim bodies);
-		joints: (physics joints: aSourceModelSceneRudesheim joints);
+		bodies:
+		(
+			physics
+				bodies:	aSourceModelSceneRudesheim bodies
+		);
+		joints:
+		(
+			physics
+				joints:	aSourceModelSceneRudesheim joints
+		);
 		yourself.
 ]

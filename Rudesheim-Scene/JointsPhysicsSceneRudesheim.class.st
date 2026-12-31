@@ -25,12 +25,16 @@ Class {
 
 { #category : 'defaults' }
 JointsPhysicsSceneRudesheim >> defaultNames [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> names [
-	^ names ifNil: [ names := self defaultNames ].
+	^ names
+		ifNil:
+		[
+			names := self defaultNames.
+		].
 ]
 
 { #category : 'accessing' }
@@ -45,7 +49,11 @@ JointsPhysicsSceneRudesheim >> defaultTypes [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> types [
-	^ types ifNil: [ types := self defaultTypes ].
+	^ types
+		ifNil:
+		[
+			types := self defaultTypes.
+		].
 ]
 
 { #category : 'accessing' }
@@ -60,7 +68,11 @@ JointsPhysicsSceneRudesheim >> defaultBodiesA [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> bodiesA [
-	^ bodiesA ifNil: [ bodiesA := self defaultBodiesA ].
+	^ bodiesA
+		ifNil:
+		[
+			bodiesA := self defaultBodiesA.
+		].
 ]
 
 { #category : 'accessing' }
@@ -75,7 +87,11 @@ JointsPhysicsSceneRudesheim >> defaultBodiesB [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> bodiesB [
-	^ bodiesB ifNil: [ bodiesB := self defaultBodiesB ].
+	^ bodiesB
+		ifNil:
+		[
+			bodiesB := self defaultBodiesB.
+		].
 ]
 
 { #category : 'accessing' }
@@ -90,7 +106,11 @@ JointsPhysicsSceneRudesheim >> defaultPositions [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> positions [
-	^ positions ifNil: [ positions := self defaultPositions ].
+	^ positions
+		ifNil:
+		[
+			positions := self defaultPositions.
+		].
 ]
 
 { #category : 'accessing' }
@@ -105,7 +125,11 @@ JointsPhysicsSceneRudesheim >> defaultRotations [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> rotations [
-	^ rotations ifNil: [ rotations := self defaultRotations ].
+	^ rotations
+		ifNil:
+		[
+			rotations := self defaultRotations.
+		].
 ]
 
 { #category : 'accessing' }
@@ -120,7 +144,11 @@ JointsPhysicsSceneRudesheim >> defaultTranslationLower [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> translationLower [
-	^ translationLower ifNil: [ translationLower := self defaultTranslationLower ].
+	^ translationLower
+		ifNil:
+		[
+			translationLower := self defaultTranslationLower.
+		].
 ]
 
 { #category : 'accessing' }
@@ -135,7 +163,11 @@ JointsPhysicsSceneRudesheim >> defaultTranslationUpper [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> translationUpper [
-	^ translationUpper ifNil: [ translationUpper := self defaultTranslationUpper ].
+	^ translationUpper
+		ifNil:
+		[
+			translationUpper := self defaultTranslationUpper.
+		].
 ]
 
 { #category : 'accessing' }
@@ -150,7 +182,11 @@ JointsPhysicsSceneRudesheim >> defaultRotationLower [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> rotationLower [
-	^ rotationLower ifNil: [ rotationLower := self defaultRotationLower ].
+	^ rotationLower
+		ifNil:
+		[
+			rotationLower := self defaultRotationLower.
+		].
 ]
 
 { #category : 'accessing' }
@@ -165,7 +201,11 @@ JointsPhysicsSceneRudesheim >> defaultRotationUpper [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> rotationUpper [
-	^ rotationUpper ifNil: [ rotationUpper := self defaultRotationUpper ].
+	^ rotationUpper
+		ifNil:
+		[
+			rotationUpper := self defaultRotationUpper.
+		].
 ]
 
 { #category : 'accessing' }
@@ -180,7 +220,11 @@ JointsPhysicsSceneRudesheim >> defaultTranslationSprings [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> translationSprings [
-	^ translationSprings ifNil: [ translationSprings := self defaultTranslationSprings ].
+	^ translationSprings
+		ifNil:
+		[
+			translationSprings := self defaultTranslationSprings.
+		].
 ]
 
 { #category : 'accessing' }
@@ -195,7 +239,11 @@ JointsPhysicsSceneRudesheim >> defaultRotationSprings [
 
 { #category : 'accessing' }
 JointsPhysicsSceneRudesheim >> rotationSprings [
-	^ rotationSprings ifNil: [ rotationSprings := self defaultRotationSprings ].
+	^ rotationSprings
+		ifNil:
+		[
+			rotationSprings := self defaultRotationSprings.
+		].
 ]
 
 { #category : 'accessing' }

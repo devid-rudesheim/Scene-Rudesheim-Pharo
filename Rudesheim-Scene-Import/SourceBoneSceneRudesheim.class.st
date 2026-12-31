@@ -21,7 +21,11 @@ SourceBoneSceneRudesheim >> defaultName [
 
 { #category : 'accessing' }
 SourceBoneSceneRudesheim >> name [
-	^ name ifNil: [ name := self defaultName ].
+	^ name
+		ifNil:
+		[
+			name := self defaultName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -36,7 +40,11 @@ SourceBoneSceneRudesheim >> defaultParent [
 
 { #category : 'accessing' }
 SourceBoneSceneRudesheim >> parent [
-	^ parent ifNil: [ parent := self defaultParent ].
+	^ parent
+		ifNil:
+		[
+			parent := self defaultParent.
+		].
 ]
 
 { #category : 'accessing' }
@@ -51,7 +59,11 @@ SourceBoneSceneRudesheim >> defaultRest [
 
 { #category : 'accessing' }
 SourceBoneSceneRudesheim >> rest [
-	^ rest ifNil: [ rest := self defaultRest ].
+	^ rest
+		ifNil:
+		[
+			rest := self defaultRest.
+		].
 ]
 
 { #category : 'accessing' }

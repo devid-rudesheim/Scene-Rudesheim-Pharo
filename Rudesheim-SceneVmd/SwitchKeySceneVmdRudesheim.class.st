@@ -20,7 +20,11 @@ SwitchKeySceneVmdRudesheim >> defaultFrame [
 
 { #category : 'accessing' }
 SwitchKeySceneVmdRudesheim >> frame [
-	^ frame ifNil: [ frame := self defaultFrame ].
+	^ frame
+		ifNil:
+		[
+			frame := self defaultFrame.
+		].
 ]
 
 { #category : 'accessing' }
@@ -35,7 +39,11 @@ SwitchKeySceneVmdRudesheim >> defaultIsEnabled [
 
 { #category : 'accessing' }
 SwitchKeySceneVmdRudesheim >> isEnabled [
-	^ isEnabled ifNil: [ isEnabled := self defaultIsEnabled ].
+	^ isEnabled
+		ifNil:
+		[
+			isEnabled := self defaultIsEnabled.
+		].
 ]
 
 { #category : 'accessing' }

@@ -12,11 +12,19 @@ SourcePartPositionAttributeSceneRudesheim class >> read: aSourcePartSceneRudeshe
 ]
 
 { #category : 'writing' }
-SourcePartPositionAttributeSceneRudesheim class >> write: aByteArray to: aSourcePartSceneRudesheim [
-	aSourcePartSceneRudesheim positions: aByteArray.
+SourcePartPositionAttributeSceneRudesheim class >> write: aByteArray
+to: aSourcePartSceneRudesheim [
+	aSourcePartSceneRudesheim
+		positions:	aByteArray.
 ]
 
 { #category : 'converting' }
 SourcePartPositionAttributeSceneRudesheim class >> convertedBy: aGeometryConverterSceneRudesheim [
-	^ aGeometryConverterSceneRudesheim vectorsOf: PositionAttributeSceneRudesheim with: [ :transform :each | transform transformPoint: each ].
+	^ aGeometryConverterSceneRudesheim
+		vectorsOf:	PositionAttributeSceneRudesheim
+		with:
+		[ :transform :each |
+			transform
+				transformPoint:	each.
+		].
 ]

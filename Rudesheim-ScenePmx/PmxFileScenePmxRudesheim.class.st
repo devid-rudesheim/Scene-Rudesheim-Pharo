@@ -22,7 +22,11 @@ PmxFileScenePmxRudesheim >> defaultSphericalIndices [
 
 { #category : 'accessing' }
 PmxFileScenePmxRudesheim >> sphericalIndices [
-	^ sphericalIndices ifNil: [ sphericalIndices := self defaultSphericalIndices ].
+	^ sphericalIndices
+		ifNil:
+		[
+			sphericalIndices := self defaultSphericalIndices.
+		].
 ]
 
 { #category : 'accessing' }
@@ -37,7 +41,11 @@ PmxFileScenePmxRudesheim >> defaultSphericalParameters [
 
 { #category : 'accessing' }
 PmxFileScenePmxRudesheim >> sphericalParameters [
-	^ sphericalParameters ifNil: [ sphericalParameters := self defaultSphericalParameters ].
+	^ sphericalParameters
+		ifNil:
+		[
+			sphericalParameters := self defaultSphericalParameters.
+		].
 ]
 
 { #category : 'accessing' }
@@ -52,7 +60,11 @@ PmxFileScenePmxRudesheim >> defaultSolvers [
 
 { #category : 'accessing' }
 PmxFileScenePmxRudesheim >> solvers [
-	^ solvers ifNil: [ solvers := self defaultSolvers ].
+	^ solvers
+		ifNil:
+		[
+			solvers := self defaultSolvers.
+		].
 ]
 
 { #category : 'accessing' }
@@ -67,7 +79,11 @@ PmxFileScenePmxRudesheim >> defaultPendingSolvers [
 
 { #category : 'accessing' }
 PmxFileScenePmxRudesheim >> pendingSolvers [
-	^ pendingSolvers ifNil: [ pendingSolvers := self defaultPendingSolvers ].
+	^ pendingSolvers
+		ifNil:
+		[
+			pendingSolvers := self defaultPendingSolvers.
+		].
 ]
 
 { #category : 'accessing' }
@@ -85,30 +101,97 @@ PmxFileScenePmxRudesheim >> readVertices [
 		skins
 	|
 
-	count := self byteReader nextSigned: 4.
-	data := ByteArray new: count * 36.
-	deforms := MikuSurfDeform all.
-	skins := Array new: count.
-	0 to: count - 1 do:
-	[ :index |
-		|
-			values
-			type
-		|
+	count :=
+		self byteReader
+			nextSigned:	4.
 
-		values := self byteReader nextFloats: 8.
-		values at: 3 put: values third negated.
-		values at: 6 put: (values at: 6) negated.
-		self byteReader skip: 16 * self additionalCoordinateCount.
-		type := self byteReader nextUnsigned: 1.
-		type = 3
-			ifFalse: [ skins at: index + 1 put: ((deforms at: type + 1) readFrom: self byteReader size: self boneIndexSize) ].
-		type = 3 ifTrue: [ skins at: index + 1 put: (self readSphericalSkinOf: index) ].
-		values , { self byteReader nextFloat }
-			withIndexDo: [ :value :column | data float32AtOffset: index * 36 + (column - 1 * 4) put: value ].
-	].
-	self model vertexData: data.
-	self model skins: skins.
+	data :=
+		ByteArray
+			new:	count * 36.
+
+	deforms := MikuSurfDeform all.
+
+	skins :=
+		Array
+			new:	count.
+
+	0
+		to:	count - 1
+		do:
+		[ :index |
+			|
+				values
+				type
+			|
+
+			values :=
+				self byteReader
+					nextFloats:	8.
+
+			values
+				at:	3
+				put:	values third negated.
+
+			values
+				at:	6
+				put:
+				(
+					values
+						at:	6
+				) negated.
+
+			self byteReader
+				skip:	16 * self additionalCoordinateCount.
+
+			type :=
+				self byteReader
+					nextUnsigned:	1.
+
+			type = 3
+				ifFalse:
+				[
+					skins
+						at:	index + 1
+						put:
+						(
+							(
+								deforms
+									at:	type + 1
+							)
+								readFrom:	self byteReader
+								size:	self boneIndexSize
+						).
+				].
+
+			type = 3
+				ifTrue:
+				[
+					skins
+						at:	index + 1
+						put:
+						(
+							self
+								readSphericalSkinOf:	index
+						).
+				].
+
+			values ,
+			{
+				self byteReader nextFloat
+			}
+				withIndexDo:
+				[ :value :column |
+					data
+						float32AtOffset:	index * 36 + ( ( column - 1 ) * 4 )
+						put:	value.
+				].
+		].
+
+	self model
+		vertexData:	data.
+
+	self model
+		skins:	skins.
 ]
 
 { #category : 'reading' }
@@ -118,9 +201,20 @@ PmxFileScenePmxRudesheim >> readSphericalSkinOf: aVertexInteger [
 		skin
 	|
 
-	skin := MikuSurfPairDeform new readFrom: self byteReader size: self boneIndexSize.
-	self sphericalIndices add: aVertexInteger.
-	self sphericalParameters addAll: (self byteReader nextFloats: 9).
+	skin :=
+		MikuSurfPairDeform new
+			readFrom:	self byteReader
+			size:	self boneIndexSize.
+
+	self sphericalIndices
+		add:	aVertexInteger.
+
+	self sphericalParameters
+		addAll:
+		(
+			self byteReader
+				nextFloats:	9
+		).
 
 	^ skin.
 ]
@@ -131,13 +225,40 @@ PmxFileScenePmxRudesheim >> skipInverseKinematics [
 		solver
 	|
 
-	solver := InverseKinematicsSceneVmdRudesheim new
-		target: (self byteReader nextSigned: self boneIndexSize);
-		loopCount: (self byteReader nextSigned: 4);
-		unitAngle: self byteReader nextFloat;
-		yourself.
-	solver links: ((1 to: (self byteReader nextSigned: 4)) asArray collect: [ :each | self readLink ]).
-	self pendingSolvers add: solver.
+	solver :=
+		InverseKinematicsSceneVmdRudesheim new
+			target:
+			(
+				self byteReader
+					nextSigned:	self boneIndexSize
+			);
+			loopCount:
+			(
+				self byteReader
+					nextSigned:	4
+			);
+			unitAngle:	self byteReader nextFloat;
+			yourself.
+
+	solver
+		links:
+		(
+			(
+				1
+					to:
+					(
+						self byteReader
+							nextSigned:	4
+					)
+			) asArray
+				collect:
+				[ :each |
+					self readLink.
+				]
+		).
+
+	self pendingSolvers
+		add:	solver.
 ]
 
 { #category : 'reading' }
@@ -146,15 +267,32 @@ PmxFileScenePmxRudesheim >> readLink [
 		link
 	|
 
-	link := LinkSceneVmdRudesheim new
-		bone: (self byteReader nextSigned: self boneIndexSize);
-		yourself.
-	(self byteReader nextUnsigned: 1) = 1
+	link :=
+		LinkSceneVmdRudesheim new
+			bone:
+			(
+				self byteReader
+					nextSigned:	self boneIndexSize
+			);
+			yourself.
+
+	(
+		self byteReader
+			nextUnsigned:	1
+	) = 1
 		ifTrue:
 		[
 			link
-				lower: (self byteReader nextFloats: 3);
-				upper: (self byteReader nextFloats: 3).
+				lower:
+				(
+					self byteReader
+						nextFloats:	3
+				);
+				upper:
+				(
+					self byteReader
+						nextFloats:	3
+				).
 		].
 
 	^ link.
@@ -168,7 +306,9 @@ PmxFileScenePmxRudesheim >> readBone [
 
 	self pendingSolvers removeAll.
 	bone := super readBone.
-	self solvers add: self pendingSolvers asArray.
+
+	self solvers
+		add:	self pendingSolvers asArray.
 
 	^ bone.
 ]

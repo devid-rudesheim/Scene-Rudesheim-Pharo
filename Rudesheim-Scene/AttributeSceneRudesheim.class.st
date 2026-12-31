@@ -36,12 +36,21 @@ AttributeSceneRudesheim class >> JointWeight [
 
 { #category : 'accessing' }
 AttributeSceneRudesheim class >> geometric [
-	^ { self Position. self Normal. self TextureCoordinate }.
+	^
+	{
+		self Position.
+		self Normal.
+		self TextureCoordinate
+	}.
 ]
 
 { #category : 'accessing' }
 AttributeSceneRudesheim class >> influence [
-	^ { self JointIndex. self JointWeight }.
+	^
+	{
+		self JointIndex.
+		self JointWeight
+	}.
 ]
 
 { #category : 'accessing' }

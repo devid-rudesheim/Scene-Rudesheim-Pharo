@@ -12,8 +12,22 @@ GltfTextureCoordinateAttributeSceneRudesheim class >> key [
 ]
 
 { #category : 'reading' }
-GltfTextureCoordinateAttributeSceneRudesheim class >> read: aDictionary in: aDocumentSceneGltfRudesheim [
-	(aDictionary includesKey: self key) ifFalse: [ ^ ByteArray new ].
+GltfTextureCoordinateAttributeSceneRudesheim class >> read: aDictionary
+in: aDocumentSceneGltfRudesheim [
+	(
+		aDictionary
+			includesKey:	self key
+	)
+		ifFalse:
+		[
+			^ ByteArray new.
+		].
 
-	^ BytesSceneRudesheim bytesOfFloats: (self required: aDictionary in: aDocumentSceneGltfRudesheim).
+	^ BytesSceneRudesheim
+		bytesOfFloats:
+		(
+			self
+				required:	aDictionary
+				in:	aDocumentSceneGltfRudesheim
+		).
 ]

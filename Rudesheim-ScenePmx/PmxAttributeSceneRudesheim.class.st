@@ -10,7 +10,8 @@ Class {
 }
 
 { #category : 'converting' }
-PmxAttributeSceneRudesheim class >> unmirrored: aSourceByteArray offset: anOffsetInteger [
+PmxAttributeSceneRudesheim class >> unmirrored: aSourceByteArray
+offset: anOffsetInteger [
 	"x y z out of the 36 byte vertex of MikuSurfModel, with its mirrored depth turned back"
 	|
 		bytes
@@ -18,16 +19,29 @@ PmxAttributeSceneRudesheim class >> unmirrored: aSourceByteArray offset: anOffse
 	|
 
 	count := aSourceByteArray size // 36.
-	bytes := ByteArray new: count * 12.
-	0 to: count - 1 do:
-	[ :index |
-		bytes
-			replaceFrom:	index * 12 + 1
-			to:	index + 1 * 12
-			with:	aSourceByteArray
-			startingAt:	index * 36 + anOffsetInteger + 1.
-		bytes float32AtOffset: index * 12 + 8 put: (bytes float32AtOffset: index * 12 + 8) negated.
-	].
+
+	bytes :=
+		ByteArray
+			new:	count * 12.
+
+	0
+		to:	count - 1
+		do:
+		[ :index |
+			bytes
+				replaceFrom:	index * 12 + 1
+				to:	( index + 1 ) * 12
+				with:	aSourceByteArray
+				startingAt:	index * 36 + anOffsetInteger + 1.
+
+			bytes
+				float32AtOffset:	index * 12 + 8
+				put:
+				(
+					bytes
+						float32AtOffset:	index * 12 + 8
+				) negated.
+		].
 
 	^ bytes.
 ]

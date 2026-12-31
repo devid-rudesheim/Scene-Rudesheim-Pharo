@@ -13,5 +13,5 @@ WeightsPathSceneGltfRudesheim class >> key [
 
 { #category : 'accessing' }
 WeightsPathSceneGltfRudesheim class >> defaultValue [
-	^ #().
+	^ #(  ).
 ]

@@ -12,6 +12,8 @@ VerticesNormalAttributeSceneRudesheim class >> read: aVerticesSceneRudesheim [
 ]
 
 { #category : 'writing' }
-VerticesNormalAttributeSceneRudesheim class >> write: aByteArray to: aVerticesSceneRudesheim [
-	aVerticesSceneRudesheim normals: aByteArray.
+VerticesNormalAttributeSceneRudesheim class >> write: aByteArray
+to: aVerticesSceneRudesheim [
+	aVerticesSceneRudesheim
+		normals:	aByteArray.
 ]

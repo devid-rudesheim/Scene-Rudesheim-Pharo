@@ -20,7 +20,11 @@ MorphKeySceneVmdRudesheim >> defaultFrame [
 
 { #category : 'accessing' }
 MorphKeySceneVmdRudesheim >> frame [
-	^ frame ifNil: [ frame := self defaultFrame ].
+	^ frame
+		ifNil:
+		[
+			frame := self defaultFrame.
+		].
 ]
 
 { #category : 'accessing' }
@@ -35,7 +39,11 @@ MorphKeySceneVmdRudesheim >> defaultWeight [
 
 { #category : 'accessing' }
 MorphKeySceneVmdRudesheim >> weight [
-	^ weight ifNil: [ weight := self defaultWeight ].
+	^ weight
+		ifNil:
+		[
+			weight := self defaultWeight.
+		].
 ]
 
 { #category : 'accessing' }

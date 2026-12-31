@@ -28,38 +28,95 @@ ShiftJisSceneVmdRudesheim class >> defaultCodes [
 
 	bytes := self table base64Decoded.
 	codes := Dictionary new.
-	0 to: bytes size // 4 - 1 do:
-	[ :each |
-		codes
-			at: (bytes unsignedShortAt: each * 4 + 1 bigEndian: true)
-			put: (bytes unsignedShortAt: each * 4 + 3 bigEndian: true).
-	].
+
+	0
+		to:	bytes size // 4 - 1
+		do:
+		[ :each |
+			codes
+				at:
+				(
+					bytes
+						unsignedShortAt:	each * 4 + 1
+						bigEndian:	true
+				)
+				put:
+				(
+					bytes
+						unsignedShortAt:	each * 4 + 3
+						bigEndian:	true
+				).
+		].
 
 	^ codes.
 ]
 
 { #category : 'accessing' }
 ShiftJisSceneVmdRudesheim class >> codes [
-	^ codes ifNil: [ codes := self defaultCodes ].
+	^ codes
+		ifNil:
+		[
+			codes := self defaultCodes.
+		].
 ]
 
 { #category : 'converting' }
 ShiftJisSceneVmdRudesheim class >> encode: aString [
 	"a character the code page lacks cannot appear in a VMD name: it is left out"
-	^ ByteArray streamContents:
-	[ :stream |
-		aString do:
-		[ :each |
-			each asInteger < 128
-				ifTrue: [ stream nextPut: each asInteger ]
-				ifFalse: [ self put: (self codes at: each asInteger ifAbsent: [ 0 ]) on: stream ].
+	^ ByteArray
+		streamContents:
+		[ :stream |
+			aString
+				do:
+				[ :each |
+					each asInteger < 128
+						ifTrue:
+						[
+							stream
+								nextPut:	each asInteger.
+						]
+						ifFalse:
+						[
+							self
+								put:
+								(
+									self codes
+										at:	each asInteger
+										ifAbsent:
+										[
+											0.
+										]
+								)
+								on:	stream.
+						].
+				].
 		].
-	].
 ]
 
 { #category : 'private' }
-ShiftJisSceneVmdRudesheim class >> put: aCodeInteger on: aWriteStream [
-	0 = aCodeInteger ifTrue: [ ^ self ].
-	255 < aCodeInteger ifTrue: [ aWriteStream nextPut: (aCodeInteger bitShift: -8) ].
-	aWriteStream nextPut: (aCodeInteger bitAnd: 255).
+ShiftJisSceneVmdRudesheim class >> put: aCodeInteger
+on: aWriteStream [
+	0 = aCodeInteger
+		ifTrue:
+		[
+			^ self.
+		].
+
+	255 < aCodeInteger
+		ifTrue:
+		[
+			aWriteStream
+				nextPut:
+				(
+					aCodeInteger
+						bitShift:	-8
+				).
+		].
+
+	aWriteStream
+		nextPut:
+		(
+			aCodeInteger
+				bitAnd:	255
+		).
 ]

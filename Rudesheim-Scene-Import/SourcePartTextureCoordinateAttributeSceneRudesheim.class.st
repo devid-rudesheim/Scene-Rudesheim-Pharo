@@ -12,18 +12,28 @@ SourcePartTextureCoordinateAttributeSceneRudesheim class >> read: aSourcePartSce
 ]
 
 { #category : 'writing' }
-SourcePartTextureCoordinateAttributeSceneRudesheim class >> write: aByteArray to: aSourcePartSceneRudesheim [
+SourcePartTextureCoordinateAttributeSceneRudesheim class >> write: aByteArray
+to: aSourcePartSceneRudesheim [
 	"a mesh without texture coordinates gets zeros; the positions have to be written before"
 	aByteArray isEmpty
 		ifTrue:
 		[
-			aSourcePartSceneRudesheim textureCoordinates: (ByteArray new: aSourcePartSceneRudesheim vertexCount * 8).
+			aSourcePartSceneRudesheim
+				textureCoordinates:
+				(
+					ByteArray
+						new:	aSourcePartSceneRudesheim vertexCount * 8
+				).
+
 			^ self.
 		].
-	aSourcePartSceneRudesheim textureCoordinates: aByteArray.
+
+	aSourcePartSceneRudesheim
+		textureCoordinates:	aByteArray.
 ]
 
 { #category : 'converting' }
 SourcePartTextureCoordinateAttributeSceneRudesheim class >> convertedBy: aGeometryConverterSceneRudesheim [
-	^ aGeometryConverterSceneRudesheim attributeOf: TextureCoordinateAttributeSceneRudesheim.
+	^ aGeometryConverterSceneRudesheim
+		attributeOf:	TextureCoordinateAttributeSceneRudesheim.
 ]

@@ -12,6 +12,8 @@ VerticesTextureCoordinateAttributeSceneRudesheim class >> read: aVerticesSceneRu
 ]
 
 { #category : 'writing' }
-VerticesTextureCoordinateAttributeSceneRudesheim class >> write: aByteArray to: aVerticesSceneRudesheim [
-	aVerticesSceneRudesheim textureCoordinates: aByteArray.
+VerticesTextureCoordinateAttributeSceneRudesheim class >> write: aByteArray
+to: aVerticesSceneRudesheim [
+	aVerticesSceneRudesheim
+		textureCoordinates:	aByteArray.
 ]

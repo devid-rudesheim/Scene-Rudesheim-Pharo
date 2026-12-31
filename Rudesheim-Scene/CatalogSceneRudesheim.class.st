@@ -21,7 +21,11 @@ CatalogSceneRudesheim >> defaultGraphicsModelsByName [
 
 { #category : 'accessing' }
 CatalogSceneRudesheim >> graphicsModelsByName [
-	^ graphicsModelsByName ifNil: [ graphicsModelsByName := self defaultGraphicsModelsByName ].
+	^ graphicsModelsByName
+		ifNil:
+		[
+			graphicsModelsByName := self defaultGraphicsModelsByName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -36,7 +40,11 @@ CatalogSceneRudesheim >> defaultTexturesByHash [
 
 { #category : 'accessing' }
 CatalogSceneRudesheim >> texturesByHash [
-	^ texturesByHash ifNil: [ texturesByHash := self defaultTexturesByHash ].
+	^ texturesByHash
+		ifNil:
+		[
+			texturesByHash := self defaultTexturesByHash.
+		].
 ]
 
 { #category : 'accessing' }
@@ -46,19 +54,55 @@ CatalogSceneRudesheim >> texturesByHash: aDictionary [
 
 { #category : 'adding' }
 CatalogSceneRudesheim >> shareTextures: anArray [
-	^ anArray collect: [ :each | self texturesByHash at: each contentHash ifAbsentPut: [ each ] ].
+	^ anArray
+		collect:
+		[ :each |
+			self texturesByHash
+				at:	each contentHash
+				ifAbsentPut:
+				[
+					each.
+				].
+		].
 ]
 
 { #category : 'adding' }
 CatalogSceneRudesheim >> add: aGraphicsModelSceneRudesheim [
-	(self graphicsModelsByName includesKey: aGraphicsModelSceneRudesheim name)
-		ifTrue: [ Error signal: 'two graphics models are named ' , aGraphicsModelSceneRudesheim name ].
-	aGraphicsModelSceneRudesheim materials do:
-	[ :each |
-		each baseTextures: (self shareTextures: each baseTextures).
-		each sphereTextures: (self shareTextures: each sphereTextures).
-		each toonTextures: (self shareTextures: each toonTextures).
-	].
+	(
+		self graphicsModelsByName
+			includesKey:	aGraphicsModelSceneRudesheim name
+	)
+		ifTrue:
+		[
+			Error
+				signal:	'two graphics models are named ' , aGraphicsModelSceneRudesheim name.
+		].
+
+	aGraphicsModelSceneRudesheim materials
+		do:
+		[ :each |
+			each
+				baseTextures:
+				(
+					self
+						shareTextures:	each baseTextures
+				).
+
+			each
+				sphereTextures:
+				(
+					self
+						shareTextures:	each sphereTextures
+				).
+
+			each
+				toonTextures:
+				(
+					self
+						shareTextures:	each toonTextures
+				).
+		].
+
 	self graphicsModelsByName
 		at:	aGraphicsModelSceneRudesheim name
 		put:	aGraphicsModelSceneRudesheim.
@@ -71,18 +115,26 @@ CatalogSceneRudesheim >> graphicsModelNames [
 
 { #category : 'accessing' }
 CatalogSceneRudesheim >> graphicsModelNamed: aString [
-	^ self graphicsModelsByName at: aString.
+	^ self graphicsModelsByName
+		at:	aString.
 ]
 
 { #category : 'enumerating' }
 CatalogSceneRudesheim >> graphicsModelsDo: aBlockClosure [
-	self graphicsModelsByName valuesDo: aBlockClosure.
+	self graphicsModelsByName
+		valuesDo:	aBlockClosure.
 ]
 
 { #category : 'accessing' }
 CatalogSceneRudesheim >> sharedObjects [
-	^ (self graphicsModelsByName values flatCollect: [ :each | each sharedObjects ]) asIdentitySet asArray
-		, self motionsByName values asArray.
+	^
+	(
+		self graphicsModelsByName values
+			flatCollect:
+			[ :each |
+				each sharedObjects.
+			]
+	) asIdentitySet asArray , self motionsByName values asArray.
 ]
 
 { #category : 'defaults' }
@@ -92,7 +144,11 @@ CatalogSceneRudesheim >> defaultMotionsByName [
 
 { #category : 'accessing' }
 CatalogSceneRudesheim >> motionsByName [
-	^ motionsByName ifNil: [ motionsByName := self defaultMotionsByName ].
+	^ motionsByName
+		ifNil:
+		[
+			motionsByName := self defaultMotionsByName.
+		].
 ]
 
 { #category : 'accessing' }
@@ -102,8 +158,16 @@ CatalogSceneRudesheim >> motionsByName: aDictionary [
 
 { #category : 'adding' }
 CatalogSceneRudesheim >> addMotion: aMotionSceneRudesheim [
-	(self motionsByName includesKey: aMotionSceneRudesheim name)
-		ifTrue: [ Error signal: 'two motions are named ' , aMotionSceneRudesheim name ].
+	(
+		self motionsByName
+			includesKey:	aMotionSceneRudesheim name
+	)
+		ifTrue:
+		[
+			Error
+				signal:	'two motions are named ' , aMotionSceneRudesheim name.
+		].
+
 	self motionsByName
 		at:	aMotionSceneRudesheim name
 		put:	aMotionSceneRudesheim.
@@ -116,5 +180,6 @@ CatalogSceneRudesheim >> motionNames [
 
 { #category : 'accessing' }
 CatalogSceneRudesheim >> motionNamed: aString [
-	^ self motionsByName at: aString.
+	^ self motionsByName
+		at:	aString.
 ]

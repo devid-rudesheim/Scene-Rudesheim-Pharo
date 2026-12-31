@@ -16,12 +16,16 @@ Class {
 
 { #category : 'defaults' }
 RigSceneVmdRudesheim >> defaultBones [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 RigSceneVmdRudesheim >> bones [
-	^ bones ifNil: [ bones := self defaultBones ].
+	^ bones
+		ifNil:
+		[
+			bones := self defaultBones.
+		].
 ]
 
 { #category : 'accessing' }
@@ -31,12 +35,16 @@ RigSceneVmdRudesheim >> bones: anArray [
 
 { #category : 'defaults' }
 RigSceneVmdRudesheim >> defaultMorphNames [
-	^ #().
+	^ #(  ).
 ]
 
 { #category : 'accessing' }
 RigSceneVmdRudesheim >> morphNames [
-	^ morphNames ifNil: [ morphNames := self defaultMorphNames ].
+	^ morphNames
+		ifNil:
+		[
+			morphNames := self defaultMorphNames.
+		].
 ]
 
 { #category : 'accessing' }
@@ -51,7 +59,11 @@ RigSceneVmdRudesheim >> defaultConvention [
 
 { #category : 'accessing' }
 RigSceneVmdRudesheim >> convention [
-	^ convention ifNil: [ convention := self defaultConvention ].
+	^ convention
+		ifNil:
+		[
+			convention := self defaultConvention.
+		].
 ]
 
 { #category : 'accessing' }

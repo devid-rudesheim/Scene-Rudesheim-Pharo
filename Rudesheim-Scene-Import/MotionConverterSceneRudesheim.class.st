@@ -16,12 +16,17 @@ Class {
 
 { #category : 'defaults' }
 MotionConverterSceneRudesheim >> defaultSourceMotion [
-	^ self error: 'sourceMotion is not set'.
+	^ self
+		error:	'sourceMotion is not set'.
 ]
 
 { #category : 'accessing' }
 MotionConverterSceneRudesheim >> sourceMotion [
-	^ sourceMotion ifNil: [ sourceMotion := self defaultSourceMotion ].
+	^ sourceMotion
+		ifNil:
+		[
+			sourceMotion := self defaultSourceMotion.
+		].
 ]
 
 { #category : 'accessing' }
@@ -36,7 +41,11 @@ MotionConverterSceneRudesheim >> defaultRests [
 
 { #category : 'accessing' }
 MotionConverterSceneRudesheim >> rests [
-	^ rests ifNil: [ rests := self defaultRests ].
+	^ rests
+		ifNil:
+		[
+			rests := self defaultRests.
+		].
 ]
 
 { #category : 'accessing' }
@@ -51,7 +60,11 @@ MotionConverterSceneRudesheim >> defaultTimes [
 
 { #category : 'accessing' }
 MotionConverterSceneRudesheim >> times [
-	^ times ifNil: [ times := self defaultTimes ].
+	^ times
+		ifNil:
+		[
+			times := self defaultTimes.
+		].
 ]
 
 { #category : 'accessing' }
@@ -62,18 +75,25 @@ MotionConverterSceneRudesheim >> times: anArray [
 { #category : 'instance creation' }
 MotionConverterSceneRudesheim class >> convert: aSourceMotionSceneRudesheim [
 	^ self new
-		sourceMotion: aSourceMotionSceneRudesheim;
+		sourceMotion:	aSourceMotionSceneRudesheim;
 		motion.
 ]
 
 { #category : 'converting' }
 MotionConverterSceneRudesheim >> transformOf: anAffineSceneRudesheim [
-	^ SkeletonConverterSceneRudesheim transformOf: anAffineSceneRudesheim by: self sourceMotion convention.
+	^ SkeletonConverterSceneRudesheim
+		transformOf:	anAffineSceneRudesheim
+		by:	self sourceMotion convention.
 ]
 
 { #category : 'converting' }
 MotionConverterSceneRudesheim >> collectRests [
-	^ self sourceMotion bones collect: [ :each | self transformOf: each rest ].
+	^ self sourceMotion bones
+		collect:
+		[ :each |
+			self
+				transformOf:	each rest.
+		].
 ]
 
 { #category : 'converting' }
@@ -86,9 +106,24 @@ MotionConverterSceneRudesheim >> collectTimes [
 
 	start := self sourceMotion startTime.
 	length := self sourceMotion endTime - start.
-	count := (length * self sourceMotion frameRate - 0.001) ceiling max: 0.
 
-	^ (0 to: count) asArray collect: [ :each | start + (each / self sourceMotion frameRate min: self sourceMotion endTime) ].
+	count :=
+	( length * self sourceMotion frameRate - 0.001 ) ceiling
+		max:	0.
+
+	^
+	(
+		0
+			to:	count
+	) asArray
+		collect:
+		[ :each |
+			start +
+			(
+				each / self sourceMotion frameRate
+					min:	self sourceMotion endTime
+			).
+		].
 ]
 
 { #category : 'converting' }
@@ -100,44 +135,124 @@ MotionConverterSceneRudesheim >> differencesAt: aSecondsNumber [
 		parents
 	|
 
-	worlds := (self sourceMotion boneTransformsAt: aSecondsNumber) collect: [ :each | self transformOf: each ].
-	rotations := worlds with: self rests collect: [ :world :rest | world second * rest second conjugate ].
-	parents := self sourceMotion bones collect: [ :each | each parent ].
+	worlds :=
+	(
+		self sourceMotion
+			boneTransformsAt:	aSecondsNumber
+	)
+		collect:
+		[ :each |
+			self
+				transformOf:	each.
+		].
 
-	^ (1 to: parents size) asArray collect:
-	[ :each |
-		|
-			parent
-			above
-			position
-			restPosition
-			undo
-		|
-
-		parent := parents at: each.
-		above := QuaternionSceneRudesheim new.
-		position := (worlds at: each) first.
-		restPosition := (self rests at: each) first.
-		-1 < parent
-			ifTrue:
-			[
-				above := rotations at: parent + 1.
-				position := position - (worlds at: parent + 1) first.
-				restPosition := restPosition - (self rests at: parent + 1) first.
+	rotations :=
+		worlds
+			with:	self rests
+			collect:
+			[ :world :rest |
+				world second * rest second conjugate.
 			].
-		undo := above conjugate.
-		{ undo * (rotations at: each). (undo rotate: position) - restPosition }.
-	].
+
+	parents :=
+		self sourceMotion bones
+			collect:
+			[ :each |
+				each parent.
+			].
+
+	^
+	(
+		1
+			to:	parents size
+	) asArray
+		collect:
+		[ :each |
+			|
+				parent
+				above
+				position
+				restPosition
+				undo
+			|
+
+			parent :=
+				parents
+					at:	each.
+
+			above := QuaternionSceneRudesheim new.
+
+			position :=
+			(
+				worlds
+					at:	each
+			) first.
+
+			restPosition :=
+			(
+				self rests
+					at:	each
+			) first.
+
+			-1 < parent
+				ifTrue:
+				[
+					above :=
+						rotations
+							at:	parent + 1.
+
+					position :=
+						position -
+						(
+							worlds
+								at:	parent + 1
+						) first.
+
+					restPosition :=
+						restPosition -
+						(
+							self rests
+								at:	parent + 1
+						) first.
+				].
+
+			undo := above conjugate.
+
+			{
+				undo *
+				(
+					rotations
+						at:	each
+				).
+				(
+					undo
+						rotate:	position
+				) - restPosition
+			}.
+		].
 ]
 
 { #category : 'converting' }
-MotionConverterSceneRudesheim >> isSame: anArray as: aReferenceArray [
-	^ self class isSame: anArray as: aReferenceArray.
+MotionConverterSceneRudesheim >> isSame: anArray
+as: aReferenceArray [
+	^ self class
+		isSame:	anArray
+		as:	aReferenceArray.
 ]
 
 { #category : 'testing' }
-MotionConverterSceneRudesheim class >> isSame: anArray as: aReferenceArray [
-	anArray with: aReferenceArray do: [ :mine :theirs | 1.0e-5 < (mine - theirs) abs ifTrue: [ ^ false ] ].
+MotionConverterSceneRudesheim class >> isSame: anArray
+as: aReferenceArray [
+	anArray
+		with:	aReferenceArray
+		do:
+		[ :mine :theirs |
+			1.0e-5 < ( mine - theirs ) abs
+				ifTrue:
+				[
+					^ false.
+				].
+		].
 
 	^ true.
 ]
@@ -145,14 +260,37 @@ MotionConverterSceneRudesheim class >> isSame: anArray as: aReferenceArray [
 { #category : 'converting' }
 MotionConverterSceneRudesheim >> reduced: aFrameArray [
 	"a single value when it never changes"
-	(aFrameArray allSatisfy: [ :each | self isSame: each as: aFrameArray first ]) ifTrue: [ ^ { aFrameArray first } ].
+	(
+		aFrameArray
+			allSatisfy:
+			[ :each |
+				self
+					isSame:	each
+					as:	aFrameArray first.
+			]
+	)
+		ifTrue:
+		[
+			^
+			{
+				aFrameArray first
+			}.
+		].
 
 	^ aFrameArray.
 ]
 
 { #category : 'converting' }
 MotionConverterSceneRudesheim >> bytesOfFrames: aFrameArray [
-	^ BytesSceneRudesheim bytesOfFloats: (aFrameArray flatCollect: [ :each | each ]).
+	^ BytesSceneRudesheim
+		bytesOfFloats:
+		(
+			aFrameArray
+				flatCollect:
+				[ :each |
+					each.
+				]
+		).
 ]
 
 { #category : 'converting' }
@@ -164,20 +302,45 @@ MotionConverterSceneRudesheim >> continuousRotations: aQuaternionArray [
 
 	previous := QuaternionSceneRudesheim new.
 
-	^ aQuaternionArray collect:
-	[ :each |
-		previous := each alignedTo: previous.
-		previous asArray.
-	].
+	^ aQuaternionArray
+		collect:
+		[ :each |
+			previous :=
+				each
+					alignedTo:	previous.
+
+			previous asArray.
+		].
 ]
 
 { #category : 'testing' }
-MotionConverterSceneRudesheim >> isAtRest: aRotationFrameArray translations: aTranslationFrameArray [
-	1 < aRotationFrameArray size ifTrue: [ ^ false ].
-	1 < aTranslationFrameArray size ifTrue: [ ^ false ].
-	(self isSame: aRotationFrameArray first as: #( 0 0 0 1 )) ifFalse: [ ^ false ].
+MotionConverterSceneRudesheim >> isAtRest: aRotationFrameArray
+translations: aTranslationFrameArray [
+	1 < aRotationFrameArray size
+		ifTrue:
+		[
+			^ false.
+		].
 
-	^ self isSame: aTranslationFrameArray first as: #( 0 0 0 ).
+	1 < aTranslationFrameArray size
+		ifTrue:
+		[
+			^ false.
+		].
+
+	(
+		self
+			isSame:	aRotationFrameArray first
+			as:	#( 0 0 0 1 )
+	)
+		ifFalse:
+		[
+			^ false.
+		].
+
+	^ self
+		isSame:	aTranslationFrameArray first
+		as:	#( 0 0 0 ).
 ]
 
 { #category : 'converting' }
@@ -187,30 +350,86 @@ MotionConverterSceneRudesheim >> boneTracks: aFrameArray [
 	|
 
 	tracks := OrderedCollection new.
-	self sourceMotion bones doWithIndex:
-	[ :bone :index |
-		|
-			rotations
-			translations
-		|
 
-		rotations := self reduced: (self continuousRotations: (aFrameArray collect: [ :each | (each at: index) first ])).
-		translations := self reduced: (aFrameArray collect: [ :each | (each at: index) second ]).
-		(self isAtRest: rotations translations: translations)
-			ifFalse:
-			[
-				tracks add:
-				(
-					BoneTrackSceneRudesheim new
-						boneName: bone name;
-						rotations: (self bytesOfFrames: rotations);
-						translations: (self bytesOfFrames: translations);
-						yourself
-				).
-			].
-	].
-	(tracks collect: [ :each | each boneName ]) asSet size = tracks size
-		ifFalse: [ Error signal: 'two moving bones have the same name' ].
+	self sourceMotion bones
+		doWithIndex:
+		[ :bone :index |
+			|
+				rotations
+				translations
+			|
+
+			rotations :=
+				self
+					reduced:
+					(
+						self
+							continuousRotations:
+							(
+								aFrameArray
+									collect:
+									[ :each |
+										(
+											each
+												at:	index
+										) first.
+									]
+							)
+					).
+
+			translations :=
+				self
+					reduced:
+					(
+						aFrameArray
+							collect:
+							[ :each |
+								(
+									each
+										at:	index
+								) second.
+							]
+					).
+
+			(
+				self
+					isAtRest:	rotations
+					translations:	translations
+			)
+				ifFalse:
+				[
+					tracks
+						add:
+						(
+							BoneTrackSceneRudesheim new
+								boneName:	bone name;
+								rotations:
+								(
+									self
+										bytesOfFrames:	rotations
+								);
+								translations:
+								(
+									self
+										bytesOfFrames:	translations
+								);
+								yourself
+						).
+				].
+		].
+
+	(
+		tracks
+			collect:
+			[ :each |
+				each boneName.
+			]
+	) asSet size = tracks size
+		ifFalse:
+		[
+			Error
+				signal:	'two moving bones have the same name'.
+		].
 
 	^ tracks asArray.
 ]
@@ -222,27 +441,64 @@ MotionConverterSceneRudesheim >> morphTracks [
 		tracks
 	|
 
-	frames := self times collect: [ :each | self sourceMotion morphWeightsAt: each ].
-	tracks := OrderedCollection new.
-	frames first keys asArray sorted do:
-	[ :name |
-		|
-			weights
-		|
-
-		weights := self reduced: (frames collect: [ :each | { each at: name } ]).
-		(weights anySatisfy: [ :each | (self isSame: each as: #( 0 )) not ])
-			ifTrue:
-			[
-				tracks add:
-				(
-					MorphTrackSceneRudesheim new
-						morphName: name;
-						weights: (self bytesOfFrames: weights);
-						yourself
-				).
+	frames :=
+		self times
+			collect:
+			[ :each |
+				self sourceMotion
+					morphWeightsAt:	each.
 			].
-	].
+
+	tracks := OrderedCollection new.
+
+	frames first keys asArray sorted
+		do:
+		[ :name |
+			|
+				weights
+			|
+
+			weights :=
+				self
+					reduced:
+					(
+						frames
+							collect:
+							[ :each |
+								{
+									each
+										at:	name
+								}.
+							]
+					).
+
+			(
+				weights
+					anySatisfy:
+					[ :each |
+						(
+							self
+								isSame:	each
+								as:	#( 0 )
+						) not.
+					]
+			)
+				ifTrue:
+				[
+					tracks
+						add:
+						(
+							MorphTrackSceneRudesheim new
+								morphName:	name;
+								weights:
+								(
+									self
+										bytesOfFrames:	weights
+								);
+								yourself
+						).
+				].
+		].
 
 	^ tracks asArray.
 ]
@@ -250,14 +506,26 @@ MotionConverterSceneRudesheim >> morphTracks [
 { #category : 'converting' }
 MotionConverterSceneRudesheim >> motion [
 	^ MotionSceneRudesheim new
-		name: self sourceMotion name;
-		source: self sourceMotion source;
-		license: self sourceMotion license;
-		contentHash: self sourceMotion contentHash;
-		frameRate: self sourceMotion frameRate;
-		frameCount: self times size;
-		isLooping: self sourceMotion isLooping;
-		boneTracks: (self boneTracks: (self times collect: [ :each | self differencesAt: each ]));
-		morphTracks: self morphTracks;
+		name:	self sourceMotion name;
+		source:	self sourceMotion source;
+		license:	self sourceMotion license;
+		contentHash:	self sourceMotion contentHash;
+		frameRate:	self sourceMotion frameRate;
+		frameCount:	self times size;
+		isLooping:	self sourceMotion isLooping;
+		boneTracks:
+		(
+			self
+				boneTracks:
+				(
+					self times
+						collect:
+						[ :each |
+							self
+								differencesAt:	each.
+						]
+				)
+		);
+		morphTracks:	self morphTracks;
 		yourself.
 ]
