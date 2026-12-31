@@ -2,13 +2,6 @@ Extension { #name : 'MorphSceneRudesheim' }
 
 { #category : '*Rudesheim-ScenePmx' }
 MorphSceneRudesheim class >> fromPmxMorph: aMikuSurfMorph [
-	^ self new
-		initializeFromPmxMorph:	aMikuSurfMorph;
-		yourself.
-]
-
-{ #category : '*Rudesheim-ScenePmx' }
-MorphSceneRudesheim >> initializeFromPmxMorph: aMikuSurfMorph [
 	|
 		offsets
 		bytesClass
@@ -17,8 +10,8 @@ MorphSceneRudesheim >> initializeFromPmxMorph: aMikuSurfMorph [
 	bytesClass := Rudesheim Scene Bytes.
 	offsets := aMikuSurfMorph offsets asArray.
 
-	self
-		name:	aMikuSurfMorph name;
+	^ self
+		name:	aMikuSurfMorph name
 		vertexIndices:
 		(
 			bytesClass
@@ -30,7 +23,7 @@ MorphSceneRudesheim >> initializeFromPmxMorph: aMikuSurfMorph [
 							each first.
 						]
 				)
-		);
+		)
 		deltas:
 		(
 			bytesClass

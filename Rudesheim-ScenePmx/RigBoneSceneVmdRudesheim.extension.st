@@ -12,13 +12,10 @@ solvers: aSolverArray [
 { #category : '*Rudesheim-ScenePmx' }
 RigBoneSceneVmdRudesheim >> initializeFromPmxBone: aMikuSurfBone
 solvers: aSolverArray [
-	"the head was mirrored by the reader of the viewer"
 	|
-		head
 		flags
 	|
 
-	head := aMikuSurfBone head.
 	flags := aMikuSurfBone flags.
 
 	self
@@ -27,21 +24,7 @@ solvers: aSolverArray [
 		rest:
 		(
 			Rudesheim Scene Affine
-				rows:
-				{
-					1.
-					0.
-					0.
-					head first.
-					0.
-					1.
-					0.
-					head second.
-					0.
-					0.
-					1.
-					head third negated
-				}
+				fromPmxHead:	aMikuSurfBone head
 		);
 		level:	aMikuSurfBone layer;
 		isAfterPhysics:

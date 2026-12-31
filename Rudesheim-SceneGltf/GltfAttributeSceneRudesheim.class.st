@@ -28,3 +28,16 @@ in: aDocumentSceneGltfRudesheim [
 	^ aDocumentSceneGltfRudesheim
 		valuesOfAccessor:	accessor.
 ]
+
+{ #category : 'reading' }
+GltfAttributeSceneRudesheim class >> read: aDictionary
+in: aDocumentSceneGltfRudesheim [
+	"floats that the primitive must have"
+	^ Rudesheim Scene Bytes
+		bytesOfFloats:
+		(
+			self
+				required:	aDictionary
+				in:	aDocumentSceneGltfRudesheim
+		).
+]

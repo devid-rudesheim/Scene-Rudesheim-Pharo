@@ -518,25 +518,11 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 			)
 				at:	anInteger + 1.
 
-			sampler := Dictionary new.
-
-			(
-				texture
-					includesKey:	'sampler'
-			)
-				ifTrue:
-				[
-					sampler :=
-					(
-						self document
-							list:	'samplers'
-					)
-						at:
-						(
-							texture
-								at:	'sampler'
-						) + 1.
-				].
+			sampler :=
+				self
+					definitionIn:	'samplers'
+					referencedBy:	texture
+					key:	'sampler'.
 
 			Rudesheim Scene EncodedTexture
 				bytes:
@@ -578,25 +564,11 @@ size: aSizeInteger [
 		definition
 	|
 
-	definition := Dictionary new.
-
-	(
-		aPrimitiveDictionary
-			includesKey:	'material'
-	)
-		ifTrue:
-		[
-			definition :=
-			(
-				self document
-					list:	'materials'
-			)
-				at:
-				(
-					aPrimitiveDictionary
-						at:	'material'
-				) + 1.
-		].
+	definition :=
+		self
+			definitionIn:	'materials'
+			referencedBy:	aPrimitiveDictionary
+			key:	'material'.
 
 	^ Rudesheim Scene Material
 		fromGltfReader:	self
@@ -983,4 +955,30 @@ names: aNameArray [
 						normalDeltasOf:	target
 				).
 		].
+]
+
+{ #category : 'reading' }
+ReaderSceneGltfRudesheim >> definitionIn: aListNameString
+referencedBy: aDictionary
+key: aKeyString [
+	"an empty one when there is no reference"
+	(
+		aDictionary
+			includesKey:	aKeyString
+	)
+		ifFalse:
+		[
+			^ Dictionary new.
+		].
+
+	^
+	(
+		self document
+			list:	aListNameString
+	)
+		at:
+		(
+			aDictionary
+				at:	aKeyString
+		) + 1.
 ]

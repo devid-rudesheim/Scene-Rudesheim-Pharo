@@ -41,15 +41,7 @@ PoseSceneVmdRudesheim >> bones: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultTranslations [
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			#( 0 0 0 ).
-		].
+	^ self zeroTranslations.
 ]
 
 { #category : 'accessing' }
@@ -68,21 +60,7 @@ PoseSceneVmdRudesheim >> translations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultRotations [
-	|
-		quaternionClass
-	|
-
-	quaternionClass := Rudesheim Scene Quaternion.
-
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			quaternionClass new.
-		].
+	^ self identityRotations.
 ]
 
 { #category : 'accessing' }
@@ -101,21 +79,7 @@ PoseSceneVmdRudesheim >> rotations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultIkRotations [
-	|
-		quaternionClass
-	|
-
-	quaternionClass := Rudesheim Scene Quaternion.
-
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			quaternionClass new.
-		].
+	^ self identityRotations.
 ]
 
 { #category : 'accessing' }
@@ -134,21 +98,7 @@ PoseSceneVmdRudesheim >> ikRotations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultAppendRotations [
-	|
-		quaternionClass
-	|
-
-	quaternionClass := Rudesheim Scene Quaternion.
-
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			quaternionClass new.
-		].
+	^ self identityRotations.
 ]
 
 { #category : 'accessing' }
@@ -167,15 +117,7 @@ PoseSceneVmdRudesheim >> appendRotations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultAppendTranslations [
-	^
-	(
-		1
-			to:	self bones size
-	) asArray
-		collect:
-		[ :each |
-			#( 0 0 0 ).
-		].
+	^ self zeroTranslations.
 ]
 
 { #category : 'accessing' }
@@ -1068,4 +1010,36 @@ PoseSceneVmdRudesheim >> collectOrder [
 					precedes:	second.
 			]
 	) asArray.
+]
+
+{ #category : 'defaults' }
+PoseSceneVmdRudesheim >> identityRotations [
+	|
+		quaternionClass
+	|
+
+	quaternionClass := Rudesheim Scene Quaternion.
+
+	^
+	(
+		1
+			to:	self bones size
+	) asArray
+		collect:
+		[ :each |
+			quaternionClass new.
+		].
+]
+
+{ #category : 'defaults' }
+PoseSceneVmdRudesheim >> zeroTranslations [
+	^
+	(
+		1
+			to:	self bones size
+	) asArray
+		collect:
+		[ :each |
+			#( 0 0 0 ).
+		].
 ]

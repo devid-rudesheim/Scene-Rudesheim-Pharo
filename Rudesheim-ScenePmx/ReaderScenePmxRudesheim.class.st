@@ -100,21 +100,7 @@ ReaderScenePmxRudesheim class >> bonesOf: aMikuSurfModel [
 				rest:
 				(
 					affineClass
-						rows:
-						{
-							1.
-							0.
-							0.
-							each head first.
-							0.
-							1.
-							0.
-							each head second.
-							0.
-							0.
-							1.
-							each head third negated
-						}
+						fromPmxHead:	each head
 				).
 		].
 ]
