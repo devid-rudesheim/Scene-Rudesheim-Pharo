@@ -191,3 +191,25 @@ SourcePartSceneRudesheim >> sphericalDeform [
 SourcePartSceneRudesheim >> sphericalDeform: aSphericalDeformSceneRudesheim [
 	sphericalDeform := aSphericalDeformSceneRudesheim.
 ]
+
+{ #category : 'converting' }
+SourcePartSceneRudesheim >> bindToBone: aBoneInteger [
+	"every vertex follows this one bone"
+	|
+		count
+		indices
+		weights
+	|
+
+	count := self vertexCount.
+	indices := ByteArray new: count * 8.
+	weights := ByteArray new: count * 16.
+	0 to: count - 1 do:
+	[ :each |
+		indices unsignedShortAt: each * 8 + 1 put: aBoneInteger.
+		weights float32AtOffset: each * 16 put: 1.
+	].
+	self
+		jointIndices: indices;
+		jointWeights: weights.
+]

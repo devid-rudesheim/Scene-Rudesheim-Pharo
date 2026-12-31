@@ -299,13 +299,9 @@ ReaderSceneGltfRudesheim >> parts [
 	|
 		parts
 		meshNodes
-		skinnedCount
 	|
 
 	meshNodes := self globals keys asArray sorted select: [ :each | (self nodes at: each + 1) includesKey: 'mesh' ].
-	skinnedCount := meshNodes count: [ :each | (self nodes at: each + 1) includesKey: 'skin' ].
-	(#( 0 ) , { meshNodes size } includes: skinnedCount)
-		ifFalse: [ Error signal: 'skinned and unskinned meshes are mixed' ].
 	parts := OrderedCollection new.
 	meshNodes do:
 	[ :node |

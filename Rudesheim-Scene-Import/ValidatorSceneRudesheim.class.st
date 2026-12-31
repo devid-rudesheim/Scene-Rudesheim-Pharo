@@ -43,7 +43,9 @@ ValidatorSceneRudesheim class >> checkJoints: aGraphicsModelSceneRudesheim [
 	vertices := aGraphicsModelSceneRudesheim vertices.
 	jointCount := aGraphicsModelSceneRudesheim skeleton jointCount.
 	self jointLimit < jointCount ifTrue: [ Error signal: 'too many joints for the shader: ' , jointCount printString ].
-	0 to: vertices jointWeights size // 16 - 1 do:
+	vertices jointWeights size = (vertices count * 16) ifFalse: [ Error signal: 'not every vertex has weights' ].
+	vertices jointIndices size = (vertices count * 8) ifFalse: [ Error signal: 'not every vertex has joints' ].
+	0 to: vertices count - 1 do:
 	[ :vertex |
 		|
 			total

@@ -271,3 +271,96 @@ ConverterSceneRudesheimTest >> testSparseAccessorReplacesValues [
 		yourself.
 	self assert: (document valuesOfAccessor: 0) equals: #( 0 5.0 0 7.0 ).
 ]
+
+{ #category : 'fixtures' }
+ConverterSceneRudesheimTest >> mixedModel [
+	"an unskinned triangle followed by one skinned to the arm"
+	|
+		model
+		skinned
+	|
+
+	skinned := self triangleModel parts first.
+	skinned
+		jointIndices: (ByteArray new: 24);
+		jointWeights: (BytesSceneRudesheim bytesOfFloats: #( 1 0 0 0 1 0 0 0 1 0 0 0 )).
+	model := self triangleModel.
+	model
+		bones: { SourceBoneSceneRudesheim new name: 'arm'; yourself };
+		parts: { model parts first. skinned }.
+
+	^ model.
+]
+
+{ #category : 'helpers' }
+ConverterSceneRudesheimTest >> jointNamesOf: aGraphicsModelSceneRudesheim [
+	"for each vertex, the name of the bone of its first influence"
+	|
+		skeleton
+		names
+	|
+
+	skeleton := aGraphicsModelSceneRudesheim skeleton.
+	names := Dictionary new.
+	skeleton names doWithIndex:
+	[ :each :index |
+		names at: (skeleton jointSlots signedLongAt: index - 1 * 4 + 1) put: each.
+	].
+
+	^ (0 to: aGraphicsModelSceneRudesheim vertices count - 1) asArray collect:
+	[ :each |
+		names at: (aGraphicsModelSceneRudesheim vertices jointIndices unsignedShortAt: each * 8 + 1).
+	].
+]
+
+{ #category : 'tests' }
+ConverterSceneRudesheimTest >> testUnskinnedPartsAreBoundToOneBone [
+	|
+		converted
+	|
+
+	converted := ConverterSceneRudesheim convert: self mixedModel.
+	self assert: converted vertices jointWeights size equals: 6 * 16.
+	self
+		assert:	(self jointNamesOf: converted)
+		equals:	#( 'modelRoot' 'modelRoot' 'modelRoot' 'arm' 'arm' 'arm' ).
+	ValidatorSceneRudesheim validate: converted.
+]
+
+{ #category : 'tests' }
+ConverterSceneRudesheimTest >> testModelWithoutBonesGetsOne [
+	|
+		converted
+	|
+
+	converted := ConverterSceneRudesheim convert: self triangleModel.
+	self assert: converted skeleton names asArray equals: #( 'modelRoot' ).
+	self assert: converted skeleton jointCount equals: 1.
+	self
+		assert:	(BytesSceneRudesheim floats: converted vertices jointWeights at: 2 size: 4)
+		equals:	#( 1.0 0.0 0.0 0.0 ).
+]
+
+{ #category : 'tests' }
+ConverterSceneRudesheimTest >> testAddedBoneDoesNotTakeAUsedName [
+	|
+		model
+	|
+
+	model := self mixedModel.
+	model bones first name: 'modelRoot'.
+	self
+		assert:	(ConverterSceneRudesheim convert: model) skeleton names asArray
+		equals:	#( 'modelRoot' 'modelRoot2' ).
+]
+
+{ #category : 'tests' }
+ConverterSceneRudesheimTest >> testMissingWeightsAreRejected [
+	|
+		converted
+	|
+
+	converted := ConverterSceneRudesheim convert: self triangleModel.
+	converted vertices jointWeights: ByteArray new.
+	self should: [ ValidatorSceneRudesheim validate: converted ] raise: Error.
+]
