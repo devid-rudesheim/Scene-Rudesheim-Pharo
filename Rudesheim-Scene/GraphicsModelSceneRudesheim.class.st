@@ -100,7 +100,7 @@ GraphicsModelSceneRudesheim >> contentHash: aString [
 
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultVertices [
-	^ VerticesSceneRudesheim new.
+	^ Rudesheim Scene Vertices new.
 ]
 
 { #category : 'accessing' }
@@ -176,7 +176,7 @@ GraphicsModelSceneRudesheim >> morphs: aDictionary [
 
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultSkeleton [
-	^ SkeletonSceneRudesheim new.
+	^ Rudesheim Scene Skeleton new.
 ]
 
 { #category : 'accessing' }
@@ -195,7 +195,7 @@ GraphicsModelSceneRudesheim >> skeleton: aSkeletonSceneRudesheim [
 
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultBodies [
-	^ BodiesPhysicsSceneRudesheim new.
+	^ Rudesheim Scene BodiesPhysics new.
 ]
 
 { #category : 'accessing' }
@@ -214,7 +214,7 @@ GraphicsModelSceneRudesheim >> bodies: aBodiesPhysicsSceneRudesheim [
 
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultJoints [
-	^ JointsPhysicsSceneRudesheim new.
+	^ Rudesheim Scene JointsPhysics new.
 ]
 
 { #category : 'accessing' }

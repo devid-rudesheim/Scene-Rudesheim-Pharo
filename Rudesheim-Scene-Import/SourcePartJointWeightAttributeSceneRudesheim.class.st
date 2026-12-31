@@ -21,5 +21,5 @@ to: aSourcePartSceneRudesheim [
 { #category : 'converting' }
 SourcePartJointWeightAttributeSceneRudesheim class >> convertedBy: aGeometryConverterSceneRudesheim [
 	^ aGeometryConverterSceneRudesheim
-		attributeOf:	JointWeightAttributeSceneRudesheim.
+		attributeOf:	Rudesheim Scene Attribute JointWeight.
 ]

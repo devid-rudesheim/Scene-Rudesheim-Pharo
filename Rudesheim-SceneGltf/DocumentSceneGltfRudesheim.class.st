@@ -308,7 +308,7 @@ DocumentSceneGltfRudesheim >> bytesOfView: anInteger [
 
 { #category : 'accessing' }
 DocumentSceneGltfRudesheim >> componentOf: anInteger [
-	^ ComponentSceneGltfRudesheim all
+	^ Rudesheim Scene Gltf Component all
 		detect:
 		[ :each |
 			each code = anInteger.

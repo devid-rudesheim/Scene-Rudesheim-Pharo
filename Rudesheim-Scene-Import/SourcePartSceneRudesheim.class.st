@@ -24,7 +24,7 @@ Class {
 
 { #category : 'defaults' }
 SourcePartSceneRudesheim >> defaultPlacement [
-	^ AffineSceneRudesheim identity.
+	^ Rudesheim Scene Affine identity.
 ]
 
 { #category : 'accessing' }
@@ -219,7 +219,7 @@ SourcePartSceneRudesheim >> edgeScales: aByteArray [
 
 { #category : 'defaults' }
 SourcePartSceneRudesheim >> defaultSphericalDeform [
-	^ SphericalDeformSceneRudesheim new.
+	^ Rudesheim Scene SphericalDeform new.
 ]
 
 { #category : 'accessing' }

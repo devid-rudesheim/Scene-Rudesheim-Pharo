@@ -10,18 +10,23 @@ Class {
 ConverterSceneRudesheimTest >> triangleModel [
 	|
 		part
+		bytesClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+
 	part :=
-		SourcePartSceneRudesheim new
+		sceneNamespace SourcePart new
 			positions:
 			(
-				BytesSceneRudesheim
+				bytesClass
 					bytesOfFloats:	#( 0 0 1 1 0 1 0 1 1 )
 			);
 			normals:
 			(
-				BytesSceneRudesheim
+				bytesClass
 					bytesOfFloats:	#( 0 0 1 0 0 1 0 0 1 )
 			);
 			textureCoordinates:
@@ -31,26 +36,26 @@ ConverterSceneRudesheimTest >> triangleModel [
 			);
 			indices:
 			(
-				BytesSceneRudesheim
+				bytesClass
 					bytesOfIntegers:	#( 0 1 2 )
 			);
 			materials:
 			{
-				MaterialSceneRudesheim new
+				sceneNamespace Material new
 					indexCount:	3;
 					yourself
 			};
 			yourself.
 
-	^ SourceModelSceneRudesheim new
+	^ sceneNamespace SourceModel new
 		name:	'triangle';
 		convention:
 		(
-			ConventionSceneRudesheim new
+			sceneNamespace Convention new
 				unit:	0.5;
 				basis:
 				(
-					AffineSceneRudesheim
+					sceneNamespace Affine
 						scaleX:	1
 						y:	1
 						z:	-1
@@ -68,16 +73,19 @@ ConverterSceneRudesheimTest >> triangleModel [
 ConverterSceneRudesheimTest >> testMirroredBasisMovesPointsAndSwapsWinding [
 	|
 		converted
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+
 	converted :=
-		ConverterSceneRudesheim
+		sceneNamespace Converter
 			convert:	self triangleModel.
 
 	self
 		assert:
 		(
-			BytesSceneRudesheim
+			sceneNamespace Bytes
 				floats:	converted vertices positions
 				at:	1
 				size:	3
@@ -102,7 +110,7 @@ ConverterSceneRudesheimTest >> testMirroredBasisMovesPointsAndSwapsWinding [
 	self
 		assert:
 		(
-			ValidatorSceneRudesheim
+			sceneNamespace Validator
 				reversedFaceRatio:	converted
 		)
 		equals:	0.
@@ -112,8 +120,10 @@ ConverterSceneRudesheimTest >> testMirroredBasisMovesPointsAndSwapsWinding [
 ConverterSceneRudesheimTest >> testWrongWindingIsRejected [
 	|
 		model
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
 	model := self triangleModel.
 
 	model convention
@@ -122,10 +132,10 @@ ConverterSceneRudesheimTest >> testWrongWindingIsRejected [
 	self
 		should:
 		[
-			ValidatorSceneRudesheim
+			sceneNamespace Validator
 				validate:
 				(
-					ConverterSceneRudesheim
+					sceneNamespace Converter
 						convert:	model
 				).
 		]
@@ -136,24 +146,26 @@ ConverterSceneRudesheimTest >> testWrongWindingIsRejected [
 ConverterSceneRudesheimTest >> testIndexOutOfRangeIsRejected [
 	|
 		model
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
 	model := self triangleModel.
 
 	model parts first
 		indices:
 		(
-			BytesSceneRudesheim
+			sceneNamespace Bytes
 				bytesOfIntegers:	#( 0 1 3 )
 		).
 
 	self
 		should:
 		[
-			ValidatorSceneRudesheim
+			sceneNamespace Validator
 				validate:
 				(
-					ConverterSceneRudesheim
+					sceneNamespace Converter
 						convert:	model
 				).
 		]
@@ -167,14 +179,19 @@ ConverterSceneRudesheimTest >> testAxisChangeOfQuaternionMatchesMatrices [
 		basis
 		expected
 		actual
+		quaternionClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	quaternionClass := sceneNamespace Quaternion.
+
 	rotation :=
-		QuaternionSceneRudesheim
+		quaternionClass
 			normalized:	#( 0.3 -0.5 0.2 0.7 ).
 
 	basis :=
-		AffineSceneRudesheim
+		sceneNamespace Affine
 			rows:	#( 1 0 0 0 0 0 1 0 0 -1 0 0 ).
 
 	expected :=
@@ -204,7 +221,7 @@ ConverterSceneRudesheimTest >> testAxisChangeOfQuaternionMatchesMatrices [
 		].
 
 	(
-		QuaternionSceneRudesheim
+		quaternionClass
 			rotationOf:	actual
 	) asArray
 		with:
@@ -225,15 +242,22 @@ ConverterSceneRudesheimTest >> testStoreKeepsSharedTexture [
 		catalog
 		texture
 		directory
+		converterClass
+		sceneNamespace
+		storeClass
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	converterClass := sceneNamespace Converter.
+	storeClass := sceneNamespace Store.
+
 	texture :=
-		TextureSceneRudesheim new
+		sceneNamespace Texture new
 			extent:	1 @ 1;
 			pixels:	#[1 2 3 4];
 			yourself.
 
-	catalog := CatalogSceneRudesheim new.
+	catalog := sceneNamespace Catalog new.
 
 	#( 'first' 'second' )
 		do:
@@ -256,7 +280,7 @@ ConverterSceneRudesheimTest >> testStoreKeepsSharedTexture [
 			catalog
 				add:
 				(
-					ConverterSceneRudesheim
+					converterClass
 						convert:	model
 				).
 		].
@@ -264,13 +288,13 @@ ConverterSceneRudesheimTest >> testStoreKeepsSharedTexture [
 	directory := FileLocator temp asFileReference / ( 'scene-store-test-' , UUID new asString36 ).
 	[
 		(
-			StoreSceneRudesheim
+			storeClass
 				onPath:	directory
 		)
 			write:	catalog.
 
 		(
-			StoreSceneRudesheim
+			storeClass
 				onPath:	directory
 		)
 			readDo:
@@ -307,10 +331,12 @@ ConverterSceneRudesheimTest >> testEachAttributeWritesAndReadsItsOwnSlot [
 	|
 		part
 		vertices
+		sceneNamespace
 	|
 
-	part := SourcePartSceneRudesheim new.
-	vertices := VerticesSceneRudesheim new.
+	sceneNamespace := Rudesheim Scene.
+	part := sceneNamespace SourcePart new.
+	vertices := sceneNamespace Vertices new.
 
 	Rudesheim Scene Attribute all
 		doWithIndex:
@@ -372,7 +398,7 @@ ConverterSceneRudesheimTest >> testMissingTextureCoordinatesBecomeZeros [
 	|
 
 	part :=
-		SourcePartSceneRudesheim new
+		Rudesheim Scene SourcePart new
 			positions:
 			(
 				ByteArray
@@ -399,23 +425,36 @@ ConverterSceneRudesheimTest >> testJointsKeepTheirLocalAxesUnderAnyBasis [
 	|
 		rotation
 		local
+		affineClass
+		bytesClass
+		conventionClass
+		physicsConverterClass
+		quaternionClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	affineClass := sceneNamespace Affine.
+	bytesClass := sceneNamespace Bytes.
+	conventionClass := sceneNamespace Convention.
+	physicsConverterClass := sceneNamespace PhysicsConverter.
+	quaternionClass := sceneNamespace Quaternion.
+
 	rotation :=
-		QuaternionSceneRudesheim
+		quaternionClass
 			normalized:	#( 0.3 -0.5 0.2 0.7 ).
 
 	local := #( 0.4 1.1 -0.7 ).
 
 	{
-		AffineSceneRudesheim identity.
-		AffineSceneRudesheim
+		affineClass identity.
+		affineClass
 			scaleX:	1
 			y:	1
 			z:	-1.
-		AffineSceneRudesheim
+		affineClass
 			rows:	#( 1 0 0 0 0 0 1 0 0 -1 0 0 ).
-		AffineSceneRudesheim
+		affineClass
 			rows:	#( 1 0 0 0 0 0 1 0 0 1 0 0 )
 	}
 		do:
@@ -429,25 +468,25 @@ ConverterSceneRudesheimTest >> testJointsKeepTheirLocalAxesUnderAnyBasis [
 			|
 
 			physics :=
-				PhysicsConverterSceneRudesheim
+				physicsConverterClass
 					on:
 					(
-						ConventionSceneRudesheim new
+						conventionClass new
 							basis:	basis;
 							yourself
 					).
 
 			converted :=
-				QuaternionSceneRudesheim
+				quaternionClass
 					normalized:
 					(
-						BytesSceneRudesheim
+						bytesClass
 							floats:
 							(
 								physics
 									rotations:
 									(
-										BytesSceneRudesheim
+										bytesClass
 											bytesOfFloats:	rotation asArray
 									)
 							)
@@ -490,17 +529,22 @@ ConverterSceneRudesheimTest >> testJointLimitsAreMirroredAndSwapped [
 		physics
 		bytes
 		joints
+		bytesClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+
 	physics :=
-		PhysicsConverterSceneRudesheim
+		sceneNamespace PhysicsConverter
 			on:
 			(
-				ConventionSceneRudesheim new
+				sceneNamespace Convention new
 					unit:	0.5;
 					basis:
 					(
-						AffineSceneRudesheim
+						sceneNamespace Affine
 							scaleX:	1
 							y:	1
 							z:	-1
@@ -510,7 +554,7 @@ ConverterSceneRudesheimTest >> testJointLimitsAreMirroredAndSwapped [
 
 	bytes :=
 	[ :values |
-		BytesSceneRudesheim
+		bytesClass
 			bytesOfFloats:	values.
 	].
 
@@ -518,7 +562,7 @@ ConverterSceneRudesheimTest >> testJointLimitsAreMirroredAndSwapped [
 		physics
 			joints:
 			(
-				JointsPhysicsSceneRudesheim new
+				sceneNamespace JointsPhysics new
 					translationLower:
 					(
 						bytes
@@ -545,7 +589,7 @@ ConverterSceneRudesheimTest >> testJointLimitsAreMirroredAndSwapped [
 	self
 		assert:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				floats:	joints translationLower
 				at:	0
 				size:	3
@@ -555,7 +599,7 @@ ConverterSceneRudesheimTest >> testJointLimitsAreMirroredAndSwapped [
 	self
 		assert:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				floats:	joints translationUpper
 				at:	0
 				size:	3
@@ -565,7 +609,7 @@ ConverterSceneRudesheimTest >> testJointLimitsAreMirroredAndSwapped [
 	self
 		assert:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				floats:	joints rotationLower
 				at:	0
 				size:	3
@@ -575,7 +619,7 @@ ConverterSceneRudesheimTest >> testJointLimitsAreMirroredAndSwapped [
 	self
 		assert:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				floats:	joints rotationUpper
 				at:	0
 				size:	3
@@ -589,28 +633,32 @@ ConverterSceneRudesheimTest >> testEdgeScalesAndSphericalDeformFollowTheVertices
 		model
 		plain
 		converted
+		bytesClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
 	model := self triangleModel.
 	plain := self triangleModel parts first.
 
 	model parts first
 		edgeScales:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				bytesOfFloats:	#( 0 0.5 1 )
 		);
 		sphericalDeform:
 		(
-			SphericalDeformSceneRudesheim new
+			sceneNamespace SphericalDeform new
 				vertexIndices:
 				(
-					BytesSceneRudesheim
+					bytesClass
 						bytesOfIntegers:	#( 2 )
 				);
 				parameters:
 				(
-					BytesSceneRudesheim
+					bytesClass
 						bytesOfFloats:	#( 0 0 1 0 0 2 0 0 4 )
 				);
 				yourself
@@ -624,7 +672,7 @@ ConverterSceneRudesheimTest >> testEdgeScalesAndSphericalDeformFollowTheVertices
 		}.
 
 	converted :=
-		ConverterSceneRudesheim
+		sceneNamespace Converter
 			convert:	model.
 
 	self
@@ -653,7 +701,7 @@ ConverterSceneRudesheimTest >> testEdgeScalesAndSphericalDeformFollowTheVertices
 	self
 		assert:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				floats:	converted vertices sphericalDeform parameters
 				at:	2
 				size:	3
@@ -666,28 +714,32 @@ ConverterSceneRudesheimTest >> testMorphNormalDeltasAreTurnedButNotScaled [
 	|
 		model
 		morph
+		bytesClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
 	model := self triangleModel.
 
 	model parts first
 		morphs:
 		{
-			MorphSceneRudesheim new
+			sceneNamespace Morph new
 				name:	'smile';
 				vertexIndices:
 				(
-					BytesSceneRudesheim
+					bytesClass
 						bytesOfIntegers:	#( 1 )
 				);
 				deltas:
 				(
-					BytesSceneRudesheim
+					bytesClass
 						bytesOfFloats:	#( 0 0 1 )
 				);
 				normalDeltas:
 				(
-					BytesSceneRudesheim
+					bytesClass
 						bytesOfFloats:	#( 0 0 1 )
 				);
 				yourself
@@ -695,7 +747,7 @@ ConverterSceneRudesheimTest >> testMorphNormalDeltasAreTurnedButNotScaled [
 
 	morph :=
 	(
-		ConverterSceneRudesheim
+		sceneNamespace Converter
 			convert:	model
 	) morphs
 		at:	'smile'.
@@ -703,7 +755,7 @@ ConverterSceneRudesheimTest >> testMorphNormalDeltasAreTurnedButNotScaled [
 	self
 		assert:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				floats:	morph deltas
 				at:	0
 				size:	3
@@ -713,7 +765,7 @@ ConverterSceneRudesheimTest >> testMorphNormalDeltasAreTurnedButNotScaled [
 	self
 		assert:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				floats:	morph normalDeltas
 				at:	0
 				size:	3
@@ -727,21 +779,26 @@ ConverterSceneRudesheimTest >> testSparseAccessorReplacesValues [
 	|
 		bytes
 		document
+		documentGltfClass
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
+	documentGltfClass := sceneNamespace Gltf Document.
 
 	bytes :=
 		#[1 3 0 0] ,
 		(
-			BytesSceneRudesheim
+			sceneNamespace Bytes
 				bytesOfFloats:	#( 5 7 )
 		).
 
 	document :=
-		DocumentSceneGltfRudesheim new
+		documentGltfClass new
 			binaryChunk:	bytes;
 			json:
 			(
-				DocumentSceneGltfRudesheim
+				documentGltfClass
 					parse:	'{"buffers":[{"byteLength":12}],"bufferViews":[{"buffer":0,"byteLength":2},{"buffer":0,"byteOffset":4,"byteLength":8}],"accessors":[{"componentType":5126,"type":"SCALAR","count":4,"sparse":{"count":2,"indices":{"bufferView":0,"componentType":5121},"values":{"bufferView":1}}}]}' utf8Encoded
 			);
 			yourself.
@@ -761,8 +818,10 @@ ConverterSceneRudesheimTest >> mixedModel [
 	|
 		model
 		skinned
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
 	skinned := self triangleModel parts first.
 
 	skinned
@@ -773,7 +832,7 @@ ConverterSceneRudesheimTest >> mixedModel [
 		);
 		jointWeights:
 		(
-			BytesSceneRudesheim
+			sceneNamespace Bytes
 				bytesOfFloats:	#( 1 0 0 0 1 0 0 0 1 0 0 0 )
 		).
 
@@ -782,7 +841,7 @@ ConverterSceneRudesheimTest >> mixedModel [
 	model
 		bones:
 		{
-			SourceBoneSceneRudesheim new
+			sceneNamespace SourceBone new
 				name:	'arm';
 				yourself
 		};
@@ -838,10 +897,13 @@ ConverterSceneRudesheimTest >> jointNamesOf: aGraphicsModelSceneRudesheim [
 ConverterSceneRudesheimTest >> testUnskinnedPartsAreBoundToOneBone [
 	|
 		converted
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+
 	converted :=
-		ConverterSceneRudesheim
+		sceneNamespace Converter
 			convert:	self mixedModel.
 
 	self
@@ -856,7 +918,7 @@ ConverterSceneRudesheimTest >> testUnskinnedPartsAreBoundToOneBone [
 		)
 		equals:	#( 'modelRoot' 'modelRoot' 'modelRoot' 'arm' 'arm' 'arm' ).
 
-	ValidatorSceneRudesheim
+	sceneNamespace Validator
 		validate:	converted.
 ]
 
@@ -864,10 +926,13 @@ ConverterSceneRudesheimTest >> testUnskinnedPartsAreBoundToOneBone [
 ConverterSceneRudesheimTest >> testModelWithoutBonesGetsOne [
 	|
 		converted
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+
 	converted :=
-		ConverterSceneRudesheim
+		sceneNamespace Converter
 			convert:	self triangleModel.
 
 	self
@@ -881,7 +946,7 @@ ConverterSceneRudesheimTest >> testModelWithoutBonesGetsOne [
 	self
 		assert:
 		(
-			BytesSceneRudesheim
+			sceneNamespace Bytes
 				floats:	converted vertices jointWeights
 				at:	2
 				size:	4
@@ -903,7 +968,7 @@ ConverterSceneRudesheimTest >> testAddedBoneDoesNotTakeAUsedName [
 	self
 		assert:
 		(
-			ConverterSceneRudesheim
+			Rudesheim Scene Converter
 				convert:	model
 		) skeleton names asArray
 		equals:	#( 'modelRoot' 'modelRoot2' ).
@@ -913,10 +978,13 @@ ConverterSceneRudesheimTest >> testAddedBoneDoesNotTakeAUsedName [
 ConverterSceneRudesheimTest >> testMissingWeightsAreRejected [
 	|
 		converted
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+
 	converted :=
-		ConverterSceneRudesheim
+		sceneNamespace Converter
 			convert:	self triangleModel.
 
 	converted vertices
@@ -925,7 +993,7 @@ ConverterSceneRudesheimTest >> testMissingWeightsAreRejected [
 	self
 		should:
 		[
-			ValidatorSceneRudesheim
+			sceneNamespace Validator
 				validate:	converted.
 		]
 		raise:	Error.

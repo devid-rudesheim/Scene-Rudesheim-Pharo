@@ -23,7 +23,10 @@ PmxJointIndexAttributeSceneRudesheim class >> read: aMikuSurfModel [
 				doWithIndex:
 				[ :bone :index |
 					bytes
-						unsignedShortAt:	( ( vertex - 1 ) * 4 + index - 1 ) * 2 + 1
+						unsignedShortAt:
+						(
+							( ( vertex - 1 ) ) * 4 + index - 1
+						) * 2 + 1
 						put:
 						(
 							bone

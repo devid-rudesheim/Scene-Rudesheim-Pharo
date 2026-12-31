@@ -22,7 +22,8 @@ size: aSizeInteger [
 		Array
 			new:	aSizeInteger.
 
-	start := ( anIndexInteger * aSizeInteger - 1 ) * 4.
+	start :=
+	( ( anIndexInteger * aSizeInteger - 1 ) ) * 4.
 
 	1
 		to:	aSizeInteger

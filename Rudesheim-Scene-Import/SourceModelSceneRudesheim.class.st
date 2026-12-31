@@ -98,7 +98,7 @@ SourceModelSceneRudesheim >> contentHash: aString [
 
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultConvention [
-	^ ConventionSceneRudesheim new.
+	^ Rudesheim Scene Convention new.
 ]
 
 { #category : 'accessing' }
@@ -155,7 +155,7 @@ SourceModelSceneRudesheim >> bones: anArray [
 
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultBodies [
-	^ BodiesPhysicsSceneRudesheim new.
+	^ Rudesheim Scene BodiesPhysics new.
 ]
 
 { #category : 'accessing' }
@@ -174,7 +174,7 @@ SourceModelSceneRudesheim >> bodies: aBodiesPhysicsSceneRudesheim [
 
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultJoints [
-	^ JointsPhysicsSceneRudesheim new.
+	^ Rudesheim Scene JointsPhysics new.
 ]
 
 { #category : 'accessing' }
@@ -247,7 +247,7 @@ SourceModelSceneRudesheim >> bindUnweightedParts [
 		bones:
 			self bones asArray ,
 			{
-				SourceBoneSceneRudesheim new
+				Rudesheim Scene SourceBone new
 					name:	self unusedBoneName;
 					yourself
 			}.

@@ -65,8 +65,12 @@ SkeletonConverterSceneRudesheim >> skeleton [
 		slots
 		inverses
 		jointCount
+		bytesClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
 	bones := self sourceModel bones.
 
 	rests :=
@@ -135,7 +139,7 @@ SkeletonConverterSceneRudesheim >> skeleton [
 				].
 		].
 
-	^ SkeletonSceneRudesheim new
+	^ sceneNamespace Skeleton new
 		names:
 		(
 			bones
@@ -147,7 +151,7 @@ SkeletonConverterSceneRudesheim >> skeleton [
 		parents:	parents;
 		heads:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				bytesOfFloats:
 				(
 					rests
@@ -159,7 +163,7 @@ SkeletonConverterSceneRudesheim >> skeleton [
 		);
 		rotations:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				bytesOfFloats:
 				(
 					rests
@@ -172,7 +176,7 @@ SkeletonConverterSceneRudesheim >> skeleton [
 		jointSlots:	slots;
 		inverseBindMatrices:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				bytesOfFloats:	inverses
 		);
 		yourself.
@@ -189,7 +193,7 @@ by: aConventionSceneRudesheim [
 
 	rotation :=
 	(
-		QuaternionSceneRudesheim
+		Rudesheim Scene Quaternion
 			rotationOf:	anAffineSceneRudesheim
 	)
 		changedBy:	aConventionSceneRudesheim basis.

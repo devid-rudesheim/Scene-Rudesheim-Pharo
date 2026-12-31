@@ -309,7 +309,7 @@ QuaternionSceneRudesheim >> asAffineWithTranslation: anArray [
 	wy := self w * self y.
 	wz := self w * self z.
 
-	^ AffineSceneRudesheim
+	^ Rudesheim Scene Affine
 		rows:
 		{
 			( 1 - ( 2 * ( yy + zz ) ) ).

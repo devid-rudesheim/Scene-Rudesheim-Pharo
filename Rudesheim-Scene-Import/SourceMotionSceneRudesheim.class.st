@@ -135,7 +135,7 @@ SourceMotionSceneRudesheim >> isLooping: aBoolean [
 
 { #category : 'defaults' }
 SourceMotionSceneRudesheim >> defaultConvention [
-	^ ConventionSceneRudesheim new.
+	^ Rudesheim Scene Convention new.
 ]
 
 { #category : 'accessing' }

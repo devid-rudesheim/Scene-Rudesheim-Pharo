@@ -54,7 +54,7 @@ RigSceneVmdRudesheim >> morphNames: anArray [
 
 { #category : 'defaults' }
 RigSceneVmdRudesheim >> defaultConvention [
-	^ ConventionSceneRudesheim new.
+	^ Rudesheim Scene Convention new.
 ]
 
 { #category : 'accessing' }

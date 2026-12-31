@@ -23,7 +23,10 @@ PmxJointWeightAttributeSceneRudesheim class >> read: aMikuSurfModel [
 				doWithIndex:
 				[ :weight :index |
 					bytes
-						float32AtOffset:	( ( vertex - 1 ) * 4 + index - 1 ) * 4
+						float32AtOffset:
+						(
+							( ( vertex - 1 ) ) * 4 + index - 1
+						) * 4
 						put:	weight asFloat.
 				].
 		].

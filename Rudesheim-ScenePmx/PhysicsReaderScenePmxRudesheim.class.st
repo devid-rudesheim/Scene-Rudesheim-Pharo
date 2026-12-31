@@ -99,7 +99,7 @@ PhysicsReaderScenePmxRudesheim >> nextQuaternion [
 
 	about :=
 	[ :axis :angle |
-		QuaternionSceneRudesheim
+		Rudesheim Scene Quaternion
 			normalized:
 			(
 				axis
@@ -146,7 +146,12 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 		vectors
 		rotations
 		factors
+		bytesClass
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
 
 	count :=
 		self bytes
@@ -246,7 +251,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 			vectors
 				do:
 				[ :each |
-					BytesSceneRudesheim
+					bytesClass
 						floats:	each
 						at:	index
 						put:
@@ -256,7 +261,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 						).
 				].
 
-			BytesSceneRudesheim
+			bytesClass
 				floats:	rotations
 				at:	index
 				put:	self nextQuaternion.
@@ -278,7 +283,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 				).
 		].
 
-	^ BodiesPhysicsSceneRudesheim new
+	^ sceneNamespace BodiesPhysics new
 		names:	names;
 		bones:	bones;
 		groups:	small first;
@@ -306,7 +311,12 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 		positions
 		rotations
 		vectors
+		bytesClass
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
 
 	count :=
 		self bytes
@@ -380,7 +390,7 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 						).
 				].
 
-			BytesSceneRudesheim
+			bytesClass
 				floats:	positions
 				at:	index
 				put:
@@ -389,7 +399,7 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 						nextFloats:	3
 				).
 
-			BytesSceneRudesheim
+			bytesClass
 				floats:	rotations
 				at:	index
 				put:	self nextQuaternion.
@@ -397,7 +407,7 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 			vectors
 				do:
 				[ :each |
-					BytesSceneRudesheim
+					bytesClass
 						floats:	each
 						at:	index
 						put:
@@ -408,7 +418,7 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 				].
 		].
 
-	^ JointsPhysicsSceneRudesheim new
+	^ sceneNamespace JointsPhysics new
 		names:	names;
 		types:	types;
 		bodiesA:	ends first;

@@ -114,7 +114,7 @@ length: aLengthInteger [
 	|
 
 	bytes :=
-		ShiftJisSceneVmdRudesheim
+		Rudesheim Scene Vmd ShiftJis
 			encode:	aString.
 
 	^ bytes
@@ -352,7 +352,7 @@ SourceMotionSceneVmdRudesheim >> boneTransformsAt: aSecondsNumber [
 	frame := aSecondsNumber * 30.
 
 	pose :=
-		PoseSceneVmdRudesheim
+		Rudesheim Scene Vmd Pose
 			on:	self bones.
 
 	pose
@@ -468,7 +468,7 @@ SourceMotionSceneVmdRudesheim >> morphWeightsAt: aSecondsNumber [
 SourceMotionSceneVmdRudesheim >> defaultOrder [
 	^
 	(
-		PoseSceneVmdRudesheim
+		Rudesheim Scene Vmd Pose
 			on:	self bones
 	) order.
 ]

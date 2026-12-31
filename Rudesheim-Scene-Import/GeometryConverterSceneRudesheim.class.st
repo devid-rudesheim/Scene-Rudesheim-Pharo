@@ -150,6 +150,12 @@ GeometryConverterSceneRudesheim >> attributeOf: anAttributeSceneRudesheim [
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> vectorsOf: anAttributeSceneRudesheim
 with: aTransformBlockClosure [
+	|
+		bytesClass
+	|
+
+	bytesClass := Rudesheim Scene Bytes.
+
 	^ ByteArray
 		streamContents:
 		[ :stream |
@@ -175,7 +181,7 @@ with: aTransformBlockClosure [
 						to:	bytes size // 12 - 1
 						do:
 						[ :index |
-							BytesSceneRudesheim
+							bytesClass
 								floats:	bytes
 								at:	index
 								put:
@@ -184,7 +190,7 @@ with: aTransformBlockClosure [
 										value:	transform
 										value:
 										(
-											BytesSceneRudesheim
+											bytesClass
 												floats:	bytes
 												at:	index
 												size:	3
@@ -254,7 +260,7 @@ GeometryConverterSceneRudesheim >> vertices [
 	|
 
 	vertices :=
-		VerticesSceneRudesheim new
+		Rudesheim Scene Vertices new
 			count:
 			(
 				self sourceModel parts
@@ -506,7 +512,7 @@ GeometryConverterSceneRudesheim >> edgeScalesOf: aSourcePartSceneRudesheim [
 			^ aSourcePartSceneRudesheim edgeScales.
 		].
 
-	^ BytesSceneRudesheim
+	^ Rudesheim Scene Bytes
 		bytesOfFloats:
 		(
 			Array
@@ -521,8 +527,12 @@ GeometryConverterSceneRudesheim >> sphericalDeform [
 		indices
 		parameters
 		firstVertex
+		bytesClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
 	indices := OrderedCollection new.
 	parameters := OrderedCollection new.
 	firstVertex := 0.
@@ -562,7 +572,7 @@ GeometryConverterSceneRudesheim >> sphericalDeform [
 									transform
 										transformPoint:
 										(
-											BytesSceneRudesheim
+											bytesClass
 												floats:	deform parameters
 												at:	index * 3 + point
 												size:	3
@@ -574,15 +584,15 @@ GeometryConverterSceneRudesheim >> sphericalDeform [
 			firstVertex := firstVertex + part vertexCount.
 		].
 
-	^ SphericalDeformSceneRudesheim new
+	^ sceneNamespace SphericalDeform new
 		vertexIndices:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				bytesOfIntegers:	indices
 		);
 		parameters:
 		(
-			BytesSceneRudesheim
+			bytesClass
 				bytesOfFloats:	parameters
 		);
 		yourself.
@@ -607,7 +617,7 @@ by: anAffineSceneRudesheim [
 		anAffineSceneRudesheim
 			transformVector:
 			(
-				BytesSceneRudesheim
+				Rudesheim Scene Bytes
 					floats:	aMorphSceneRudesheim normalDeltas
 					at:	anIndexInteger
 					size:	3
@@ -627,8 +637,14 @@ GeometryConverterSceneRudesheim >> morphs [
 		withNormals
 		firstVertex
 		morphs
+		bytesClass
+		morphClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+	morphClass := sceneNamespace Morph.
 	collected := OrderedDictionary new.
 	withNormals := Set new.
 	firstVertex := 0.
@@ -687,7 +703,7 @@ GeometryConverterSceneRudesheim >> morphs [
 									transform
 										transformVector:
 										(
-											BytesSceneRudesheim
+											bytesClass
 												floats:	morph deltas
 												at:	index
 												size:	3
@@ -718,16 +734,16 @@ GeometryConverterSceneRudesheim >> morphs [
 			|
 
 			morph :=
-				MorphSceneRudesheim new
+				morphClass new
 					name:	name;
 					vertexIndices:
 					(
-						BytesSceneRudesheim
+						bytesClass
 							bytesOfIntegers:	lists first
 					);
 					deltas:
 					(
-						BytesSceneRudesheim
+						bytesClass
 							bytesOfFloats:	lists second
 					);
 					yourself.
@@ -741,7 +757,7 @@ GeometryConverterSceneRudesheim >> morphs [
 					morph
 						normalDeltas:
 						(
-							BytesSceneRudesheim
+							bytesClass
 								bytesOfFloats:	lists third
 						).
 				].

@@ -142,8 +142,10 @@ ValidatorSceneRudesheim class >> reversedFaceRatio: aGraphicsModelSceneRudesheim
 		vertices
 		reversed
 		faces
+		bytesClass
 	|
 
+	bytesClass := Rudesheim Scene Bytes.
 	indices := aGraphicsModelSceneRudesheim indices.
 	vertices := aGraphicsModelSceneRudesheim vertices.
 	reversed := 0.
@@ -174,7 +176,7 @@ ValidatorSceneRudesheim class >> reversedFaceRatio: aGraphicsModelSceneRudesheim
 				corners
 					collect:
 					[ :each |
-						BytesSceneRudesheim
+						bytesClass
 							floats:	vertices positions
 							at:	each
 							size:	3.
@@ -194,7 +196,7 @@ ValidatorSceneRudesheim class >> reversedFaceRatio: aGraphicsModelSceneRudesheim
 					[ :sum :each |
 						sum +
 						(
-							BytesSceneRudesheim
+							bytesClass
 								floats:	vertices normals
 								at:	each
 								size:	3

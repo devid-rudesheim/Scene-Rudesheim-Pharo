@@ -14,7 +14,7 @@ GltfPositionAttributeSceneRudesheim class >> key [
 { #category : 'reading' }
 GltfPositionAttributeSceneRudesheim class >> read: aDictionary
 in: aDocumentSceneGltfRudesheim [
-	^ BytesSceneRudesheim
+	^ Rudesheim Scene Bytes
 		bytesOfFloats:
 		(
 			self

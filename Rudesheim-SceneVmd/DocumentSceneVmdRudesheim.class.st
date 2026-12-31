@@ -208,7 +208,7 @@ in: aDictionary [
 		at:	aByteArray
 		ifAbsentPut:
 		[
-			KeysSceneVmdRudesheim new.
+			Rudesheim Scene Vmd Keys new.
 		].
 ]
 
@@ -219,14 +219,21 @@ DocumentSceneVmdRudesheim >> readBoneKey [
 		key
 		rotation
 		curves
+		curveVmdClass
+		sceneNamespace
+		vmdClass
 	|
+
+	sceneNamespace := Rudesheim Scene.
+	vmdClass := sceneNamespace Vmd.
+	curveVmdClass := vmdClass Curve.
 
 	name :=
 		self
 			nextName:	15.
 
 	key :=
-		BoneKeySceneVmdRudesheim new
+		vmdClass BoneKey new
 			frame:
 			(
 				self
@@ -250,7 +257,7 @@ DocumentSceneVmdRudesheim >> readBoneKey [
 	key
 		rotation:
 		(
-			QuaternionSceneRudesheim
+			sceneNamespace Quaternion
 				normalized:	rotation
 		);
 		curves:
@@ -258,7 +265,7 @@ DocumentSceneVmdRudesheim >> readBoneKey [
 			#( 1 17 33 49 )
 				collect:
 				[ :each |
-					CurveSceneVmdRudesheim
+					curveVmdClass
 						bytes:	curves
 						at:	each.
 				]
@@ -289,7 +296,7 @@ DocumentSceneVmdRudesheim >> readMorphKey [
 	)
 		add:
 		(
-			MorphKeySceneVmdRudesheim new
+			Rudesheim Scene Vmd MorphKey new
 				frame:
 				(
 					self
@@ -308,7 +315,10 @@ DocumentSceneVmdRudesheim >> readMorphKey [
 DocumentSceneVmdRudesheim >> readSwitchFrame [
 	|
 		frame
+		switchKeyVmdClass
 	|
+
+	switchKeyVmdClass := Rudesheim Scene Vmd SwitchKey.
 
 	frame :=
 		self
@@ -335,7 +345,7 @@ DocumentSceneVmdRudesheim >> readSwitchFrame [
 			)
 				add:
 				(
-					SwitchKeySceneVmdRudesheim new
+					switchKeyVmdClass new
 						frame:	frame;
 						isEnabled:
 						(

@@ -21,7 +21,7 @@ to: aSourcePartSceneRudesheim [
 { #category : 'converting' }
 SourcePartPositionAttributeSceneRudesheim class >> convertedBy: aGeometryConverterSceneRudesheim [
 	^ aGeometryConverterSceneRudesheim
-		vectorsOf:	PositionAttributeSceneRudesheim
+		vectorsOf:	Rudesheim Scene Attribute Position
 		with:
 		[ :transform :each |
 			transform

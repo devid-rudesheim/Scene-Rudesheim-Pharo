@@ -81,7 +81,7 @@ MotionConverterSceneRudesheim class >> convert: aSourceMotionSceneRudesheim [
 
 { #category : 'converting' }
 MotionConverterSceneRudesheim >> transformOf: anAffineSceneRudesheim [
-	^ SkeletonConverterSceneRudesheim
+	^ Rudesheim Scene SkeletonConverter
 		transformOf:	anAffineSceneRudesheim
 		by:	self sourceMotion convention.
 ]
@@ -133,7 +133,10 @@ MotionConverterSceneRudesheim >> differencesAt: aSecondsNumber [
 		worlds
 		rotations
 		parents
+		quaternionClass
 	|
+
+	quaternionClass := Rudesheim Scene Quaternion.
 
 	worlds :=
 	(
@@ -180,7 +183,7 @@ MotionConverterSceneRudesheim >> differencesAt: aSecondsNumber [
 				parents
 					at:	each.
 
-			above := QuaternionSceneRudesheim new.
+			above := quaternionClass new.
 
 			position :=
 			(
@@ -282,7 +285,7 @@ MotionConverterSceneRudesheim >> reduced: aFrameArray [
 
 { #category : 'converting' }
 MotionConverterSceneRudesheim >> bytesOfFrames: aFrameArray [
-	^ BytesSceneRudesheim
+	^ Rudesheim Scene Bytes
 		bytesOfFloats:
 		(
 			aFrameArray
@@ -300,7 +303,7 @@ MotionConverterSceneRudesheim >> continuousRotations: aQuaternionArray [
 		previous
 	|
 
-	previous := QuaternionSceneRudesheim new.
+	previous := Rudesheim Scene Quaternion new.
 
 	^ aQuaternionArray
 		collect:
@@ -347,8 +350,10 @@ translations: aTranslationFrameArray [
 MotionConverterSceneRudesheim >> boneTracks: aFrameArray [
 	|
 		tracks
+		boneTrackClass
 	|
 
+	boneTrackClass := Rudesheim Scene BoneTrack.
 	tracks := OrderedCollection new.
 
 	self sourceMotion bones
@@ -401,7 +406,7 @@ MotionConverterSceneRudesheim >> boneTracks: aFrameArray [
 					tracks
 						add:
 						(
-							BoneTrackSceneRudesheim new
+							boneTrackClass new
 								boneName:	bone name;
 								rotations:
 								(
@@ -439,7 +444,10 @@ MotionConverterSceneRudesheim >> morphTracks [
 	|
 		frames
 		tracks
+		morphTrackClass
 	|
+
+	morphTrackClass := Rudesheim Scene MorphTrack.
 
 	frames :=
 		self times
@@ -488,7 +496,7 @@ MotionConverterSceneRudesheim >> morphTracks [
 					tracks
 						add:
 						(
-							MorphTrackSceneRudesheim new
+							morphTrackClass new
 								morphName:	name;
 								weights:
 								(
@@ -505,7 +513,7 @@ MotionConverterSceneRudesheim >> morphTracks [
 
 { #category : 'converting' }
 MotionConverterSceneRudesheim >> motion [
-	^ MotionSceneRudesheim new
+	^ Rudesheim Scene Motion new
 		name:	self sourceMotion name;
 		source:	self sourceMotion source;
 		license:	self sourceMotion license;

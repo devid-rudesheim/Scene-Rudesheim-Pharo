@@ -23,7 +23,7 @@ in: aDocumentSceneGltfRudesheim [
 			^ ByteArray new.
 		].
 
-	^ BytesSceneRudesheim
+	^ Rudesheim Scene Bytes
 		bytesOfFloats:
 		(
 			self

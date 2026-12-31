@@ -28,9 +28,17 @@ textures: aTextureArray [
 	|
 		part
 		pick
+		bytesClass
+		materialClass
+		morphClass
+		sceneNamespace
 	|
 
-	part := SourcePartSceneRudesheim new.
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+	materialClass := sceneNamespace Material.
+	morphClass := sceneNamespace Morph.
+	part := sceneNamespace SourcePart new.
 
 	Rudesheim Scene Attribute all
 		do:
@@ -72,7 +80,7 @@ textures: aTextureArray [
 			aSourceMikuSurfModel materials asArray
 				collect:
 				[ :each |
-					MaterialSceneRudesheim new
+					materialClass new
 						name:	each name;
 						indexStart:	each indexStart;
 						indexCount:	each indexCount;
@@ -114,11 +122,11 @@ textures: aTextureArray [
 			aSourceMikuSurfModel morphs asArray
 				collect:
 				[ :morph |
-					MorphSceneRudesheim new
+					morphClass new
 						name:	morph name;
 						vertexIndices:
 						(
-							BytesSceneRudesheim
+							bytesClass
 								bytesOfIntegers:
 								(
 									morph offsets asArray
@@ -130,7 +138,7 @@ textures: aTextureArray [
 						);
 						deltas:
 						(
-							BytesSceneRudesheim
+							bytesClass
 								bytesOfFloats:
 								(
 									morph offsets asArray
@@ -158,15 +166,25 @@ ReaderScenePmxRudesheim >> bonesOf: aMikuSurfModel [
 
 { #category : 'converting' }
 ReaderScenePmxRudesheim class >> bonesOf: aMikuSurfModel [
+	|
+		affineClass
+		sceneNamespace
+		sourceBoneClass
+	|
+
+	sceneNamespace := Rudesheim Scene.
+	affineClass := sceneNamespace Affine.
+	sourceBoneClass := sceneNamespace SourceBone.
+
 	^ aMikuSurfModel bones asArray
 		collect:
 		[ :each |
-			SourceBoneSceneRudesheim new
+			sourceBoneClass new
 				name:	each name;
 				parent:	each parent;
 				rest:
 				(
-					AffineSceneRudesheim
+					affineClass
 						rows:
 						{
 							1.
@@ -195,10 +213,17 @@ entry: aSourceManifestEntrySceneRudesheim [
 		pmxModel
 		textures
 		sourceModel
+		pmxClass
+		sceneNamespace
+		textureClass
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	pmxClass := sceneNamespace PMX.
+	textureClass := sceneNamespace Texture.
+
 	pmxReader :=
-		PmxFileScenePmxRudesheim
+		pmxClass File
 			onFile:	aSourceFileReference.
 
 	pmxModel :=
@@ -210,7 +235,7 @@ entry: aSourceManifestEntrySceneRudesheim [
 		pmxModel textures asArray
 			collect:
 			[ :each |
-				TextureSceneRudesheim new
+				textureClass new
 					extent:	each width @ each height;
 					pixels:	each pixels;
 					isClamped:	each width <= 32;
@@ -218,7 +243,7 @@ entry: aSourceManifestEntrySceneRudesheim [
 			].
 
 	sourceModel :=
-		SourceModelSceneRudesheim new
+		sceneNamespace SourceModel new
 			convention:	self convention;
 			parts:
 			{
@@ -235,7 +260,7 @@ entry: aSourceManifestEntrySceneRudesheim [
 			yourself.
 
 	(
-		PhysicsReaderScenePmxRudesheim
+		pmxClass PhysicsReader
 			on:	pmxReader
 	)
 		readInto:	sourceModel.
@@ -250,11 +275,17 @@ ReaderScenePmxRudesheim >> convention [
 
 { #category : 'reading' }
 ReaderScenePmxRudesheim class >> convention [
-	^ ConventionSceneRudesheim new
+	|
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+
+	^ sceneNamespace Convention new
 		unit:	0.08;
 		basis:
 		(
-			AffineSceneRudesheim
+			sceneNamespace Affine
 				scaleX:	1
 				y:	1
 				z:	-1
@@ -266,6 +297,14 @@ ReaderScenePmxRudesheim class >> convention [
 ReaderScenePmxRudesheim >> partOf: aSourceMikuSurfModel
 textures: aTextureArray
 reader: aReaderPmxFileScenePmxRudesheim [
+	|
+		bytesClass
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+
 	^
 	(
 		self
@@ -279,15 +318,15 @@ reader: aReaderPmxFileScenePmxRudesheim [
 		);
 		sphericalDeform:
 		(
-			SphericalDeformSceneRudesheim new
+			sceneNamespace SphericalDeform new
 				vertexIndices:
 				(
-					BytesSceneRudesheim
+					bytesClass
 						bytesOfIntegers:	aReaderPmxFileScenePmxRudesheim sphericalIndices
 				);
 				parameters:
 				(
-					BytesSceneRudesheim
+					bytesClass
 						bytesOfFloats:	aReaderPmxFileScenePmxRudesheim sphericalParameters
 				);
 				yourself
@@ -329,7 +368,10 @@ solvers: aSolverArray [
 	"the head was mirrored by the reader of the viewer"
 	|
 		bone
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
 
 	(
 		aMikuSurfBone flags
@@ -342,12 +384,12 @@ solvers: aSolverArray [
 		].
 
 	bone :=
-		RigBoneSceneVmdRudesheim new
+		sceneNamespace Vmd RigBone new
 			name:	aMikuSurfBone name;
 			parent:	aMikuSurfBone parent;
 			rest:
 			(
-				AffineSceneRudesheim
+				sceneNamespace Affine
 					rows:
 					{
 						1.
@@ -399,15 +441,18 @@ ReaderScenePmxRudesheim >> readRig: aFileReference [
 	|
 		pmxReader
 		pmxModel
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+
 	pmxReader :=
-		PmxFileScenePmxRudesheim
+		sceneNamespace PMX File
 			onFile:	aFileReference.
 
 	pmxModel := pmxReader read.
 
-	^ RigSceneVmdRudesheim new
+	^ sceneNamespace Vmd Rig new
 		bones:
 		(
 			pmxModel bones asArray

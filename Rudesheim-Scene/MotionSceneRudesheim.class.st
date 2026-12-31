@@ -193,7 +193,7 @@ MotionSceneRudesheim >> morphTracks: anArray [
 
 { #category : 'accessing' }
 MotionSceneRudesheim >> duration [
-	^ ( self frameCount - 1 ) / self frameRate.
+	^ ( ( self frameCount - 1 ) ) / self frameRate.
 ]
 
 { #category : 'accessing' }

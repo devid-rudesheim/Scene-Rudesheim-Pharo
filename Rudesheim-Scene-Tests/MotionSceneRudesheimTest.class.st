@@ -10,12 +10,18 @@ Class {
 MotionSceneRudesheimTest >> boneNamed: aString
 parent: aParentInteger
 x: anXNumber [
-	^ SourceBoneSceneRudesheim new
+	|
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+
+	^ sceneNamespace SourceBone new
 		name:	aString;
 		parent:	aParentInteger;
 		rest:
 		(
-			QuaternionSceneRudesheim new
+			sceneNamespace Quaternion new
 				asAffineWithTranslation:
 				{
 					anXNumber.
@@ -51,11 +57,15 @@ MotionSceneRudesheimTest >> sourceMotion [
 	"the root turns a quarter around Z within one second; the child keeps its place on it"
 	|
 		bones
+		quaternionClass
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	quaternionClass := sceneNamespace Quaternion.
 	bones := self bones.
 
-	^ SourceMotionSceneTestRudesheim new
+	^ sceneNamespace StubSourceMotion new
 		name:	'turn';
 		frameRate:	2;
 		bones:	bones;
@@ -67,7 +77,7 @@ MotionSceneRudesheimTest >> sourceMotion [
 			|
 
 			turn :=
-				QuaternionSceneRudesheim
+				quaternionClass
 					x:	0
 					y:	0
 					z:	( seconds * Float pi / 4 ) sin
@@ -81,14 +91,14 @@ MotionSceneRudesheimTest >> sourceMotion [
 				root
 					composedWith:
 					(
-						QuaternionSceneRudesheim new
+						quaternionClass new
 							asAffineWithTranslation:	#( 1 0 0 )
 					).
 				root.
 				root
 					composedWith:
 					(
-						QuaternionSceneRudesheim new
+						quaternionClass new
 							asAffineWithTranslation:	#( 4 0 0 )
 					)
 			}.
@@ -107,7 +117,13 @@ MotionSceneRudesheimTest >> sourceMotion [
 
 { #category : 'fixtures' }
 MotionSceneRudesheimTest >> skeleton [
-	^ SkeletonSceneRudesheim new
+	|
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+
+	^ sceneNamespace Skeleton new
 		names:	#( 'child' 'root' 'still' );
 		parents:
 		(
@@ -125,7 +141,7 @@ MotionSceneRudesheimTest >> skeleton [
 		);
 		heads:
 		(
-			BytesSceneRudesheim
+			sceneNamespace Bytes
 				bytesOfFloats:	#( 2 0 0 1 0 0 5 0 0 )
 		);
 		jointSlots:
@@ -157,14 +173,17 @@ moves: aPointArray
 to: anExpectedArray [
 	|
 		moved
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
 
 	moved :=
 	(
-		AffineSceneRudesheim
+		sceneNamespace Affine
 			rows:
 			(
-				BytesSceneRudesheim
+				sceneNamespace Bytes
 					floats:	aByteArray
 					at:	aSlotInteger
 					size:	12
@@ -188,7 +207,7 @@ MotionSceneRudesheimTest >> testOnlyMovingBonesAndMorphsGetTracks [
 	|
 
 	motion :=
-		MotionConverterSceneRudesheim
+		Rudesheim Scene MotionConverter
 			convert:	self sourceMotion.
 
 	self
@@ -226,15 +245,18 @@ MotionSceneRudesheimTest >> testOnlyMovingBonesAndMorphsGetTracks [
 MotionSceneRudesheimTest >> testPaletteCarriesTheChildrenWithTheRoot [
 	|
 		palette
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
 
 	palette :=
 	(
-		PoseSceneRudesheim
+		sceneNamespace Pose
 			skeleton:	self skeleton
 			motion:
 			(
-				MotionConverterSceneRudesheim
+				sceneNamespace MotionConverter
 					convert:	self sourceMotion
 			)
 	)
@@ -259,14 +281,17 @@ MotionSceneRudesheimTest >> testPaletteBetweenFramesAndLooping [
 		motion
 		pose
 		half
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
+
 	motion :=
-		MotionConverterSceneRudesheim
+		sceneNamespace MotionConverter
 			convert:	self sourceMotion.
 
 	pose :=
-		PoseSceneRudesheim
+		sceneNamespace Pose
 			skeleton:	self skeleton
 			motion:	motion.
 
@@ -333,18 +358,20 @@ MotionSceneRudesheimTest >> testMirroredBasisAndUnitChangeTheMotionWithTheModel 
 		source
 		motion
 		palette
+		sceneNamespace
 	|
 
+	sceneNamespace := Rudesheim Scene.
 	source := self sourceMotion.
 
 	source
 		convention:
 		(
-			ConventionSceneRudesheim new
+			sceneNamespace Convention new
 				unit:	0.5;
 				basis:
 				(
-					AffineSceneRudesheim
+					sceneNamespace Affine
 						scaleX:	1
 						y:	1
 						z:	-1
@@ -353,18 +380,18 @@ MotionSceneRudesheimTest >> testMirroredBasisAndUnitChangeTheMotionWithTheModel 
 		).
 
 	motion :=
-		MotionConverterSceneRudesheim
+		sceneNamespace MotionConverter
 			convert:	source.
 
 	palette :=
 	(
-		PoseSceneRudesheim
+		sceneNamespace Pose
 			skeleton:
 			(
 				self skeleton
 					heads:
 					(
-						BytesSceneRudesheim
+						sceneNamespace Bytes
 							bytesOfFloats:	#( 1 0 0 0.5 0 0 2.5 0 0 )
 					);
 					yourself
@@ -385,27 +412,31 @@ MotionSceneRudesheimTest >> testStoredMotionIsReadBack [
 	|
 		catalog
 		directory
+		sceneNamespace
+		storeClass
 	|
 
-	catalog := CatalogSceneRudesheim new.
+	sceneNamespace := Rudesheim Scene.
+	storeClass := sceneNamespace Store.
+	catalog := sceneNamespace Catalog new.
 
 	catalog
 		addMotion:
 		(
-			MotionConverterSceneRudesheim
+			sceneNamespace MotionConverter
 				convert:	self sourceMotion
 		).
 
 	directory := FileLocator temp asFileReference / ( 'scene-motion-test-' , UUID new asString36 ).
 	[
 		(
-			StoreSceneRudesheim
+			storeClass
 				onPath:	directory
 		)
 			write:	catalog.
 
 		(
-			StoreSceneRudesheim
+			storeClass
 				onPath:	directory
 		)
 			readDo:
@@ -415,7 +446,7 @@ MotionSceneRudesheimTest >> testStoredMotionIsReadBack [
 					of:
 					(
 						(
-							PoseSceneRudesheim
+							sceneNamespace Pose
 								skeleton:	self skeleton
 								motion:
 								(

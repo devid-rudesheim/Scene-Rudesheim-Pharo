@@ -35,5 +35,5 @@ to: aSourcePartSceneRudesheim [
 { #category : 'converting' }
 SourcePartTextureCoordinateAttributeSceneRudesheim class >> convertedBy: aGeometryConverterSceneRudesheim [
 	^ aGeometryConverterSceneRudesheim
-		attributeOf:	TextureCoordinateAttributeSceneRudesheim.
+		attributeOf:	Rudesheim Scene Attribute TextureCoordinate.
 ]

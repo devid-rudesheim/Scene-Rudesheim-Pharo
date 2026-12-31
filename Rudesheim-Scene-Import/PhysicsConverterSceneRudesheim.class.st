@@ -41,15 +41,17 @@ PhysicsConverterSceneRudesheim >> vectors: aSourceByteArray
 with: aChangeBlockClosure [
 	|
 		bytes
+		bytesClass
 	|
 
+	bytesClass := Rudesheim Scene Bytes.
 	bytes := aSourceByteArray copy.
 
 	0
 		to:	bytes size // 12 - 1
 		do:
 		[ :index |
-			BytesSceneRudesheim
+			bytesClass
 				floats:	bytes
 				at:	index
 				put:
@@ -58,7 +60,7 @@ with: aChangeBlockClosure [
 						value:	index
 						value:
 						(
-							BytesSceneRudesheim
+							bytesClass
 								floats:	aSourceByteArray
 								at:	index
 								size:	3
@@ -90,13 +92,19 @@ PhysicsConverterSceneRudesheim >> mirrorSign [
 PhysicsConverterSceneRudesheim >> localCorrection [
 	"Bodies and joints keep the local axes of the file, mirrored in depth when the basis mirrors.
 	So sizes, limits and springs stay on their axes whatever the basis does to the world."
-	^ QuaternionSceneRudesheim
+	|
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+
+	^ sceneNamespace Quaternion
 		rotationOf:
 		(
 			self convention basis
 				composedWith:
 				(
-					AffineSceneRudesheim
+					sceneNamespace Affine
 						scaleX:	1
 						y:	1
 						z:	self mirrorSign
@@ -106,7 +114,17 @@ PhysicsConverterSceneRudesheim >> localCorrection [
 
 { #category : 'converting' }
 PhysicsConverterSceneRudesheim >> rotations: aByteArray [
-	^ BytesSceneRudesheim
+	|
+		bytesClass
+		quaternionClass
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+	quaternionClass := sceneNamespace Quaternion.
+
+	^ bytesClass
 		bytesOfFloats:
 		(
 			(
@@ -118,10 +136,10 @@ PhysicsConverterSceneRudesheim >> rotations: aByteArray [
 					(
 						(
 							(
-								QuaternionSceneRudesheim
+								quaternionClass
 									normalized:
 									(
-										BytesSceneRudesheim
+										bytesClass
 											floats:	aByteArray
 											at:	index
 											size:	4

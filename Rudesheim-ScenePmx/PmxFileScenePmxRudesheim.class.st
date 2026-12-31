@@ -182,7 +182,11 @@ PmxFileScenePmxRudesheim >> readVertices [
 				withIndexDo:
 				[ :value :column |
 					data
-						float32AtOffset:	index * 36 + ( ( column - 1 ) * 4 )
+						float32AtOffset:
+							index * 36 +
+							(
+								( ( column - 1 ) ) * 4
+							)
 						put:	value.
 				].
 		].
@@ -226,7 +230,7 @@ PmxFileScenePmxRudesheim >> skipInverseKinematics [
 	|
 
 	solver :=
-		InverseKinematicsSceneVmdRudesheim new
+		Rudesheim Scene Vmd InverseKinematics new
 			target:
 			(
 				self byteReader
@@ -268,7 +272,7 @@ PmxFileScenePmxRudesheim >> readLink [
 	|
 
 	link :=
-		LinkSceneVmdRudesheim new
+		Rudesheim Scene Vmd Link new
 			bone:
 			(
 				self byteReader

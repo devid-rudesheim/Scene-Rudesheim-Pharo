@@ -126,7 +126,7 @@ at: aPositionNumber [
 			[
 				^
 				{
-					QuaternionSceneRudesheim new.
+					Rudesheim Scene Quaternion new.
 					#( 0 0 0 )
 				}.
 			].
@@ -163,7 +163,7 @@ into: aWorldDictionary [
 
 			above :=
 			{
-				QuaternionSceneRudesheim new.
+				Rudesheim Scene Quaternion new.
 				#( 0 0 0 )
 			}.
 
@@ -274,7 +274,7 @@ PoseSceneRudesheim >> paletteAt: aSecondsNumber [
 				].
 		].
 
-	^ BytesSceneRudesheim
+	^ Rudesheim Scene Bytes
 		bytesOfFloats:	palette.
 ]
 
@@ -300,6 +300,12 @@ PoseSceneRudesheim >> heads: anArray [
 { #category : 'accessing' }
 PoseSceneRudesheim >> collectHeads [
 	"decoded once: every frame reads each head several times"
+	|
+		bytesClass
+	|
+
+	bytesClass := Rudesheim Scene Bytes.
+
 	^
 	(
 		0
@@ -307,7 +313,7 @@ PoseSceneRudesheim >> collectHeads [
 	) asArray
 		collect:
 		[ :each |
-			BytesSceneRudesheim
+			bytesClass
 				floats:	self skeleton heads
 				at:	each
 				size:	3.

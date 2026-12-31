@@ -55,7 +55,10 @@ BuilderSceneRudesheim >> graphicsModelFor: aManifestEntrySceneRudesheim [
 		file
 		sourceModel
 		graphicsModel
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
 
 	file :=
 		self manifest parent
@@ -63,7 +66,7 @@ BuilderSceneRudesheim >> graphicsModelFor: aManifestEntrySceneRudesheim [
 
 	sourceModel :=
 	(
-		ReaderSceneRudesheim
+		sceneNamespace Reader
 			for:	file
 	)
 		read:	file
@@ -80,10 +83,10 @@ BuilderSceneRudesheim >> graphicsModelFor: aManifestEntrySceneRudesheim [
 		).
 
 	graphicsModel :=
-		ConverterSceneRudesheim
+		sceneNamespace Converter
 			convert:	sourceModel.
 
-	ValidatorSceneRudesheim
+	sceneNamespace Validator
 		validate:	graphicsModel.
 
 	^ graphicsModel.
@@ -94,9 +97,11 @@ BuilderSceneRudesheim >> buildInto: aFileReference [
 	|
 		catalog
 		building
+		sceneNamespace
 	|
 
-	catalog := CatalogSceneRudesheim new.
+	sceneNamespace := Rudesheim Scene.
+	catalog := sceneNamespace Catalog new.
 
 	self entries
 		do:
@@ -110,7 +115,7 @@ BuilderSceneRudesheim >> buildInto: aFileReference [
 	building ensureDeleteAll.
 
 	(
-		StoreSceneRudesheim
+		sceneNamespace Store
 			onPath:	building
 	)
 		write:	catalog.
@@ -150,7 +155,10 @@ BuilderSceneRudesheim >> motionFor: aManifestMotionEntrySceneRudesheim [
 	|
 		file
 		sourceMotion
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
 
 	file :=
 		self manifest parent
@@ -158,7 +166,7 @@ BuilderSceneRudesheim >> motionFor: aManifestMotionEntrySceneRudesheim [
 
 	sourceMotion :=
 	(
-		ReaderSceneRudesheim
+		sceneNamespace Reader
 			for:	file
 	)
 		folder:	self manifest parent;
@@ -177,6 +185,6 @@ BuilderSceneRudesheim >> motionFor: aManifestMotionEntrySceneRudesheim [
 		frameRate:	aManifestMotionEntrySceneRudesheim frameRate;
 		isLooping:	aManifestMotionEntrySceneRudesheim isLooping.
 
-	^ MotionConverterSceneRudesheim
+	^ sceneNamespace MotionConverter
 		convert:	sourceMotion.
 ]

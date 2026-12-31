@@ -155,7 +155,7 @@ VerticesSceneRudesheim >> edgeScales: aByteArray [
 
 { #category : 'defaults' }
 VerticesSceneRudesheim >> defaultSphericalDeform [
-	^ SphericalDeformSceneRudesheim new.
+	^ Rudesheim Scene SphericalDeform new.
 ]
 
 { #category : 'accessing' }

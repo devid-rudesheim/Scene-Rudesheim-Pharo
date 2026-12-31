@@ -203,7 +203,7 @@ in: aDocumentSceneGltfRudesheim [
 		);
 		path:
 		(
-			ChannelPathSceneGltfRudesheim
+			Rudesheim Scene Gltf ChannelPath
 				forKey:
 				(
 					target

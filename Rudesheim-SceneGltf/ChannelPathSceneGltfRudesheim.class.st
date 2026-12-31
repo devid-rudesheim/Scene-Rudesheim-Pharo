@@ -11,12 +11,18 @@ Class {
 
 { #category : 'accessing' }
 ChannelPathSceneGltfRudesheim class >> all [
+	|
+		gltfClass
+	|
+
+	gltfClass := Rudesheim Scene Gltf.
+
 	^
 	{
-		TranslationPathSceneGltfRudesheim.
-		RotationPathSceneGltfRudesheim.
-		ScalePathSceneGltfRudesheim.
-		WeightsPathSceneGltfRudesheim
+		gltfClass TranslationPath.
+		gltfClass RotationPath.
+		gltfClass ScalePath.
+		gltfClass WeightsPath
 	}.
 ]
 
@@ -58,5 +64,5 @@ ChannelPathSceneGltfRudesheim class >> valueOf: aDictionary [
 ChannelPathSceneGltfRudesheim class >> interpolate: aValueArray
 to: aTargetValueArray
 by: aFractionNumber [
-	^ ( aTargetValueArray - aValueArray ) * aFractionNumber + aValueArray.
+	^ ( ( aTargetValueArray - aValueArray ) ) * aFractionNumber + aValueArray.
 ]

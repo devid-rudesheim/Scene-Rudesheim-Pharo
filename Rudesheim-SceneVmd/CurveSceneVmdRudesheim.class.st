@@ -146,7 +146,8 @@ CurveSceneVmdRudesheim >> valueAt: aFractionNumber [
 	20
 		timesRepeat:
 		[
-			middle := ( low + high ) / 2.
+			middle :=
+			( ( low + high ) ) / 2.
 
 			(
 				self

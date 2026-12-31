@@ -55,7 +55,7 @@ BoneKeySceneVmdRudesheim >> position: anArray [
 
 { #category : 'defaults' }
 BoneKeySceneVmdRudesheim >> defaultRotation [
-	^ QuaternionSceneRudesheim new.
+	^ Rudesheim Scene Quaternion new.
 ]
 
 { #category : 'accessing' }
@@ -74,6 +74,12 @@ BoneKeySceneVmdRudesheim >> rotation: aQuaternionSceneRudesheim [
 
 { #category : 'defaults' }
 BoneKeySceneVmdRudesheim >> defaultCurves [
+	|
+		curveVmdClass
+	|
+
+	curveVmdClass := Rudesheim Scene Vmd Curve.
+
 	^
 	(
 		1
@@ -81,7 +87,7 @@ BoneKeySceneVmdRudesheim >> defaultCurves [
 	) asArray
 		collect:
 		[ :each |
-			CurveSceneVmdRudesheim new.
+			curveVmdClass new.
 		].
 ]
 

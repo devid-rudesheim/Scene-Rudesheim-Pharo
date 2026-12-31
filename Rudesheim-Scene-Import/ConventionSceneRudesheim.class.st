@@ -36,7 +36,7 @@ ConventionSceneRudesheim >> unit: aNumber [
 
 { #category : 'defaults' }
 ConventionSceneRudesheim >> defaultBasis [
-	^ AffineSceneRudesheim identity.
+	^ Rudesheim Scene Affine identity.
 ]
 
 { #category : 'accessing' }
@@ -95,7 +95,7 @@ ConventionSceneRudesheim >> isColorLinear: aBoolean [
 ConventionSceneRudesheim >> conversion [
 	^
 	(
-		AffineSceneRudesheim
+		Rudesheim Scene Affine
 			scaleX:	self unit
 			y:	self unit
 			z:	self unit

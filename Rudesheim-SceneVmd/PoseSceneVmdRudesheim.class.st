@@ -68,6 +68,12 @@ PoseSceneVmdRudesheim >> translations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultRotations [
+	|
+		quaternionClass
+	|
+
+	quaternionClass := Rudesheim Scene Quaternion.
+
 	^
 	(
 		1
@@ -75,7 +81,7 @@ PoseSceneVmdRudesheim >> defaultRotations [
 	) asArray
 		collect:
 		[ :each |
-			QuaternionSceneRudesheim new.
+			quaternionClass new.
 		].
 ]
 
@@ -95,6 +101,12 @@ PoseSceneVmdRudesheim >> rotations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultIkRotations [
+	|
+		quaternionClass
+	|
+
+	quaternionClass := Rudesheim Scene Quaternion.
+
 	^
 	(
 		1
@@ -102,7 +114,7 @@ PoseSceneVmdRudesheim >> defaultIkRotations [
 	) asArray
 		collect:
 		[ :each |
-			QuaternionSceneRudesheim new.
+			quaternionClass new.
 		].
 ]
 
@@ -122,6 +134,12 @@ PoseSceneVmdRudesheim >> ikRotations: anArray [
 
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultAppendRotations [
+	|
+		quaternionClass
+	|
+
+	quaternionClass := Rudesheim Scene Quaternion.
+
 	^
 	(
 		1
@@ -129,7 +147,7 @@ PoseSceneVmdRudesheim >> defaultAppendRotations [
 	) asArray
 		collect:
 		[ :each |
-			QuaternionSceneRudesheim new.
+			quaternionClass new.
 		].
 ]
 
@@ -502,8 +520,10 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 		planes
 		best
 		kept
+		quaternionClass
 	|
 
+	quaternionClass := Rudesheim Scene Quaternion.
 	solver := aSolverInverseKinematicsSceneVmdRudesheim.
 
 	goal :=
@@ -519,7 +539,7 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 		[ :each |
 			self ikRotations
 				at:	each bone + 1
-				put:	QuaternionSceneRudesheim new.
+				put:	quaternionClass new.
 		].
 
 	planes := Dictionary new.
@@ -735,7 +755,7 @@ angle: anAngleNumber [
 			turnOf:	index
 	) *
 	(
-		QuaternionSceneRudesheim
+		Rudesheim Scene Quaternion
 			axis:	anAxisArray
 			angle:	anAngleNumber
 	).
@@ -767,7 +787,7 @@ angle: anAngleNumber [
 		at:	anAxisInteger
 		put:	1.
 
-	^ QuaternionSceneRudesheim
+	^ Rudesheim Scene Quaternion
 		axis:	axis
 		angle:	anAngleNumber.
 ]
@@ -1002,7 +1022,8 @@ upper: anUpperNumber [
 			^ anAngleNumber negated.
 		].
 
-	middle := ( aLowerNumber + anUpperNumber ) / 2.
+	middle :=
+	( ( aLowerNumber + anUpperNumber ) ) / 2.
 
 	( middle - anAngleNumber ) abs > ( middle + anAngleNumber ) abs
 		ifTrue:

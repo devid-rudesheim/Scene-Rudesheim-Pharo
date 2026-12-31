@@ -54,7 +54,7 @@ SourceBoneSceneRudesheim >> parent: anInteger [
 
 { #category : 'defaults' }
 SourceBoneSceneRudesheim >> defaultRest [
-	^ AffineSceneRudesheim identity.
+	^ Rudesheim Scene Affine identity.
 ]
 
 { #category : 'accessing' }

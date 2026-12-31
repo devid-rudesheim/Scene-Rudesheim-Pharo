@@ -13,12 +13,18 @@ Class {
 VmdSceneRudesheimTest >> boneNamed: aString
 parent: aParentInteger
 at: anArray [
-	^ RigBoneSceneVmdRudesheim new
+	|
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+
+	^ sceneNamespace Vmd RigBone new
 		name:	aString;
 		parent:	aParentInteger;
 		rest:
 		(
-			AffineSceneRudesheim
+			sceneNamespace Affine
 				rows:
 				{
 					1.
@@ -43,7 +49,12 @@ VmdSceneRudesheimTest >> legBones [
 	"hip, knee, ankle straight down, and the goal of the ankle. The knee is a hinge that bends one way."
 	|
 		goal
+		linkVmdClass
+		vmdClass
 	|
+
+	vmdClass := Rudesheim Scene Vmd.
+	linkVmdClass := vmdClass Link.
 
 	goal :=
 		self
@@ -55,13 +66,13 @@ VmdSceneRudesheimTest >> legBones [
 		level:	1;
 		inverseKinematics:
 		{
-			InverseKinematicsSceneVmdRudesheim new
+			vmdClass InverseKinematics new
 				target:	2;
 				loopCount:	40;
 				unitAngle:	1;
 				links:
 				{
-					LinkSceneVmdRudesheim new
+					linkVmdClass new
 						bone:	1;
 						lower:
 						{
@@ -76,7 +87,7 @@ VmdSceneRudesheimTest >> legBones [
 							0
 						};
 						yourself.
-					LinkSceneVmdRudesheim new
+					linkVmdClass new
 						bone:	0;
 						yourself
 				};
@@ -116,10 +127,16 @@ within: aToleranceNumber [
 
 { #category : 'tests' }
 VmdSceneRudesheimTest >> testShiftJisEncodesNames [
+	|
+		shiftJisVmdClass
+	|
+
+	shiftJisVmdClass := Rudesheim Scene Vmd ShiftJis.
+
 	self
 		assert:
 		(
-			ShiftJisSceneVmdRudesheim
+			shiftJisVmdClass
 				encode:	'センター'
 		)
 		equals:	#[131 90 131 147 131 94 129 91].
@@ -127,7 +144,7 @@ VmdSceneRudesheimTest >> testShiftJisEncodesNames [
 	self
 		assert:
 		(
-			ShiftJisSceneVmdRudesheim
+			shiftJisVmdClass
 				encode:	'ab'
 		)
 		equals:	#[97 98].
@@ -141,7 +158,7 @@ VmdSceneRudesheimTest >> testInverseKinematicsBendsTheKneeToTheGoal [
 	|
 
 	pose :=
-		PoseSceneVmdRudesheim
+		Rudesheim Scene Vmd Pose
 			on:	self legBones.
 
 	pose translations
@@ -182,7 +199,7 @@ VmdSceneRudesheimTest >> testDisabledInverseKinematicsLeavesTheLeg [
 	|
 
 	pose :=
-		PoseSceneVmdRudesheim
+		Rudesheim Scene Vmd Pose
 			on:	self legBones.
 
 	pose translations
@@ -208,7 +225,12 @@ VmdSceneRudesheimTest >> testAppendTurnsByARatioOfTheSource [
 		bones
 		pose
 		half
+		quaternionClass
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
+	quaternionClass := sceneNamespace Quaternion.
 
 	bones :=
 	{
@@ -230,14 +252,14 @@ VmdSceneRudesheimTest >> testAppendTurnsByARatioOfTheSource [
 	}.
 
 	pose :=
-		PoseSceneVmdRudesheim
+		sceneNamespace Vmd Pose
 			on:	bones.
 
 	pose rotations
 		at:	1
 		put:
 		(
-			QuaternionSceneRudesheim
+			quaternionClass
 				axis:	#( 0 0 1 )
 				angle:	1
 		).
@@ -249,7 +271,7 @@ VmdSceneRudesheimTest >> testAppendTurnsByARatioOfTheSource [
 	pose solve.
 
 	half :=
-		QuaternionSceneRudesheim
+		quaternionClass
 			axis:	#( 0 0 1 )
 			angle:	0.5.
 
@@ -284,7 +306,7 @@ length: aLengthInteger [
 			new:	aLengthInteger.
 
 	(
-		ShiftJisSceneVmdRudesheim
+		Rudesheim Scene Vmd ShiftJis
 			encode:	aString
 	)
 		doWithIndex:
@@ -332,7 +354,11 @@ VmdSceneRudesheimTest >> curveBytes [
 				doWithIndex:
 				[ :value :index |
 					bytes
-						at:	each + ( ( index - 1 ) * 4 )
+						at:
+							each +
+							(
+								( ( index - 1 ) ) * 4
+							)
 						put:	value.
 				].
 		].
@@ -343,6 +369,16 @@ VmdSceneRudesheimTest >> curveBytes [
 { #category : 'fixtures' }
 VmdSceneRudesheimTest >> vmdBytes [
 	"the bone センター moves from 0 to 0 4 0 and turns a quarter about y over 30 frames; the morph あ goes from 0 to 1"
+	|
+		bytesClass
+		quaternionClass
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+	quaternionClass := sceneNamespace Quaternion.
+
 	^ ByteArray
 		streamContents:
 		[ :stream |
@@ -377,14 +413,14 @@ VmdSceneRudesheimTest >> vmdBytes [
 				{
 					30.
 					#( 0 4 0 ).
-					QuaternionSceneRudesheim
+					quaternionClass
 						axis:	#( 0 1 0 )
 						angle:	Float pi / 2
 				}.
 				{
 					0.
 					#( 0 0 0 ).
-					QuaternionSceneRudesheim new
+					quaternionClass new
 				}
 			}
 				do:
@@ -403,12 +439,12 @@ VmdSceneRudesheimTest >> vmdBytes [
 						);
 						nextPutAll:
 						(
-							BytesSceneRudesheim
+							bytesClass
 								bytesOfFloats:	key second
 						);
 						nextPutAll:
 						(
-							BytesSceneRudesheim
+							bytesClass
 								bytesOfFloats:	key third asArray
 						);
 						nextPutAll:	self curveBytes.
@@ -438,7 +474,7 @@ VmdSceneRudesheimTest >> vmdBytes [
 						);
 						nextPutAll:
 						(
-							BytesSceneRudesheim
+							bytesClass
 								bytesOfFloats:
 								{
 									key second
@@ -456,10 +492,15 @@ VmdSceneRudesheimTest >> testVmdMotionIsBakedOntoTheRig [
 		motion
 		track
 		skeleton
+		sceneNamespace
+		vmdClass
 	|
 
+	sceneNamespace := Rudesheim Scene.
+	vmdClass := sceneNamespace Vmd.
+
 	rig :=
-		RigSceneVmdRudesheim new
+		vmdClass Rig new
 			bones:
 			{
 				self
@@ -470,11 +511,11 @@ VmdSceneRudesheimTest >> testVmdMotionIsBakedOntoTheRig [
 			morphNames:	#( 'あ' );
 			convention:
 			(
-				ConventionSceneRudesheim new
+				sceneNamespace Convention new
 					unit:	0.5;
 					basis:
 					(
-						AffineSceneRudesheim
+						sceneNamespace Affine
 							scaleX:	1
 							y:	1
 							z:	-1
@@ -484,10 +525,10 @@ VmdSceneRudesheimTest >> testVmdMotionIsBakedOntoTheRig [
 			yourself.
 
 	source :=
-		SourceMotionSceneVmdRudesheim
+		vmdClass SourceMotion
 			on:
 			(
-				DocumentSceneVmdRudesheim
+				vmdClass Document
 					on:	self vmdBytes
 			)
 			rig:	rig.
@@ -499,7 +540,7 @@ VmdSceneRudesheimTest >> testVmdMotionIsBakedOntoTheRig [
 		equals:	1.
 
 	motion :=
-		MotionConverterSceneRudesheim
+		sceneNamespace MotionConverter
 			convert:	source.
 
 	self
@@ -526,7 +567,7 @@ VmdSceneRudesheimTest >> testVmdMotionIsBakedOntoTheRig [
 		) asArray
 		near:
 		(
-			QuaternionSceneRudesheim
+			sceneNamespace Quaternion
 				axis:	#( 0 1 0 )
 				angle:	Float pi / -2
 		) asArray
@@ -549,10 +590,13 @@ VmdSceneRudesheimTest >> testVmdMotionIsBakedOntoTheRig [
 VmdSceneRudesheimTest >> testVmdThatNamesNothingOfTheModelIsRejected [
 	|
 		rig
+		vmdClass
 	|
 
+	vmdClass := Rudesheim Scene Vmd.
+
 	rig :=
-		RigSceneVmdRudesheim new
+		vmdClass Rig new
 			bones:
 			{
 				self
@@ -566,10 +610,10 @@ VmdSceneRudesheimTest >> testVmdThatNamesNothingOfTheModelIsRejected [
 		should:
 		[
 			(
-				SourceMotionSceneVmdRudesheim
+				vmdClass SourceMotion
 					on:
 					(
-						DocumentSceneVmdRudesheim
+						vmdClass Document
 							on:	self vmdBytes
 					)
 					rig:	rig

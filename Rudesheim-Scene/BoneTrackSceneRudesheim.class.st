@@ -85,7 +85,7 @@ index: anIndexInteger [
 BoneTrackSceneRudesheim class >> values: aByteArray
 width: aWidthInteger
 index: anIndexInteger [
-	^ BytesSceneRudesheim
+	^ Rudesheim Scene Bytes
 		floats:	aByteArray
 		at:
 		(
@@ -101,9 +101,11 @@ BoneTrackSceneRudesheim >> rotationAt: aPositionNumber [
 		index
 		from
 		to
+		quaternionClass
 	|
 
 	"the stored keys are unit quaternions, and the interpolation normalizes its result"
+	quaternionClass := Rudesheim Scene Quaternion.
 	index := aPositionNumber floor.
 
 	from :=
@@ -120,7 +122,7 @@ BoneTrackSceneRudesheim >> rotationAt: aPositionNumber [
 
 	^
 	(
-		QuaternionSceneRudesheim
+		quaternionClass
 			x:	from first
 			y:	from second
 			z:	from third
@@ -128,7 +130,7 @@ BoneTrackSceneRudesheim >> rotationAt: aPositionNumber [
 	)
 		interpolatedTo:
 		(
-			QuaternionSceneRudesheim
+			quaternionClass
 				x:	to first
 				y:	to second
 				z:	to third

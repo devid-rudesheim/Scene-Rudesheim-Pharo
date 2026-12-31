@@ -151,7 +151,7 @@ EncodedTextureSceneRudesheim >> decodedTexture [
 			offset := offset + 4.
 		].
 
-	^ TextureSceneRudesheim new
+	^ Rudesheim Scene Texture new
 		extent:	form extent;
 		pixels:	pixels;
 		isClamped:	self isClamped;

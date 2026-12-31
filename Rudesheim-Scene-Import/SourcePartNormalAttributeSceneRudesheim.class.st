@@ -21,7 +21,7 @@ to: aSourcePartSceneRudesheim [
 { #category : 'converting' }
 SourcePartNormalAttributeSceneRudesheim class >> convertedBy: aGeometryConverterSceneRudesheim [
 	^ aGeometryConverterSceneRudesheim
-		vectorsOf:	NormalAttributeSceneRudesheim
+		vectorsOf:	Rudesheim Scene Attribute Normal
 		with:
 		[ :transform :each |
 			transform

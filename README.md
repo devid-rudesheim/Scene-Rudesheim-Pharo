@@ -38,12 +38,12 @@ A manifest (STON) lists the sources. Paths are relative to the manifest.
 ```
 
 ```smalltalk
-(BuilderSceneRudesheim onManifest: aFolder / 'manifest.ston') buildInto: aFolder / 'assets.soil'.
-(StoreSceneRudesheim onPath: aFolder / 'assets.soil') readDo:
+(Rudesheim Scene Builder onManifest: aFolder / 'manifest.ston') buildInto: aFolder / 'assets.soil'.
+(Rudesheim Scene Store onPath: aFolder / 'assets.soil') readDo:
 [ :catalog |
 	| model |
 	model := catalog graphicsModelNamed: 'CesiumMan'.
-	(PoseSceneRudesheim skeleton: model skeleton motion: (catalog motionNamed: 'CesiumMan walk')) paletteAt: 0.5.
+	(Rudesheim Scene Pose skeleton: model skeleton motion: (catalog motionNamed: 'CesiumMan walk')) paletteAt: 0.5.
 ].
 ```
 

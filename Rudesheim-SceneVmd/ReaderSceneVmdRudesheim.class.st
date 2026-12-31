@@ -43,7 +43,7 @@ ReaderSceneVmdRudesheim >> rigFor: aSourceManifestMotionEntrySceneRudesheim [
 
 	^
 	(
-		ReaderSceneRudesheim
+		Rudesheim Scene Reader
 			for:	file
 	)
 		readRig:	file.
@@ -55,10 +55,13 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 	|
 		document
 		motion
+		vmdClass
 	|
 
+	vmdClass := Rudesheim Scene Vmd.
+
 	document :=
-		DocumentSceneVmdRudesheim
+		vmdClass Document
 			on:
 			(
 				aSourceFileReference
@@ -69,7 +72,7 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 			).
 
 	motion :=
-		SourceMotionSceneVmdRudesheim
+		vmdClass SourceMotion
 			on:	document
 			rig:
 			(

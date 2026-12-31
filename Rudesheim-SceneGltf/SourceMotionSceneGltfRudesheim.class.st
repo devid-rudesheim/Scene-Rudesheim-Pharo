@@ -114,8 +114,10 @@ SourceMotionSceneGltfRudesheim >> checkMovesOnlySkeleton [
 	|
 		moving
 		pending
+		weightsPathGltfClass
 	|
 
+	weightsPathGltfClass := Rudesheim Scene Gltf WeightsPath.
 	moving := Set new.
 
 	pending :=
@@ -164,7 +166,7 @@ SourceMotionSceneGltfRudesheim >> checkMovesOnlySkeleton [
 	self channels
 		do:
 		[ :each |
-			each path = WeightsPathSceneGltfRudesheim
+			each path = weightsPathGltfClass
 				ifFalse:
 				[
 					(
@@ -216,15 +218,17 @@ SourceMotionSceneGltfRudesheim >> boneTransformsAt: aSecondsNumber [
 SourceMotionSceneGltfRudesheim >> morphWeightsAt: aSecondsNumber [
 	|
 		weights
+		weightsPathGltfClass
 	|
 
+	weightsPathGltfClass := Rudesheim Scene Gltf WeightsPath.
 	weights := Dictionary new.
 
 	(
 		self channels
 			select:
 			[ :each |
-				each path = WeightsPathSceneGltfRudesheim.
+				each path = weightsPathGltfClass.
 			]
 	)
 		do:

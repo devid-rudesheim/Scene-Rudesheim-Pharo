@@ -65,7 +65,8 @@ KeysSceneVmdRudesheim >> indexAt: aFrameNumber [
 	]
 		whileTrue:
 		[
-			middle := ( low + high + 1 ) // 2.
+			middle :=
+			( ( low + high + 1 ) ) // 2.
 
 			(
 				self keys

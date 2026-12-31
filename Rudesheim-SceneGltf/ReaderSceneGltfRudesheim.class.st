@@ -97,13 +97,25 @@ ReaderSceneGltfRudesheim >> localOf: aDictionary [
 
 { #category : 'converting' }
 ReaderSceneGltfRudesheim class >> localOf: aDictionary [
+	|
+		affineClass
+		gltfClass
+		scalePathGltfClass
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+	affineClass := sceneNamespace Affine.
+	gltfClass := sceneNamespace Gltf.
+	scalePathGltfClass := gltfClass ScalePath.
+
 	(
 		aDictionary
 			includesKey:	'matrix'
 	)
 		ifTrue:
 		[
-			^ AffineSceneRudesheim
+			^ affineClass
 				columnMajor4x4:
 				(
 					aDictionary
@@ -114,35 +126,35 @@ ReaderSceneGltfRudesheim class >> localOf: aDictionary [
 	^
 	(
 		(
-			QuaternionSceneRudesheim
+			sceneNamespace Quaternion
 				normalized:
 				(
-					RotationPathSceneGltfRudesheim
+					gltfClass RotationPath
 						valueOf:	aDictionary
 				)
 		)
 			asAffineWithTranslation:
 			(
-				TranslationPathSceneGltfRudesheim
+				gltfClass TranslationPath
 					valueOf:	aDictionary
 			)
 	)
 		composedWith:
 		(
-			AffineSceneRudesheim
+			affineClass
 				scaleX:
 				(
-					ScalePathSceneGltfRudesheim
+					scalePathGltfClass
 						valueOf:	aDictionary
 				) first
 				y:
 				(
-					ScalePathSceneGltfRudesheim
+					scalePathGltfClass
 						valueOf:	aDictionary
 				) second
 				z:
 				(
-					ScalePathSceneGltfRudesheim
+					scalePathGltfClass
 						valueOf:	aDictionary
 				) third
 		).
@@ -211,8 +223,10 @@ ReaderSceneGltfRudesheim >> globalsOfNodes: aNodeArray [
 	|
 		globals
 		scene
+		affineClass
 	|
 
+	affineClass := Rudesheim Scene Affine.
 	globals := Dictionary new.
 
 	scene :=
@@ -239,7 +253,7 @@ ReaderSceneGltfRudesheim >> globalsOfNodes: aNodeArray [
 			self
 				collect:	each
 				of:	aNodeArray
-				under:	AffineSceneRudesheim identity
+				under:	affineClass identity
 				into:	globals.
 		].
 
@@ -265,7 +279,10 @@ ReaderSceneGltfRudesheim >> skin [
 ReaderSceneGltfRudesheim >> inverseBinds [
 	|
 		values
+		affineClass
 	|
+
+	affineClass := Rudesheim Scene Affine.
 
 	(
 		self skin
@@ -280,7 +297,7 @@ ReaderSceneGltfRudesheim >> inverseBinds [
 			)
 				collect:
 				[ :each |
-					AffineSceneRudesheim identity.
+					affineClass identity.
 				].
 		].
 
@@ -299,7 +316,7 @@ ReaderSceneGltfRudesheim >> inverseBinds [
 	) asArray
 		collect:
 		[ :each |
-			AffineSceneRudesheim
+			affineClass
 				columnMajor4x4:
 				(
 					values
@@ -384,7 +401,10 @@ ReaderSceneGltfRudesheim >> jointParentOf: anInteger [
 ReaderSceneGltfRudesheim >> bones [
 	|
 		inverses
+		sourceBoneClass
 	|
+
+	sourceBoneClass := Rudesheim Scene SourceBone.
 
 	(
 		self document
@@ -415,7 +435,7 @@ ReaderSceneGltfRudesheim >> bones [
 	)
 		collectWithIndex:
 		[ :node :index |
-			SourceBoneSceneRudesheim new
+			sourceBoneClass new
 				name:
 				(
 					(
@@ -519,7 +539,7 @@ ReaderSceneGltfRudesheim >> texture: anInteger [
 						) + 1.
 				].
 
-			EncodedTextureSceneRudesheim new
+			Rudesheim Scene EncodedTexture new
 				bytes:
 				(
 					self
@@ -591,7 +611,7 @@ size: aSizeInteger [
 			].
 
 	material :=
-		MaterialSceneRudesheim new
+		Rudesheim Scene Material new
 			name:
 			(
 				definition
@@ -654,7 +674,10 @@ node: aNodeInteger [
 		part
 		attributes
 		indices
+		sceneNamespace
 	|
+
+	sceneNamespace := Rudesheim Scene.
 
 	4 =
 	(
@@ -671,7 +694,7 @@ node: aNodeInteger [
 				signal:	'only triangle lists are supported'.
 		].
 
-	part := SourcePartSceneRudesheim new.
+	part := sceneNamespace SourcePart new.
 
 	part
 		placement:
@@ -738,7 +761,7 @@ node: aNodeInteger [
 	^ part
 		indices:
 		(
-			BytesSceneRudesheim
+			sceneNamespace Bytes
 				bytesOfIntegers:	indices
 		);
 		materials:
@@ -827,7 +850,7 @@ entry: aSourceManifestEntrySceneRudesheim [
 	self
 		open:	aSourceFileReference.
 
-	^ SourceModelSceneRudesheim new
+	^ Rudesheim Scene SourceModel new
 		convention:	self convention;
 		parts:	self parts;
 		bones:	self bones;
@@ -888,7 +911,7 @@ ReaderSceneGltfRudesheim >> open: aSourceFileReference [
 	self
 		document:
 		(
-			DocumentSceneGltfRudesheim
+			Rudesheim Scene Gltf Document
 				onFile:	aSourceFileReference
 		).
 
@@ -915,7 +938,7 @@ ReaderSceneGltfRudesheim >> convention [
 
 { #category : 'reading' }
 ReaderSceneGltfRudesheim class >> convention [
-	^ ConventionSceneRudesheim new
+	^ Rudesheim Scene Convention new
 		isColorLinear:	true;
 		yourself.
 ]
@@ -926,7 +949,10 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 	|
 		animations
 		index
+		gltfClass
 	|
+
+	gltfClass := Rudesheim Scene Gltf.
 
 	self
 		open:	aSourceFileReference.
@@ -946,13 +972,13 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 
 	^
 	(
-		SourceMotionSceneGltfRudesheim new
+		gltfClass SourceMotion new
 			convention:	self convention;
 			bones:	self bones;
 			reader:	self;
 			channels:
 			(
-				ChannelSceneGltfRudesheim
+				gltfClass Channel
 					allOf:
 					(
 						animations
@@ -991,6 +1017,16 @@ ReaderSceneGltfRudesheim >> normalDeltasOf: aTargetDictionary [
 { #category : 'converting' }
 ReaderSceneGltfRudesheim >> morphsOf: aPrimitiveDictionary
 names: aNameArray [
+	|
+		bytesClass
+		morphClass
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+	bytesClass := sceneNamespace Bytes.
+	morphClass := sceneNamespace Morph.
+
 	^
 	(
 		aPrimitiveDictionary
@@ -1011,7 +1047,7 @@ names: aNameArray [
 					read:	target
 					in:	self document.
 
-			MorphSceneRudesheim new
+			morphClass new
 				name:
 				(
 					aNameArray
@@ -1019,7 +1055,7 @@ names: aNameArray [
 				);
 				vertexIndices:
 				(
-					BytesSceneRudesheim
+					bytesClass
 						bytesOfIntegers:
 						(
 							0
