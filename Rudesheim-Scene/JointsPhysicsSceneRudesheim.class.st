@@ -37,11 +37,6 @@ JointsPhysicsSceneRudesheim >> names [
 		].
 ]
 
-{ #category : 'accessing' }
-JointsPhysicsSceneRudesheim >> names: anArray [
-	names := anArray.
-]
-
 { #category : 'defaults' }
 JointsPhysicsSceneRudesheim >> defaultTypes [
 	^ ByteArray new.
@@ -54,11 +49,6 @@ JointsPhysicsSceneRudesheim >> types [
 		[
 			types := self defaultTypes.
 		].
-]
-
-{ #category : 'accessing' }
-JointsPhysicsSceneRudesheim >> types: aByteArray [
-	types := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -75,11 +65,6 @@ JointsPhysicsSceneRudesheim >> bodiesA [
 		].
 ]
 
-{ #category : 'accessing' }
-JointsPhysicsSceneRudesheim >> bodiesA: aByteArray [
-	bodiesA := aByteArray.
-]
-
 { #category : 'defaults' }
 JointsPhysicsSceneRudesheim >> defaultBodiesB [
 	^ ByteArray new.
@@ -92,11 +77,6 @@ JointsPhysicsSceneRudesheim >> bodiesB [
 		[
 			bodiesB := self defaultBodiesB.
 		].
-]
-
-{ #category : 'accessing' }
-JointsPhysicsSceneRudesheim >> bodiesB: aByteArray [
-	bodiesB := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -113,11 +93,6 @@ JointsPhysicsSceneRudesheim >> positions [
 		].
 ]
 
-{ #category : 'accessing' }
-JointsPhysicsSceneRudesheim >> positions: aByteArray [
-	positions := aByteArray.
-]
-
 { #category : 'defaults' }
 JointsPhysicsSceneRudesheim >> defaultRotations [
 	^ ByteArray new.
@@ -130,11 +105,6 @@ JointsPhysicsSceneRudesheim >> rotations [
 		[
 			rotations := self defaultRotations.
 		].
-]
-
-{ #category : 'accessing' }
-JointsPhysicsSceneRudesheim >> rotations: aByteArray [
-	rotations := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -227,11 +197,6 @@ JointsPhysicsSceneRudesheim >> translationSprings [
 		].
 ]
 
-{ #category : 'accessing' }
-JointsPhysicsSceneRudesheim >> translationSprings: aByteArray [
-	translationSprings := aByteArray.
-]
-
 { #category : 'defaults' }
 JointsPhysicsSceneRudesheim >> defaultRotationSprings [
 	^ ByteArray new.
@@ -246,79 +211,60 @@ JointsPhysicsSceneRudesheim >> rotationSprings [
 		].
 ]
 
-{ #category : 'accessing' }
-JointsPhysicsSceneRudesheim >> rotationSprings: aByteArray [
-	rotationSprings := aByteArray.
-]
-
 { #category : 'instance creation' }
 JointsPhysicsSceneRudesheim class >> count: aCountInteger [
 	^ self new
-		allocate:	aCountInteger;
+		setCount:	aCountInteger;
 		yourself.
 ]
 
 { #category : 'initialization' }
-JointsPhysicsSceneRudesheim >> allocate: aCountInteger [
-	self
-		names:
-		(
-			Array
-				new:	aCountInteger
-		);
-		types:
-		(
-			ByteArray
-				new:	aCountInteger
-		);
-		bodiesA:
-		(
-			ByteArray
-				new:	aCountInteger * 4
-		);
-		bodiesB:
-		(
-			ByteArray
-				new:	aCountInteger * 4
-		);
-		positions:
-		(
-			ByteArray
-				new:	aCountInteger * 12
-		);
-		rotations:
-		(
-			ByteArray
-				new:	aCountInteger * 16
-		);
-		translationLower:
-		(
-			ByteArray
-				new:	aCountInteger * 12
-		);
-		translationUpper:
-		(
-			ByteArray
-				new:	aCountInteger * 12
-		);
-		rotationLower:
-		(
-			ByteArray
-				new:	aCountInteger * 12
-		);
-		rotationUpper:
-		(
-			ByteArray
-				new:	aCountInteger * 12
-		);
-		translationSprings:
-		(
-			ByteArray
-				new:	aCountInteger * 12
-		);
-		rotationSprings:
-		(
-			ByteArray
-				new:	aCountInteger * 12
-		).
+JointsPhysicsSceneRudesheim >> setCount: aCountInteger [
+	names :=
+		Array
+			new:	aCountInteger.
+
+	types :=
+		ByteArray
+			new:	aCountInteger.
+
+	bodiesA :=
+		ByteArray
+			new:	aCountInteger * 4.
+
+	bodiesB :=
+		ByteArray
+			new:	aCountInteger * 4.
+
+	positions :=
+		ByteArray
+			new:	aCountInteger * 12.
+
+	rotations :=
+		ByteArray
+			new:	aCountInteger * 16.
+
+	translationLower :=
+		ByteArray
+			new:	aCountInteger * 12.
+
+	translationUpper :=
+		ByteArray
+			new:	aCountInteger * 12.
+
+	rotationLower :=
+		ByteArray
+			new:	aCountInteger * 12.
+
+	rotationUpper :=
+		ByteArray
+			new:	aCountInteger * 12.
+
+	translationSprings :=
+		ByteArray
+			new:	aCountInteger * 12.
+
+	rotationSprings :=
+		ByteArray
+			new:	aCountInteger * 12.
 ]

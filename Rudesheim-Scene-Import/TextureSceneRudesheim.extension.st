@@ -3,12 +3,12 @@ Extension { #name : 'TextureSceneRudesheim' }
 { #category : '*Rudesheim-Scene-Import' }
 TextureSceneRudesheim class >> fromEncodedTexture: anEncodedTextureSceneRudesheim [
 	^ self new
-		initializeFromEncodedTexture:	anEncodedTextureSceneRudesheim;
+		setFromEncodedTexture:	anEncodedTextureSceneRudesheim;
 		yourself.
 ]
 
 { #category : '*Rudesheim-Scene-Import' }
-TextureSceneRudesheim >> initializeFromEncodedTexture: anEncodedTextureSceneRudesheim [
+TextureSceneRudesheim >> setFromEncodedTexture: anEncodedTextureSceneRudesheim [
 	|
 		form
 	|
@@ -20,13 +20,12 @@ TextureSceneRudesheim >> initializeFromEncodedTexture: anEncodedTextureSceneRude
 	)
 		asFormOfDepth:	32.
 
-	self
-		extent:	form extent;
-		pixels:
-		(
-			anEncodedTextureSceneRudesheim
-				rgbaOf:	form
-		);
-		isClamped:	anEncodedTextureSceneRudesheim isClamped;
-		isMipmapped:	anEncodedTextureSceneRudesheim isMipmapped.
+	extent := form extent.
+
+	pixels :=
+		anEncodedTextureSceneRudesheim
+			rgbaOf:	form.
+
+	isClamped := anEncodedTextureSceneRudesheim isClamped.
+	isMipmapped := anEncodedTextureSceneRudesheim isMipmapped.
 ]

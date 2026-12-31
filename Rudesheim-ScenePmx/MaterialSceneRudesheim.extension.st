@@ -4,51 +4,46 @@ Extension { #name : 'MaterialSceneRudesheim' }
 MaterialSceneRudesheim class >> fromPmxMaterial: aMikuSurfMaterial
 textures: aTextureArray [
 	^ self new
-		initializeFromPmxMaterial:	aMikuSurfMaterial
+		setFromPmxMaterial:	aMikuSurfMaterial
 		textures:	aTextureArray;
 		yourself.
 ]
 
 { #category : '*Rudesheim-ScenePmx' }
-MaterialSceneRudesheim >> initializeFromPmxMaterial: aMikuSurfMaterial
+MaterialSceneRudesheim >> setFromPmxMaterial: aMikuSurfMaterial
 textures: aTextureArray [
-	self
-		name:	aMikuSurfMaterial name;
-		indexStart:	aMikuSurfMaterial indexStart;
-		indexCount:	aMikuSurfMaterial indexCount;
-		diffuse:	aMikuSurfMaterial diffuse asArray;
-		ambient:	aMikuSurfMaterial ambient asArray;
-		edgeColor:	aMikuSurfMaterial edgeColor asArray;
-		edgeWidth:	aMikuSurfMaterial edgeSize * 0.025;
-		isEdged:
-		(
-			aMikuSurfMaterial flags
-				anyMask:	16
-		);
-		isDoubleSided:
-		(
-			aMikuSurfMaterial flags
-				anyMask:	1
-		);
-		baseTextures:
-		(
-			self
-				pmxTexturesAt:	aMikuSurfMaterial textureIndex
-				in:	aTextureArray
-		);
-		sphereTextures:
-		(
-			self
-				pmxTexturesAt:	aMikuSurfMaterial sphereIndex
-				in:	aTextureArray
-		);
-		toonTextures:
-		(
-			self
-				pmxTexturesAt:	aMikuSurfMaterial toonIndex
-				in:	aTextureArray
-		);
-		sphereMode:	aMikuSurfMaterial sphereMode.
+	name := aMikuSurfMaterial name.
+	indexStart := aMikuSurfMaterial indexStart.
+	indexCount := aMikuSurfMaterial indexCount.
+	diffuse := aMikuSurfMaterial diffuse asArray.
+	ambient := aMikuSurfMaterial ambient asArray.
+	edgeColor := aMikuSurfMaterial edgeColor asArray.
+	edgeWidth := aMikuSurfMaterial edgeSize * 0.025.
+
+	isEdged :=
+		aMikuSurfMaterial flags
+			anyMask:	16.
+
+	isDoubleSided :=
+		aMikuSurfMaterial flags
+			anyMask:	1.
+
+	baseTextures :=
+		self
+			pmxTexturesAt:	aMikuSurfMaterial textureIndex
+			in:	aTextureArray.
+
+	sphereTextures :=
+		self
+			pmxTexturesAt:	aMikuSurfMaterial sphereIndex
+			in:	aTextureArray.
+
+	toonTextures :=
+		self
+			pmxTexturesAt:	aMikuSurfMaterial toonIndex
+			in:	aTextureArray.
+
+	sphereMode := aMikuSurfMaterial sphereMode.
 ]
 
 { #category : '*Rudesheim-ScenePmx' }

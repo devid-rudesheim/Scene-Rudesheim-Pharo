@@ -3,14 +3,13 @@ Extension { #name : 'SourceModelSceneRudesheim' }
 { #category : '*Rudesheim-SceneGltf' }
 SourceModelSceneRudesheim class >> fromGltfReader: aReaderSceneGltfRudesheim [
 	^ self new
-		initializeFromGltfReader:	aReaderSceneGltfRudesheim;
+		setFromGltfReader:	aReaderSceneGltfRudesheim;
 		yourself.
 ]
 
 { #category : '*Rudesheim-SceneGltf' }
-SourceModelSceneRudesheim >> initializeFromGltfReader: aReaderSceneGltfRudesheim [
-	self
-		convention:	aReaderSceneGltfRudesheim convention;
-		parts:	aReaderSceneGltfRudesheim parts;
-		bones:	aReaderSceneGltfRudesheim bones.
+SourceModelSceneRudesheim >> setFromGltfReader: aReaderSceneGltfRudesheim [
+	convention := aReaderSceneGltfRudesheim convention.
+	parts := aReaderSceneGltfRudesheim parts.
+	bones := aReaderSceneGltfRudesheim bones.
 ]

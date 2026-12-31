@@ -73,7 +73,7 @@ BuilderSceneRudesheim >> graphicsModelFor: aManifestEntrySceneRudesheim [
 		entry:	aManifestEntrySceneRudesheim.
 
 	sourceModel
-		describeBy:	aManifestEntrySceneRudesheim
+		setDescriptionBy:	aManifestEntrySceneRudesheim
 		file:	file.
 
 	graphicsModel :=
@@ -162,7 +162,7 @@ BuilderSceneRudesheim >> motionFor: aManifestMotionEntrySceneRudesheim [
 		entry:	aManifestMotionEntrySceneRudesheim.
 
 	sourceMotion
-		describeBy:	aManifestMotionEntrySceneRudesheim
+		setDescriptionBy:	aManifestMotionEntrySceneRudesheim
 		file:	file.
 
 	^ sceneNamespace MotionConverter

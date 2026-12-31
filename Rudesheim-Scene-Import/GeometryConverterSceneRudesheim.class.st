@@ -381,7 +381,7 @@ GeometryConverterSceneRudesheim class >> texturesOf: anArray [
 GeometryConverterSceneRudesheim >> materialOf: aSourceMaterialSceneRudesheim
 from: aFirstIndexInteger [
 	^ aSourceMaterialSceneRudesheim copy
-		convertBy:	self
+		setConvertedBy:	self
 		from:	aFirstIndexInteger;
 		yourself.
 ]

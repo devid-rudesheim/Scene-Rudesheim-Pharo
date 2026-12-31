@@ -5,14 +5,14 @@ MaterialSceneRudesheim class >> fromGltfReader: aReaderSceneGltfRudesheim
 definition: aDefinitionDictionary
 indexCount: aSizeInteger [
 	^ self new
-		initializeFromGltfReader:	aReaderSceneGltfRudesheim
+		setFromGltfReader:	aReaderSceneGltfRudesheim
 		definition:	aDefinitionDictionary
 		indexCount:	aSizeInteger;
 		yourself.
 ]
 
 { #category : '*Rudesheim-SceneGltf' }
-MaterialSceneRudesheim >> initializeFromGltfReader: aReaderSceneGltfRudesheim
+MaterialSceneRudesheim >> setFromGltfReader: aReaderSceneGltfRudesheim
 definition: aDefinitionDictionary
 indexCount: aSizeInteger [
 	|
@@ -27,35 +27,31 @@ indexCount: aSizeInteger [
 				Dictionary new.
 			].
 
-	self
-		name:
-		(
-			aDefinitionDictionary
-				at:	'name'
-				ifAbsent:
-				[
-					''.
-				]
-		);
-		indexCount:	aSizeInteger;
-		diffuse:
-		(
-			physical
-				at:	'baseColorFactor'
-				ifAbsent:
-				[
-					#( 1 1 1 1 ).
-				]
-		);
-		isDoubleSided:
-		(
-			aDefinitionDictionary
-				at:	'doubleSided'
-				ifAbsent:
-				[
-					false.
-				]
-		).
+	name :=
+		aDefinitionDictionary
+			at:	'name'
+			ifAbsent:
+			[
+				''.
+			].
+
+	indexCount := aSizeInteger.
+
+	diffuse :=
+		physical
+			at:	'baseColorFactor'
+			ifAbsent:
+			[
+				#( 1 1 1 1 ).
+			].
+
+	isDoubleSided :=
+		aDefinitionDictionary
+			at:	'doubleSided'
+			ifAbsent:
+			[
+				false.
+			].
 
 	(
 		physical
@@ -63,18 +59,17 @@ indexCount: aSizeInteger [
 	)
 		ifTrue:
 		[
-			self
-				baseTextures:
-				{
-					aReaderSceneGltfRudesheim
-						texture:
+			baseTextures :=
+			{
+				aReaderSceneGltfRudesheim
+					texture:
+					(
 						(
-							(
-								physical
-									at:	'baseColorTexture'
-							)
-								at:	'index'
+							physical
+								at:	'baseColorTexture'
 						)
-				}.
+							at:	'index'
+					)
+			}.
 		].
 ]

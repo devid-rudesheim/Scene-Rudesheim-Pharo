@@ -28,11 +28,6 @@ SourceMotionSceneGltfRudesheim >> reader [
 		].
 ]
 
-{ #category : 'accessing' }
-SourceMotionSceneGltfRudesheim >> reader: aReaderSceneGltfRudesheim [
-	reader := aReaderSceneGltfRudesheim.
-]
-
 { #category : 'defaults' }
 SourceMotionSceneGltfRudesheim >> defaultChannels [
 	^ #(  ).
@@ -45,11 +40,6 @@ SourceMotionSceneGltfRudesheim >> channels [
 		[
 			channels := self defaultChannels.
 		].
-]
-
-{ #category : 'accessing' }
-SourceMotionSceneGltfRudesheim >> channels: anArray [
-	channels := anArray.
 ]
 
 { #category : 'accessing' }
@@ -298,22 +288,20 @@ SourceMotionSceneGltfRudesheim >> morphWeightsAt: aSecondsNumber [
 SourceMotionSceneGltfRudesheim class >> fromReader: aReaderSceneGltfRudesheim
 animation: anAnimationDictionary [
 	^ self new
-		initializeFromReader:	aReaderSceneGltfRudesheim
+		setFromReader:	aReaderSceneGltfRudesheim
 		animation:	anAnimationDictionary;
 		yourself.
 ]
 
 { #category : 'initialization' }
-SourceMotionSceneGltfRudesheim >> initializeFromReader: aReaderSceneGltfRudesheim
+SourceMotionSceneGltfRudesheim >> setFromReader: aReaderSceneGltfRudesheim
 animation: anAnimationDictionary [
-	self
-		convention:	aReaderSceneGltfRudesheim convention;
-		bones:	aReaderSceneGltfRudesheim bones;
-		reader:	aReaderSceneGltfRudesheim;
-		channels:
-		(
-			Rudesheim Scene Gltf Channel
-				allOf:	anAnimationDictionary
-				in:	aReaderSceneGltfRudesheim document
-		).
+	convention := aReaderSceneGltfRudesheim convention.
+	bones := aReaderSceneGltfRudesheim bones.
+	reader := aReaderSceneGltfRudesheim.
+
+	channels :=
+		Rudesheim Scene Gltf Channel
+			allOf:	anAnimationDictionary
+			in:	aReaderSceneGltfRudesheim document.
 ]

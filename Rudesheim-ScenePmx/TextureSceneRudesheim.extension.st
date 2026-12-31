@@ -3,14 +3,13 @@ Extension { #name : 'TextureSceneRudesheim' }
 { #category : '*Rudesheim-ScenePmx' }
 TextureSceneRudesheim class >> fromPmxTexture: aMikuSurfTexture [
 	^ self new
-		initializeFromPmxTexture:	aMikuSurfTexture;
+		setFromPmxTexture:	aMikuSurfTexture;
 		yourself.
 ]
 
 { #category : '*Rudesheim-ScenePmx' }
-TextureSceneRudesheim >> initializeFromPmxTexture: aMikuSurfTexture [
-	self
-		extent:	aMikuSurfTexture width @ aMikuSurfTexture height;
-		pixels:	aMikuSurfTexture pixels;
-		isClamped:	aMikuSurfTexture width <= 32.
+TextureSceneRudesheim >> setFromPmxTexture: aMikuSurfTexture [
+	extent := aMikuSurfTexture width @ aMikuSurfTexture height.
+	pixels := aMikuSurfTexture pixels.
+	isClamped := aMikuSurfTexture width <= 32.
 ]

@@ -36,11 +36,6 @@ GraphicsModelSceneRudesheim >> name [
 		].
 ]
 
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> name: aString [
-	name := aString.
-]
-
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultSource [
 	^ ''.
@@ -53,11 +48,6 @@ GraphicsModelSceneRudesheim >> source [
 		[
 			source := self defaultSource.
 		].
-]
-
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> source: aString [
-	source := aString.
 ]
 
 { #category : 'defaults' }
@@ -74,11 +64,6 @@ GraphicsModelSceneRudesheim >> license [
 		].
 ]
 
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> license: aString [
-	license := aString.
-]
-
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultContentHash [
 	^ ''.
@@ -91,11 +76,6 @@ GraphicsModelSceneRudesheim >> contentHash [
 		[
 			contentHash := self defaultContentHash.
 		].
-]
-
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> contentHash: aString [
-	contentHash := aString.
 ]
 
 { #category : 'defaults' }
@@ -112,11 +92,6 @@ GraphicsModelSceneRudesheim >> vertices [
 		].
 ]
 
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> vertices: aVerticesSceneRudesheim [
-	vertices := aVerticesSceneRudesheim.
-]
-
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultIndices [
 	^ ByteArray new.
@@ -129,11 +104,6 @@ GraphicsModelSceneRudesheim >> indices [
 		[
 			indices := self defaultIndices.
 		].
-]
-
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> indices: aByteArray [
-	indices := aByteArray.
 ]
 
 { #category : 'defaults' }
@@ -150,11 +120,6 @@ GraphicsModelSceneRudesheim >> materials [
 		].
 ]
 
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> materials: anArray [
-	materials := anArray.
-]
-
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultMorphs [
 	^ Dictionary new.
@@ -167,11 +132,6 @@ GraphicsModelSceneRudesheim >> morphs [
 		[
 			morphs := self defaultMorphs.
 		].
-]
-
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> morphs: aDictionary [
-	morphs := aDictionary.
 ]
 
 { #category : 'defaults' }
@@ -188,11 +148,6 @@ GraphicsModelSceneRudesheim >> skeleton [
 		].
 ]
 
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> skeleton: aSkeletonSceneRudesheim [
-	skeleton := aSkeletonSceneRudesheim.
-]
-
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultBodies [
 	^ Rudesheim Scene BodiesPhysics new.
@@ -207,11 +162,6 @@ GraphicsModelSceneRudesheim >> bodies [
 		].
 ]
 
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> bodies: aBodiesPhysicsSceneRudesheim [
-	bodies := aBodiesPhysicsSceneRudesheim.
-]
-
 { #category : 'defaults' }
 GraphicsModelSceneRudesheim >> defaultJoints [
 	^ Rudesheim Scene JointsPhysics new.
@@ -224,11 +174,6 @@ GraphicsModelSceneRudesheim >> joints [
 		[
 			joints := self defaultJoints.
 		].
-]
-
-{ #category : 'accessing' }
-GraphicsModelSceneRudesheim >> joints: aJointsPhysicsSceneRudesheim [
-	joints := aJointsPhysicsSceneRudesheim.
 ]
 
 { #category : 'accessing' }

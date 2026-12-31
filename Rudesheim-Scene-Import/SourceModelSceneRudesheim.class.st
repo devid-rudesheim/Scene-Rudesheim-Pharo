@@ -53,11 +53,6 @@ SourceModelSceneRudesheim >> source [
 		].
 ]
 
-{ #category : 'accessing' }
-SourceModelSceneRudesheim >> source: aString [
-	source := aString.
-]
-
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultLicense [
 	^ ''.
@@ -72,11 +67,6 @@ SourceModelSceneRudesheim >> license [
 		].
 ]
 
-{ #category : 'accessing' }
-SourceModelSceneRudesheim >> license: aString [
-	license := aString.
-]
-
 { #category : 'defaults' }
 SourceModelSceneRudesheim >> defaultContentHash [
 	^ ''.
@@ -89,11 +79,6 @@ SourceModelSceneRudesheim >> contentHash [
 		[
 			contentHash := self defaultContentHash.
 		].
-]
-
-{ #category : 'accessing' }
-SourceModelSceneRudesheim >> contentHash: aString [
-	contentHash := aString.
 ]
 
 { #category : 'defaults' }

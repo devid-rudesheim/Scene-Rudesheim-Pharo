@@ -1,7 +1,7 @@
 Extension { #name : 'JointsPhysicsSceneRudesheim' }
 
 { #category : '*Rudesheim-Scene-Import' }
-JointsPhysicsSceneRudesheim >> convertBy: aPhysicsConverterSceneRudesheim [
+JointsPhysicsSceneRudesheim >> setConvertedBy: aPhysicsConverterSceneRudesheim [
 	|
 		unit
 		sign
@@ -34,19 +34,16 @@ JointsPhysicsSceneRudesheim >> convertBy: aPhysicsConverterSceneRudesheim [
 				1
 			}.
 
-	self
-		positions:
-		(
-			aPhysicsConverterSceneRudesheim
-				points:	self positions
-		);
-		rotations:
-		(
-			aPhysicsConverterSceneRudesheim
-				rotations:	self rotations
-		);
-		translationLower:	translation first;
-		translationUpper:	translation second;
-		rotationLower:	rotation first;
-		rotationUpper:	rotation second.
+	positions :=
+		aPhysicsConverterSceneRudesheim
+			points:	self positions.
+
+	rotations :=
+		aPhysicsConverterSceneRudesheim
+			rotations:	self rotations.
+
+	translationLower := translation first.
+	translationUpper := translation second.
+	rotationLower := rotation first.
+	rotationUpper := rotation second.
 ]

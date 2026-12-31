@@ -6,7 +6,7 @@ model: aMikuSurfModel
 textures: aTextureArray
 file: aReaderPmxFileScenePmxRudesheim [
 	^ self new
-		initializeFromPmxReader:	aReaderScenePmxRudesheim
+		setFromPmxReader:	aReaderScenePmxRudesheim
 		model:	aMikuSurfModel
 		textures:	aTextureArray
 		file:	aReaderPmxFileScenePmxRudesheim;
@@ -14,22 +14,21 @@ file: aReaderPmxFileScenePmxRudesheim [
 ]
 
 { #category : '*Rudesheim-ScenePmx' }
-SourceModelSceneRudesheim >> initializeFromPmxReader: aReaderScenePmxRudesheim
+SourceModelSceneRudesheim >> setFromPmxReader: aReaderScenePmxRudesheim
 model: aMikuSurfModel
 textures: aTextureArray
 file: aReaderPmxFileScenePmxRudesheim [
-	self
-		convention:	aReaderScenePmxRudesheim convention;
-		parts:
-		{
-			aReaderScenePmxRudesheim
-				partOf:	aMikuSurfModel
-				textures:	aTextureArray
-				reader:	aReaderPmxFileScenePmxRudesheim
-		};
-		bones:
-		(
-			aReaderScenePmxRudesheim
-				bonesOf:	aMikuSurfModel
-		).
+	convention := aReaderScenePmxRudesheim convention.
+
+	parts :=
+	{
+		aReaderScenePmxRudesheim
+			partOf:	aMikuSurfModel
+			textures:	aTextureArray
+			reader:	aReaderPmxFileScenePmxRudesheim
+	}.
+
+	bones :=
+		aReaderScenePmxRudesheim
+			bonesOf:	aMikuSurfModel.
 ]

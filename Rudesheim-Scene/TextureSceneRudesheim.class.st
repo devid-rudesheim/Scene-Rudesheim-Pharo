@@ -68,11 +68,6 @@ TextureSceneRudesheim >> isClamped [
 		].
 ]
 
-{ #category : 'accessing' }
-TextureSceneRudesheim >> isClamped: aBoolean [
-	isClamped := aBoolean.
-]
-
 { #category : 'defaults' }
 TextureSceneRudesheim >> defaultIsMipmapped [
 	^ true.
@@ -85,11 +80,6 @@ TextureSceneRudesheim >> isMipmapped [
 		[
 			isMipmapped := self defaultIsMipmapped.
 		].
-]
-
-{ #category : 'accessing' }
-TextureSceneRudesheim >> isMipmapped: aBoolean [
-	isMipmapped := aBoolean.
 ]
 
 { #category : 'defaults' }

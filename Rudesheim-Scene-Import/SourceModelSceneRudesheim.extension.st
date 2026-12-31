@@ -1,15 +1,13 @@
 Extension { #name : 'SourceModelSceneRudesheim' }
 
 { #category : '*Rudesheim-Scene-Import' }
-SourceModelSceneRudesheim >> describeBy: aManifestEntrySceneRudesheim
+SourceModelSceneRudesheim >> setDescriptionBy: aManifestEntrySceneRudesheim
 file: aFileReference [
-	self
-		name:	aManifestEntrySceneRudesheim name;
-		license:	aManifestEntrySceneRudesheim license;
-		source:	aManifestEntrySceneRudesheim path;
-		contentHash:
-		(
-			Rudesheim Scene Builder
-				contentHashOf:	aFileReference
-		).
+	name := aManifestEntrySceneRudesheim name.
+	license := aManifestEntrySceneRudesheim license.
+	source := aManifestEntrySceneRudesheim path.
+
+	contentHash :=
+		Rudesheim Scene Builder
+			contentHashOf:	aFileReference.
 ]

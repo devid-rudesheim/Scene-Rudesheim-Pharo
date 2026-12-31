@@ -230,13 +230,13 @@ factors: aFactorArray [
 { #category : 'converting' }
 PhysicsConverterSceneRudesheim >> bodies: aBodiesPhysicsSceneRudesheim [
 	^ aBodiesPhysicsSceneRudesheim copy
-		convertBy:	self;
+		setConvertedBy:	self;
 		yourself.
 ]
 
 { #category : 'converting' }
 PhysicsConverterSceneRudesheim >> joints: aJointsPhysicsSceneRudesheim [
 	^ aJointsPhysicsSceneRudesheim copy
-		convertBy:	self;
+		setConvertedBy:	self;
 		yourself.
 ]
