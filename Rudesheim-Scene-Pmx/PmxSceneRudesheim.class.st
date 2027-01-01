@@ -4,15 +4,12 @@ The namespace of the classes for PMX.
 Class {
 	#name : 'PmxSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Pmx-Namespace',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Namespace'
 }
-
-{ #category : 'namespace' }
-PmxSceneRudesheim class >> Attribute [
-	^ PmxAttributeSceneRudesheim.
-]
 
 { #category : 'namespace' }
 PmxSceneRudesheim class >> File [

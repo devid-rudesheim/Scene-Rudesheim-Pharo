@@ -6,6 +6,8 @@ table is generated from the code page: big endian pairs of a Unicode code point 
 Class {
 	#name : 'ShiftJisSceneVmdRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#classInstVars : [
 		'codes'
 	],

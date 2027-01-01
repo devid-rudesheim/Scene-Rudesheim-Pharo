@@ -3,7 +3,9 @@ The texture coordinates of an FBX mesh.
 "
 Class {
 	#name : 'FbxTextureCoordinateAttributeSceneRudesheim',
-	#superclass : 'FbxAttributeSceneRudesheim',
+	#superclass : 'Object',
+	#traits : 'TFbxAttributeSceneRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TFbxAttributeSceneRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Fbx-Attributes',
 	#package : 'Rudesheim-Scene-Fbx',
 	#tag : 'Attributes'
@@ -35,21 +37,11 @@ FbxTextureCoordinateAttributeSceneRudesheim class >> numberOf: anArray [
 ]
 
 { #category : 'reading' }
-FbxTextureCoordinateAttributeSceneRudesheim class >> valueAt: anInteger
-in: aMeshSceneFbxRudesheim [
+FbxTextureCoordinateAttributeSceneRudesheim class >> adjusted: anArray [
 	"FBX counts v from the bottom of the picture"
-	|
-		value
-	|
-
-	value :=
-		super
-			valueAt:	anInteger
-			in:	aMeshSceneFbxRudesheim.
-
 	^
 	{
-		value first.
-		( 1 - value second )
+		anArray first.
+		( 1 - anArray second )
 	}.
 ]

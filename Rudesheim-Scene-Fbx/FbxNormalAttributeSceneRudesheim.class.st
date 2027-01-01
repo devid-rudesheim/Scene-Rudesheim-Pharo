@@ -3,7 +3,9 @@ The normals of an FBX mesh.
 "
 Class {
 	#name : 'FbxNormalAttributeSceneRudesheim',
-	#superclass : 'FbxAttributeSceneRudesheim',
+	#superclass : 'Object',
+	#traits : 'TFbxAttributeSceneRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TFbxAttributeSceneRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Fbx-Attributes',
 	#package : 'Rudesheim-Scene-Fbx',
 	#tag : 'Attributes'

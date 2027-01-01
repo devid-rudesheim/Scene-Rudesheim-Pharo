@@ -1,6 +1,8 @@
 Class {
 	#name : 'PmxPositionAttributeSceneRudesheim',
-	#superclass : 'PmxAttributeSceneRudesheim',
+	#superclass : 'Object',
+	#traits : 'TPmxAttributeSceneRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TPmxAttributeSceneRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Pmx-Attributes',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Attributes'

@@ -1,16 +1,15 @@
 "
 Reads one attribute of an FBX mesh as the ByteArray of a source part. A corner holds the number of its value for each attribute, from 0.
 "
-Class {
-	#name : 'FbxAttributeSceneRudesheim',
-	#superclass : 'Object',
+Trait {
+	#name : 'TFbxAttributeSceneRudesheim',
 	#category : 'Rudesheim-Scene-Fbx-Attributes',
 	#package : 'Rudesheim-Scene-Fbx',
 	#tag : 'Attributes'
 }
 
 { #category : 'reading' }
-FbxAttributeSceneRudesheim class >> read: aMeshSceneFbxRudesheim
+TFbxAttributeSceneRudesheim classSide >> read: aMeshSceneFbxRudesheim
 corners: anArray [
 	^ Rudesheim Scene Bytes
 		bytesOfFloats:
@@ -30,7 +29,7 @@ corners: anArray [
 ]
 
 { #category : 'reading' }
-FbxAttributeSceneRudesheim class >> valueAt: anInteger
+TFbxAttributeSceneRudesheim classSide >> valueAt: anInteger
 in: aMeshSceneFbxRudesheim [
 	|
 		size
@@ -38,17 +37,25 @@ in: aMeshSceneFbxRudesheim [
 
 	size := self size.
 
-	^
-	(
-		self
-			valuesIn:	aMeshSceneFbxRudesheim
-	)
-		copyFrom:	anInteger * size + 1
-		to:	anInteger * size + size.
+	^ self
+		adjusted:
+		(
+			(
+				self
+					valuesIn:	aMeshSceneFbxRudesheim
+			)
+				copyFrom:	anInteger * size + 1
+				to:	anInteger * size + size
+		).
 ]
 
 { #category : 'reading' }
-FbxAttributeSceneRudesheim class >> numbersIn: aMeshSceneFbxRudesheim [
+TFbxAttributeSceneRudesheim classSide >> adjusted: anArray [
+	^ anArray.
+]
+
+{ #category : 'reading' }
+TFbxAttributeSceneRudesheim classSide >> numbersIn: aMeshSceneFbxRudesheim [
 	"for each corner of every polygon the number of its value in the layer element"
 	|
 		element
@@ -89,27 +96,27 @@ FbxAttributeSceneRudesheim class >> numbersIn: aMeshSceneFbxRudesheim [
 ]
 
 { #category : 'accessing' }
-FbxAttributeSceneRudesheim class >> key [
-	^ self subclassResponsibility.
+TFbxAttributeSceneRudesheim classSide >> key [
+	^ self explicitRequirement.
 ]
 
 { #category : 'accessing' }
-FbxAttributeSceneRudesheim class >> indexKey [
-	^ self subclassResponsibility.
+TFbxAttributeSceneRudesheim classSide >> indexKey [
+	^ self explicitRequirement.
 ]
 
 { #category : 'accessing' }
-FbxAttributeSceneRudesheim class >> size [
+TFbxAttributeSceneRudesheim classSide >> size [
 	^ 3.
 ]
 
 { #category : 'accessing' }
-FbxAttributeSceneRudesheim class >> valuesIn: aMeshSceneFbxRudesheim [
-	^ self subclassResponsibility.
+TFbxAttributeSceneRudesheim classSide >> valuesIn: aMeshSceneFbxRudesheim [
+	^ self explicitRequirement.
 ]
 
 { #category : 'accessing' }
-FbxAttributeSceneRudesheim class >> numberOf: anArray [
+TFbxAttributeSceneRudesheim classSide >> numberOf: anArray [
 	"the number of this attribute among those of a corner"
-	^ self subclassResponsibility.
+	^ self explicitRequirement.
 ]

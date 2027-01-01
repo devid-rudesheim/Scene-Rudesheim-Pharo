@@ -1,6 +1,8 @@
 Class {
 	#name : 'SourcePartJointWeightAttributeSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Import-Attributes',
 	#package : 'Rudesheim-Scene-Import',
 	#tag : 'Attributes'
