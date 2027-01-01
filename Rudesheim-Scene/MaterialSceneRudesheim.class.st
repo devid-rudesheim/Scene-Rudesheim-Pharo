@@ -1,5 +1,7 @@
 "
 An index range with its colours. Each texture accessor answers an empty or a one element Array.
+
+baseTextures and emissiveTextures are sRGB; normalTextures (OpenGL style: green points up in the picture) and ormTextures (red: ambient occlusion, green: roughness, blue: metallic) hold linear numbers. emissive is sRGB and emissiveStrength multiplies it in linear light. metallic and roughness multiply the ormTextures picture when there is one. isMasked: texels with little alpha are cut out. isBlended: drawn translucent.
 "
 Class {
 	#name : 'MaterialSceneRudesheim',
@@ -17,7 +19,16 @@ Class {
 		'baseTextures',
 		'sphereTextures',
 		'toonTextures',
-		'sphereMode'
+		'sphereMode',
+		'normalTextures',
+		'emissiveTextures',
+		'ormTextures',
+		'emissive',
+		'emissiveStrength',
+		'metallic',
+		'roughness',
+		'isMasked',
+		'isBlended'
 	],
 	#category : 'Rudesheim-Scene-Assets',
 	#package : 'Rudesheim-Scene',
@@ -223,5 +234,131 @@ MaterialSceneRudesheim >> sphereMode [
 		ifNil:
 		[
 			sphereMode := self defaultSphereMode.
+		].
+]
+
+{ #category : 'defaults' }
+MaterialSceneRudesheim >> defaultNormalTextures [
+	^ #(  ).
+]
+
+{ #category : 'accessing' }
+MaterialSceneRudesheim >> normalTextures [
+	^ normalTextures
+		ifNil:
+		[
+			normalTextures := self defaultNormalTextures.
+		].
+]
+
+{ #category : 'defaults' }
+MaterialSceneRudesheim >> defaultEmissiveTextures [
+	^ #(  ).
+]
+
+{ #category : 'accessing' }
+MaterialSceneRudesheim >> emissiveTextures [
+	^ emissiveTextures
+		ifNil:
+		[
+			emissiveTextures := self defaultEmissiveTextures.
+		].
+]
+
+{ #category : 'defaults' }
+MaterialSceneRudesheim >> defaultOrmTextures [
+	^ #(  ).
+]
+
+{ #category : 'accessing' }
+MaterialSceneRudesheim >> ormTextures [
+	^ ormTextures
+		ifNil:
+		[
+			ormTextures := self defaultOrmTextures.
+		].
+]
+
+{ #category : 'defaults' }
+MaterialSceneRudesheim >> defaultEmissive [
+	^ #( 0 0 0 ).
+]
+
+{ #category : 'accessing' }
+MaterialSceneRudesheim >> emissive [
+	^ emissive
+		ifNil:
+		[
+			emissive := self defaultEmissive.
+		].
+]
+
+{ #category : 'defaults' }
+MaterialSceneRudesheim >> defaultEmissiveStrength [
+	^ 0.
+]
+
+{ #category : 'accessing' }
+MaterialSceneRudesheim >> emissiveStrength [
+	^ emissiveStrength
+		ifNil:
+		[
+			emissiveStrength := self defaultEmissiveStrength.
+		].
+]
+
+{ #category : 'defaults' }
+MaterialSceneRudesheim >> defaultMetallic [
+	^ 0.
+]
+
+{ #category : 'accessing' }
+MaterialSceneRudesheim >> metallic [
+	^ metallic
+		ifNil:
+		[
+			metallic := self defaultMetallic.
+		].
+]
+
+{ #category : 'defaults' }
+MaterialSceneRudesheim >> defaultRoughness [
+	^ 1.
+]
+
+{ #category : 'accessing' }
+MaterialSceneRudesheim >> roughness [
+	^ roughness
+		ifNil:
+		[
+			roughness := self defaultRoughness.
+		].
+]
+
+{ #category : 'defaults' }
+MaterialSceneRudesheim >> defaultIsMasked [
+	^ false.
+]
+
+{ #category : 'accessing' }
+MaterialSceneRudesheim >> isMasked [
+	^ isMasked
+		ifNil:
+		[
+			isMasked := self defaultIsMasked.
+		].
+]
+
+{ #category : 'defaults' }
+MaterialSceneRudesheim >> defaultIsBlended [
+	^ false.
+]
+
+{ #category : 'accessing' }
+MaterialSceneRudesheim >> isBlended [
+	^ isBlended
+		ifNil:
+		[
+			isBlended := self defaultIsBlended.
 		].
 ]

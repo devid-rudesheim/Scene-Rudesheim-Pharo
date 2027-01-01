@@ -132,20 +132,13 @@ GeometryConverterSceneRudesheim >> transformOf: aSourcePartSceneRudesheim [
 
 { #category : 'converting' }
 GeometryConverterSceneRudesheim >> attributeOf: anAttributeSceneRudesheim [
-	^ ByteArray
-		streamContents:
-		[ :stream |
-			self sourceModel parts
-				do:
-				[ :each |
-					stream
-						nextPutAll:
-						(
-							anAttributeSceneRudesheim SourcePart
-								read:	each
-						).
-				].
-		].
+	^ self sourceModel parts
+		flatCollect:
+		[ :each |
+			anAttributeSceneRudesheim SourcePart
+				read:	each.
+		]
+		as:	ByteArray.
 ]
 
 { #category : 'converting' }
@@ -425,20 +418,13 @@ GeometryConverterSceneRudesheim >> edgeScales [
 			^ ByteArray new.
 		].
 
-	^ ByteArray
-		streamContents:
-		[ :stream |
-			self sourceModel parts
-				do:
-				[ :each |
-					stream
-						nextPutAll:
-						(
-							self
-								edgeScalesOf:	each
-						).
-				].
-		].
+	^ self sourceModel parts
+		flatCollect:
+		[ :each |
+			self
+				edgeScalesOf:	each.
+		]
+		as:	ByteArray.
 ]
 
 { #category : 'converting' }

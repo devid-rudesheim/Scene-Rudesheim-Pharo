@@ -32,4 +32,20 @@ from: aFirstIndexInteger [
 	toonTextures :=
 		aGeometryConverterSceneRudesheim
 			texturesOf:	self toonTextures.
+
+	emissive :=
+		convention
+			color:	self emissive.
+
+	normalTextures :=
+		aGeometryConverterSceneRudesheim
+			texturesOf:	self normalTextures.
+
+	emissiveTextures :=
+		aGeometryConverterSceneRudesheim
+			texturesOf:	self emissiveTextures.
+
+	ormTextures :=
+		aGeometryConverterSceneRudesheim
+			texturesOf:	self ormTextures.
 ]

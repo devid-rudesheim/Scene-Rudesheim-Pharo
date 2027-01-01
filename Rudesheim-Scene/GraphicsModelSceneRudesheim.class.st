@@ -178,25 +178,18 @@ GraphicsModelSceneRudesheim >> joints [
 
 { #category : 'accessing' }
 GraphicsModelSceneRudesheim >> textures [
-	|
-		textures
-	|
-
 	"yourself: references loaded from Soil can be distinct proxies of one texture"
-	textures := IdentitySet new.
-
-	self materials
-		do:
-		[ :each |
-			each baseTextures , each sphereTextures , each toonTextures
-				do:
-				[ :texture |
-					textures
-						add:	texture yourself.
-				].
-		].
-
-	^ textures asArray.
+	^
+	(
+		(
+			self materials
+				flatCollect:
+				[ :each |
+					each baseTextures , each sphereTextures , each toonTextures , each normalTextures , each emissiveTextures , each ormTextures.
+				]
+		)
+			collect:	#yourself
+	) asIdentitySet asArray.
 ]
 
 { #category : 'accessing' }

@@ -270,25 +270,31 @@ AffineSceneRudesheim >> inverse [
 
 { #category : 'testing' }
 AffineSceneRudesheim >> checkRigid [
-	#( 1 2 3 )
-		do:
-		[ :column |
-			|
-				squared
-			|
+	|
+		scaled
+	|
 
-			squared :=
-			(
-				self
-					column:	column
-			) squared sum.
+	scaled :=
+	(
+		#( 1 2 3 )
+			collect:
+			[ :each |
+				(
+					self
+						column:	each
+				) squared sum.
+			]
+	)
+		reject:
+		[ :each |
+			( each - 1 ) abs <= 0.01.
+		].
 
-			0.01 < ( squared - 1 ) abs
-				ifTrue:
-				[
-					Error
-						signal:	'a bone transform has a scale: ' , squared sqrt printString.
-				].
+	scaled
+		ifNotEmpty:
+		[
+			self
+				error:	'a bone transform has a scale: ' , scaled first sqrt printString.
 		].
 ]
 

@@ -272,3 +272,20 @@ SourcePartSceneRudesheim >> bindToBone: aBoneInteger [
 		jointIndices:	indices;
 		jointWeights:	weights.
 ]
+
+{ #category : 'converting' }
+SourcePartSceneRudesheim >> writeAttributes: aCollection
+reading: aBlockClosure [
+	"aBlockClosure answers the bytes of an attribute, each format in its own way"
+	aCollection
+		do:
+		[ :each |
+			each SourcePart
+				write:
+				(
+					aBlockClosure
+						value:	each
+				)
+				to:	self.
+		].
+]

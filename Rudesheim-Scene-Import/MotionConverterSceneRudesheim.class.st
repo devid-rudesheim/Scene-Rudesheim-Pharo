@@ -247,18 +247,19 @@ as: aReferenceArray [
 { #category : 'testing' }
 MotionConverterSceneRudesheim class >> isSame: anArray
 as: aReferenceArray [
-	anArray
-		with:	aReferenceArray
-		do:
-		[ :mine :theirs |
-			1.0e-5 < ( mine - theirs ) abs
-				ifTrue:
-				[
-					^ false.
-				].
+	^
+	(
+		anArray
+			with:	aReferenceArray
+			collect:
+			[ :mine :theirs |
+				( mine - theirs ) abs.
+			]
+	)
+		allSatisfy:
+		[ :each |
+			each <= 1.0e-5.
 		].
-
-	^ true.
 ]
 
 { #category : 'converting' }
@@ -429,8 +430,8 @@ MotionConverterSceneRudesheim >> boneTracks: aFrameArray [
 	) asSet size = tracks size
 		ifFalse:
 		[
-			Error
-				signal:	'two moving bones have the same name'.
+			self
+				error:	'two moving bones have the same name'.
 		].
 
 	^ tracks.
