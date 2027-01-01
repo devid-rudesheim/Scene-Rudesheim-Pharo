@@ -416,15 +416,13 @@ at: aFrameNumber [
 SourceMotionSceneVmdRudesheim >> morphWeightsAt: aSecondsNumber [
 	^
 	(
-		(
-			self document morphKeys keys asArray
-				select:
-				[ :each |
-					self morphNames
-						includesKey:	each.
-				]
-		)
-			collect:
+		self document morphKeys keys asArray
+			select:
+			[ :each |
+				self morphNames
+					includesKey:	each.
+			]
+			thenCollect:
 			[ :each |
 				(
 					self morphNames

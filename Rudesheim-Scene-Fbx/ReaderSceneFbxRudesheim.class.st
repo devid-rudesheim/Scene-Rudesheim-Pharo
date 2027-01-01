@@ -152,20 +152,18 @@ among: aCollection [
 
 	^
 	(
-		(
-			self document connections
-				select:
-				[ :each |
-					each third = anIdInteger.
-				]
-		)
+		self document connections
 			select:
 			[ :each |
-				byId
-					includesKey:	each second.
+				each third = anIdInteger.
 			]
 	)
-		collect:
+		select:
+		[ :each |
+			byId
+				includesKey:	each second.
+		]
+		thenCollect:
 		[ :each |
 			byId
 				at:	each second.
@@ -398,14 +396,12 @@ property: aString [
 	) asArray
 		flatCollect:
 		[ :each |
-			(
-				textureNodes
-					select:
-					[ :textureNode |
-						textureNode id = each second.
-					]
-			)
-				collect:
+			textureNodes
+				select:
+				[ :textureNode |
+					textureNode id = each second.
+				]
+				thenCollect:
 				[ :textureNode |
 					self
 						textureAt:
@@ -437,14 +433,12 @@ ReaderSceneFbxRudesheim >> ormTexturesOf: aNodeSceneFbxRudesheim [
 	) asArray
 		flatCollect:
 		[ :each |
-			(
-				textureNodes
-					select:
-					[ :textureNode |
-						textureNode id = each second.
-					]
-			)
-				collect:
+			textureNodes
+				select:
+				[ :textureNode |
+					textureNode id = each second.
+				]
+				thenCollect:
 				[ :textureNode |
 					self
 						fileNameOf:	textureNode.
@@ -453,15 +447,13 @@ ReaderSceneFbxRudesheim >> ormTexturesOf: aNodeSceneFbxRudesheim [
 
 	^
 	(
-		(
-			names
-				select:
-				[ :each |
-					each
-						includesSubstring:	'_BaseColor.'.
-				]
-		)
-			collect:
+		names
+			select:
+			[ :each |
+				each
+					includesSubstring:	'_BaseColor.'.
+			]
+			thenCollect:
 			[ :each |
 				each
 					copyReplaceAll:	'_BaseColor.'
