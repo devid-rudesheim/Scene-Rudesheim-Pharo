@@ -5,7 +5,8 @@ Class {
 	#name : 'DocumentSceneFbxRudesheim',
 	#superclass : 'ByteStreamSceneRudesheim',
 	#instVars : [
-		'root'
+		'root',
+		'valueClasses'
 	],
 	#category : 'Rudesheim-Scene-Fbx-Document',
 	#package : 'Rudesheim-Scene-Fbx',
@@ -13,7 +14,8 @@ Class {
 }
 
 { #category : 'instance creation' }
-DocumentSceneFbxRudesheim class >> onFile: aFileReference [
+DocumentSceneFbxRudesheim class >> onFile: aFileReference
+classes: aDictionary [
 	^ self
 		onBytes:
 		(
@@ -22,19 +24,39 @@ DocumentSceneFbxRudesheim class >> onFile: aFileReference [
 				[ :stream |
 					stream upToEnd.
 				]
-		).
+		)
+		classes:	aDictionary.
 ]
 
 { #category : 'instance creation' }
-DocumentSceneFbxRudesheim class >> onBytes: aByteArray [
+DocumentSceneFbxRudesheim class >> onBytes: aByteArray
+classes: aDictionary [
 	^ self new
-		setBytes:	aByteArray;
+		setBytes:	aByteArray
+		classes:	aDictionary;
 		yourself.
 ]
 
 { #category : 'initialization' }
-DocumentSceneFbxRudesheim >> setBytes: aByteArray [
+DocumentSceneFbxRudesheim >> setBytes: aByteArray
+classes: aDictionary [
 	bytes := aByteArray.
+	valueClasses := aDictionary.
+]
+
+{ #category : 'accessing' }
+DocumentSceneFbxRudesheim >> defaultValueClasses [
+	^ self
+		error:	'valueClasses is not set'.
+]
+
+{ #category : 'accessing' }
+DocumentSceneFbxRudesheim >> valueClasses [
+	^ valueClasses
+		ifNil:
+		[
+			valueClasses := self defaultValueClasses.
+		].
 ]
 
 { #category : 'defaults' }
@@ -183,14 +205,9 @@ DocumentSceneFbxRudesheim >> nextNodeInto: anOrderedCollection [
 		whileFalse:
 		[
 			properties :=
-			(
-				1
-					to:	count
-			) asArray
-				collect:
-				[ :each |
-					self nextProperty.
-				].
+				self
+					nextProperties:	count
+					named:	name.
 
 			children := OrderedCollection new.
 
@@ -211,6 +228,49 @@ DocumentSceneFbxRudesheim >> nextNodeInto: anOrderedCollection [
 						properties:	properties
 						children:	children
 				).
+		].
+]
+
+{ #category : 'reading' }
+DocumentSceneFbxRudesheim >> nextProperties: anInteger
+named: aNameString [
+	"the strings of a record that has classes are replaced by them"
+	|
+		properties
+		classes
+		unsupportedClass
+	|
+
+	properties :=
+	(
+		1
+			to:	anInteger
+	) asArray
+		collect:
+		[ :each |
+			self nextProperty.
+		].
+
+	classes :=
+		self valueClasses
+			at:	aNameString
+			ifAbsent:
+			[
+				^ properties.
+			].
+
+	unsupportedClass := Rudesheim Scene Fbx Unsupported.
+
+	^ properties
+		collect:
+		[ :each |
+			classes
+				at:	each
+				ifAbsent:
+				[
+					unsupportedClass
+						text:	each.
+				].
 		].
 ]
 

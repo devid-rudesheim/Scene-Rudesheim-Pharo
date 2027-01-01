@@ -30,3 +30,8 @@ FbxSceneRudesheim class >> Node [
 FbxSceneRudesheim class >> Reader [
 	^ ReaderSceneFbxRudesheim.
 ]
+
+{ #category : 'namespace' }
+FbxSceneRudesheim class >> Unsupported [
+	^ UnsupportedSceneFbxRudesheim.
+]

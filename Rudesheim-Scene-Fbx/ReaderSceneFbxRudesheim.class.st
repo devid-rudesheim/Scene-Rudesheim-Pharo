@@ -54,9 +54,39 @@ ReaderSceneFbxRudesheim >> open: aFileReference [
 
 	document :=
 		Rudesheim Scene Fbx Document
-			onFile:	aFileReference.
+			onFile:	aFileReference
+			classes:	self valueClasses.
 
 	self checkAxes.
+]
+
+{ #category : 'reading' }
+ReaderSceneFbxRudesheim >> valueClasses [
+	"record name -> string of the file -> class"
+	|
+		sceneNamespace
+	|
+
+	sceneNamespace := Rudesheim Scene.
+
+	^
+	{
+		sceneNamespace Mapping.
+		sceneNamespace Reference
+	}
+		collect:
+		[ :each |
+			each Fbx recordName ->
+			(
+				each all
+					collect:
+					[ :value |
+						value Fbx key -> value.
+					]
+					as:	Dictionary
+			).
+		]
+		as:	Dictionary.
 ]
 
 { #category : 'testing' }

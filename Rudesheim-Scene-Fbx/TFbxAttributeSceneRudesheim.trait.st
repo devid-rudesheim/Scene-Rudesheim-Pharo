@@ -58,41 +58,29 @@ TFbxAttributeSceneRudesheim classSide >> adjusted: anArray [
 TFbxAttributeSceneRudesheim classSide >> numbersIn: aMeshSceneFbxRudesheim [
 	"for each corner of every polygon the number of its value in the layer element"
 	|
+		sceneNamespace
 		element
-		cornerCount
 	|
+
+	sceneNamespace := Rudesheim Scene.
 
 	element :=
 		aMeshSceneFbxRudesheim node
 			childNamed:	self key.
 
+	^
 	(
 		element
-			valueOf:	'MappingInformationType'
-	) = 'ByPolygonVertex'
-		ifFalse:
-		[
-			self
-				error:	self key , ' is not given by polygon vertex'.
-		].
-
-	cornerCount := aMeshSceneFbxRudesheim vertexIndices size.
-
-	(
-		element
-			valueOf:	'ReferenceInformationType'
-	) = 'Direct'
-		ifTrue:
-		[
-			^
-			(
-				0
-					to:	cornerCount - 1
-			) asArray.
-		].
-
-	^ element
-		valueOf:	self indexKey.
+			valueOf:	sceneNamespace Mapping Fbx recordName
+	) Fbx
+		cornerNumbersIn:	element
+		reference:
+		(
+			element
+				valueOf:	sceneNamespace Reference Fbx recordName
+		)
+		indexKey:	self indexKey
+		count:	aMeshSceneFbxRudesheim vertexIndices size.
 ]
 
 { #category : 'accessing' }

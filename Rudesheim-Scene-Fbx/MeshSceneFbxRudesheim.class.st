@@ -179,25 +179,24 @@ MeshSceneFbxRudesheim >> polygons [
 MeshSceneFbxRudesheim >> materialNumbersOf: anInteger [
 	"the material (from 0) of each of the anInteger polygons"
 	|
-		numbers
+		element
 	|
 
-	numbers :=
-	(
+	element :=
 		self node
-			childNamed:	'LayerElementMaterial'
-	)
-		valueOf:	'Materials'.
+			childNamed:	'LayerElementMaterial'.
 
-	numbers size = 1
-		ifTrue:
-		[
-			^ Array
-				new:	anInteger
-				withAll:	numbers first.
-		].
-
-	^ numbers.
+	^
+	(
+		element
+			valueOf:	Rudesheim Scene Mapping Fbx recordName
+	) Fbx
+		polygonNumbers:
+		(
+			element
+				valueOf:	'Materials'
+		)
+		count:	anInteger.
 ]
 
 { #category : 'converting' }
