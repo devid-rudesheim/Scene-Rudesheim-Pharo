@@ -4,6 +4,8 @@ The only place where units, axes, winding, joint numbers and images are converte
 Class {
 	#name : 'ConverterSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Import-Convert',
 	#package : 'Rudesheim-Scene-Import',
 	#tag : 'Convert'

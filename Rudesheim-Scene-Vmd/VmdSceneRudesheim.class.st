@@ -4,6 +4,8 @@ The namespace of the classes for Vmd.
 Class {
 	#name : 'VmdSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Vmd-Namespace',
 	#package : 'Rudesheim-Scene-Vmd',
 	#tag : 'Namespace'

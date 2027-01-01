@@ -3,7 +3,9 @@ Positions are the vertices of the mesh; the corners name them directly.
 "
 Class {
 	#name : 'FbxPositionAttributeSceneRudesheim',
-	#superclass : 'FbxAttributeSceneRudesheim',
+	#superclass : 'Object',
+	#traits : 'TFbxAttributeSceneRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TFbxAttributeSceneRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Fbx-Attributes',
 	#package : 'Rudesheim-Scene-Fbx',
 	#tag : 'Attributes'

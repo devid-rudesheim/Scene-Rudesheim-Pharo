@@ -4,15 +4,12 @@ The namespace of the classes for FBX.
 Class {
 	#name : 'FbxSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Fbx-Namespace',
 	#package : 'Rudesheim-Scene-Fbx',
 	#tag : 'Namespace'
 }
-
-{ #category : 'namespace' }
-FbxSceneRudesheim class >> Attribute [
-	^ FbxAttributeSceneRudesheim.
-]
 
 { #category : 'namespace' }
 FbxSceneRudesheim class >> Document [

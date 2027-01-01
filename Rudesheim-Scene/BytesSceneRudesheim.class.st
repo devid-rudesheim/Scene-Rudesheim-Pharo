@@ -4,6 +4,8 @@ Reads and writes groups of little endian 32 bit floats in a ByteArray.
 Class {
 	#name : 'BytesSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Math',
 	#package : 'Rudesheim-Scene',
 	#tag : 'Math'

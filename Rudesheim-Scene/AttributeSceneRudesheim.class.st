@@ -4,6 +4,8 @@ A vertex attribute, independent of any format. Each format reaches it through it
 Class {
 	#name : 'AttributeSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Attributes',
 	#package : 'Rudesheim-Scene',
 	#tag : 'Attributes'

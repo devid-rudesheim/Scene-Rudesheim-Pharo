@@ -4,6 +4,8 @@ One animated property of a node. Each subclass writes its glTF name once, in key
 Class {
 	#name : 'ChannelPathSceneGltfRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Gltf-Animation',
 	#package : 'Rudesheim-Scene-Gltf',
 	#tag : 'Animation'

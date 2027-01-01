@@ -1,6 +1,8 @@
 Class {
 	#name : 'PmxJointIndexAttributeSceneRudesheim',
-	#superclass : 'PmxAttributeSceneRudesheim',
+	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Pmx-Attributes',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Attributes'

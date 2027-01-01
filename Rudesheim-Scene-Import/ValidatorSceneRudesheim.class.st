@@ -4,6 +4,8 @@ Signals an Error for a converted model that would draw wrongly.
 Class {
 	#name : 'ValidatorSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Import-Convert',
 	#package : 'Rudesheim-Scene-Import',
 	#tag : 'Convert'

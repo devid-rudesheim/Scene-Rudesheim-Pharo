@@ -4,15 +4,12 @@ The namespace of the classes for Gltf.
 Class {
 	#name : 'GltfSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Gltf-Namespace',
 	#package : 'Rudesheim-Scene-Gltf',
 	#tag : 'Namespace'
 }
-
-{ #category : 'namespace' }
-GltfSceneRudesheim class >> Attribute [
-	^ GltfAttributeSceneRudesheim.
-]
 
 { #category : 'namespace' }
 GltfSceneRudesheim class >> Channel [

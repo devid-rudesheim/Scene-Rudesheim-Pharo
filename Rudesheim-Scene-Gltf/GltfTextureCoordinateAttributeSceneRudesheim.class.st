@@ -1,6 +1,8 @@
 Class {
 	#name : 'GltfTextureCoordinateAttributeSceneRudesheim',
-	#superclass : 'GltfAttributeSceneRudesheim',
+	#superclass : 'Object',
+	#traits : 'TGltfAttributeSceneRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TGltfAttributeSceneRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Gltf-Attributes',
 	#package : 'Rudesheim-Scene-Gltf',
 	#tag : 'Attributes'

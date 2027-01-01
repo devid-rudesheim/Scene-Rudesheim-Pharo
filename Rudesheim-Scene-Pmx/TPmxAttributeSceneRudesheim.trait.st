@@ -1,16 +1,15 @@
 "
 Takes one attribute out of a MikuSurfModel as the ByteArray of a source part. PMX has no names for its attributes, so there is no key.
 "
-Class {
-	#name : 'PmxAttributeSceneRudesheim',
-	#superclass : 'Object',
+Trait {
+	#name : 'TPmxAttributeSceneRudesheim',
 	#category : 'Rudesheim-Scene-Pmx-Attributes',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Attributes'
 }
 
 { #category : 'converting' }
-PmxAttributeSceneRudesheim class >> unmirrored: aSourceByteArray
+TPmxAttributeSceneRudesheim classSide >> unmirrored: aSourceByteArray
 offset: anOffsetInteger [
 	"x y z out of the 36 byte vertex of MikuSurfModel, with its mirrored depth turned back"
 	|
