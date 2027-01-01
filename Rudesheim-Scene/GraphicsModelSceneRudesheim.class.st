@@ -188,7 +188,7 @@ GraphicsModelSceneRudesheim >> textures [
 	self materials
 		do:
 		[ :each |
-			each baseTextures , each sphereTextures , each toonTextures
+			each baseTextures , each sphereTextures , each toonTextures , each normalTextures , each emissiveTextures , each ormTextures
 				do:
 				[ :texture |
 					textures

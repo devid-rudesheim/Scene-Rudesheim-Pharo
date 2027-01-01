@@ -1,5 +1,5 @@
 "
-A vertex attribute, independent of any format. Each format reaches it through its own accessor (Vertices here; SourcePart, Gltf and PMX are extensions of their packages).
+A vertex attribute, independent of any format. Each format reaches it through its own accessor (Vertices here; SourcePart, Gltf, Fbx and PMX are extensions of their packages).
 "
 Class {
 	#name : 'AttributeSceneRudesheim',
