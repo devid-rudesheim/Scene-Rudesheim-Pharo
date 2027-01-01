@@ -6,7 +6,8 @@ Class {
 	#superclass : 'DocumentReaderSceneRudesheim',
 	#instVars : [
 		'document',
-		'file'
+		'file',
+		'values'
 	],
 	#category : 'Rudesheim-Scene-Fbx-Reader',
 	#package : 'Rudesheim-Scene-Fbx',
@@ -55,13 +56,13 @@ ReaderSceneFbxRudesheim >> open: aFileReference [
 	document :=
 		Rudesheim Scene Fbx Document
 			onFile:	aFileReference
-			classes:	self valueClasses.
+			source:	self.
 
 	self checkAxes.
 ]
 
 { #category : 'reading' }
-ReaderSceneFbxRudesheim >> valueClasses [
+ReaderSceneFbxRudesheim >> defaultValues [
 	"record name -> string of the file -> class"
 	|
 		sceneNamespace
@@ -87,6 +88,21 @@ ReaderSceneFbxRudesheim >> valueClasses [
 			).
 		]
 		as:	Dictionary.
+]
+
+{ #category : 'accessing' }
+ReaderSceneFbxRudesheim >> values [
+	^ values
+		ifNil:
+		[
+			values := self defaultValues.
+		].
+]
+
+{ #category : 'accessing' }
+ReaderSceneFbxRudesheim >> unsupported [
+	"what keeps a string that has no value"
+	^ Rudesheim Scene Fbx Unsupported.
 ]
 
 { #category : 'testing' }

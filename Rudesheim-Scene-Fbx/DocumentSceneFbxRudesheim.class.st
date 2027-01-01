@@ -6,7 +6,7 @@ Class {
 	#superclass : 'ByteStreamSceneRudesheim',
 	#instVars : [
 		'root',
-		'valueClasses'
+		'source'
 	],
 	#category : 'Rudesheim-Scene-Fbx-Document',
 	#package : 'Rudesheim-Scene-Fbx',
@@ -15,7 +15,7 @@ Class {
 
 { #category : 'instance creation' }
 DocumentSceneFbxRudesheim class >> onFile: aFileReference
-classes: aDictionary [
+source: aSourceReaderSceneFbxRudesheim [
 	^ self
 		onBytes:
 		(
@@ -25,37 +25,37 @@ classes: aDictionary [
 					stream upToEnd.
 				]
 		)
-		classes:	aDictionary.
+		source:	aSourceReaderSceneFbxRudesheim.
 ]
 
 { #category : 'instance creation' }
 DocumentSceneFbxRudesheim class >> onBytes: aByteArray
-classes: aDictionary [
+source: aSourceReaderSceneFbxRudesheim [
 	^ self new
 		setBytes:	aByteArray
-		classes:	aDictionary;
+		source:	aSourceReaderSceneFbxRudesheim;
 		yourself.
 ]
 
 { #category : 'initialization' }
 DocumentSceneFbxRudesheim >> setBytes: aByteArray
-classes: aDictionary [
+source: aSourceReaderSceneFbxRudesheim [
 	bytes := aByteArray.
-	valueClasses := aDictionary.
+	source := aSourceReaderSceneFbxRudesheim.
 ]
 
 { #category : 'accessing' }
-DocumentSceneFbxRudesheim >> defaultValueClasses [
+DocumentSceneFbxRudesheim >> defaultSource [
 	^ self
-		error:	'valueClasses is not set'.
+		error:	'source is not set'.
 ]
 
 { #category : 'accessing' }
-DocumentSceneFbxRudesheim >> valueClasses [
-	^ valueClasses
+DocumentSceneFbxRudesheim >> source [
+	^ source
 		ifNil:
 		[
-			valueClasses := self defaultValueClasses.
+			source := self defaultSource.
 		].
 ]
 
@@ -234,11 +234,11 @@ DocumentSceneFbxRudesheim >> nextNodeInto: anOrderedCollection [
 { #category : 'reading' }
 DocumentSceneFbxRudesheim >> nextProperties: anInteger
 named: aNameString [
-	"the strings of a record that has classes are replaced by them"
+	"the strings of a record that has values in the source are replaced by them"
 	|
 		properties
-		classes
-		unsupportedClass
+		source
+		values
 	|
 
 	properties :=
@@ -251,24 +251,24 @@ named: aNameString [
 			self nextProperty.
 		].
 
-	classes :=
-		self valueClasses
+	source := self source.
+
+	values :=
+		source values
 			at:	aNameString
 			ifAbsent:
 			[
 				^ properties.
 			].
 
-	unsupportedClass := Rudesheim Scene Fbx Unsupported.
-
 	^ properties
 		collect:
 		[ :each |
-			classes
+			values
 				at:	each
 				ifAbsent:
 				[
-					unsupportedClass
+					source unsupported
 						text:	each.
 				].
 		].

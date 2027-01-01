@@ -1035,7 +1035,7 @@ FbxSceneRudesheimTest >> testUnknownLayerValueKeepsItsTextAndFailsWhenUsed [
 					)
 					connections:	#(  )
 			)
-			classes:	Rudesheim Scene Fbx Reader new valueClasses.
+			source:	Rudesheim Scene Fbx Reader new.
 
 	value :=
 	(
