@@ -74,8 +74,8 @@ CatalogSceneRudesheim >> add: aGraphicsModelSceneRudesheim [
 	)
 		ifTrue:
 		[
-			Error
-				signal:	'two graphics models are named ' , aGraphicsModelSceneRudesheim name.
+			self
+				error:	'two graphics models are named ' , aGraphicsModelSceneRudesheim name.
 		].
 
 	aGraphicsModelSceneRudesheim materials
@@ -164,8 +164,8 @@ CatalogSceneRudesheim >> addMotion: aMotionSceneRudesheim [
 	)
 		ifTrue:
 		[
-			Error
-				signal:	'two motions are named ' , aMotionSceneRudesheim name.
+			self
+				error:	'two motions are named ' , aMotionSceneRudesheim name.
 		].
 
 	self motionsByName

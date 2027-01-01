@@ -97,8 +97,8 @@ NodeSceneFbxRudesheim >> childNamed: aString [
 		]
 		ifNone:
 		[
-			Error
-				signal:	'no ' , aString , ' inside the FBX record ' , self name.
+			self
+				error:	'no ' , aString , ' inside the FBX record ' , self name.
 		].
 ]
 
@@ -140,26 +140,26 @@ NodeSceneFbxRudesheim >> objectName [
 NodeSceneFbxRudesheim >> property: aString
 ifAbsent: aBlockClosure [
 	"the values of an entry of Properties70"
+	^
 	(
-		self
-			childrenNamed:	'Properties70'
+		(
+			self
+				childrenNamed:	'Properties70'
+		)
+			flatCollect:
+			[ :each |
+				each
+					childrenNamed:	'P'.
+			]
 	)
-		do:
-		[ :block |
-			(
-				block
-					childrenNamed:	'P'
-			)
-				do:
-				[ :each |
-					each properties first = aString
-						ifTrue:
-						[
-							^ each properties
-								allButFirst:	4.
-						].
-				].
-		].
-
-	^ aBlockClosure value.
+		detect:
+		[ :each |
+			each properties first = aString.
+		]
+		ifFound:
+		[ :each |
+			each properties
+				allButFirst:	4.
+		]
+		ifNone:	aBlockClosure.
 ]

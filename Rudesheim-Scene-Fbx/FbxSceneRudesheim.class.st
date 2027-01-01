@@ -30,11 +30,6 @@ FbxSceneRudesheim class >> Node [
 ]
 
 { #category : 'namespace' }
-FbxSceneRudesheim class >> Polygon [
-	^ PolygonSceneFbxRudesheim.
-]
-
-{ #category : 'namespace' }
 FbxSceneRudesheim class >> Reader [
 	^ ReaderSceneFbxRudesheim.
 ]

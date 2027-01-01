@@ -2,20 +2,20 @@
 A flat polygon that may be concave, cut into triangles ear by ear. points are the corners seen along the axis the polygon faces most.
 "
 Class {
-	#name : 'PolygonSceneFbxRudesheim',
+	#name : 'PolygonSceneRudesheim',
 	#superclass : 'Object',
 	#instVars : [
 		'points',
 		'remaining',
 		'orientation'
 	],
-	#category : 'Rudesheim-Scene-Fbx-Mesh',
-	#package : 'Rudesheim-Scene-Fbx',
-	#tag : 'Mesh'
+	#category : 'Rudesheim-Scene-Import-Build',
+	#package : 'Rudesheim-Scene-Import',
+	#tag : 'Build'
 }
 
 { #category : 'instance creation' }
-PolygonSceneFbxRudesheim class >> onPoints: anArray [
+PolygonSceneRudesheim class >> onPoints: anArray [
 	"anArray holds x y z of each corner"
 	^ self new
 		setPoints:
@@ -27,7 +27,7 @@ PolygonSceneFbxRudesheim class >> onPoints: anArray [
 ]
 
 { #category : 'converting' }
-PolygonSceneFbxRudesheim class >> flatten: anArray [
+PolygonSceneRudesheim class >> flatten: anArray [
 	"drops the axis the polygon's normal points along most"
 	|
 		normal
@@ -42,25 +42,18 @@ PolygonSceneFbxRudesheim class >> flatten: anArray [
 		inject:	#( 0 0 0 )
 		into:
 		[ :sum :each |
-			|
-				from
-				to
-			|
-
-			from :=
-				anArray
-					at:	each.
-
-			to :=
-				anArray
-					at:	each \\ anArray size + 1.
-
 			sum +
-			{
-				( ( from second - to second ) ) * ( from third + to third ).
-				( ( from third - to third ) ) * ( from first + to first ).
-				( ( from first - to first ) ) * ( from second + to second )
-			}.
+			(
+				(
+					anArray
+						at:	each
+				)
+					crossRudesheim:
+					(
+						anArray
+							at:	each \\ anArray size + 1
+					)
+			).
 		].
 
 	normal := normal abs.
@@ -84,18 +77,18 @@ PolygonSceneFbxRudesheim class >> flatten: anArray [
 ]
 
 { #category : 'initialization' }
-PolygonSceneFbxRudesheim >> setPoints: anArray [
+PolygonSceneRudesheim >> setPoints: anArray [
 	points := anArray.
 ]
 
 { #category : 'defaults' }
-PolygonSceneFbxRudesheim >> defaultPoints [
+PolygonSceneRudesheim >> defaultPoints [
 	^ self
 		error:	'points is not set'.
 ]
 
 { #category : 'accessing' }
-PolygonSceneFbxRudesheim >> points [
+PolygonSceneRudesheim >> points [
 	^ points
 		ifNil:
 		[
@@ -104,7 +97,7 @@ PolygonSceneFbxRudesheim >> points [
 ]
 
 { #category : 'defaults' }
-PolygonSceneFbxRudesheim >> defaultRemaining [
+PolygonSceneRudesheim >> defaultRemaining [
 	^
 	(
 		1
@@ -113,7 +106,7 @@ PolygonSceneFbxRudesheim >> defaultRemaining [
 ]
 
 { #category : 'accessing' }
-PolygonSceneFbxRudesheim >> remaining [
+PolygonSceneRudesheim >> remaining [
 	^ remaining
 		ifNil:
 		[
@@ -122,12 +115,12 @@ PolygonSceneFbxRudesheim >> remaining [
 ]
 
 { #category : 'defaults' }
-PolygonSceneFbxRudesheim >> defaultOrientation [
+PolygonSceneRudesheim >> defaultOrientation [
 	^ self area sign.
 ]
 
 { #category : 'accessing' }
-PolygonSceneFbxRudesheim >> orientation [
+PolygonSceneRudesheim >> orientation [
 	^ orientation
 		ifNil:
 		[
@@ -136,7 +129,7 @@ PolygonSceneFbxRudesheim >> orientation [
 ]
 
 { #category : 'accessing' }
-PolygonSceneFbxRudesheim >> area [
+PolygonSceneRudesheim >> area [
 	"twice the signed area"
 	|
 		size
@@ -168,7 +161,7 @@ PolygonSceneFbxRudesheim >> area [
 ]
 
 { #category : 'converting' }
-PolygonSceneFbxRudesheim >> triangles [
+PolygonSceneRudesheim >> triangles [
 	"the corner numbers, three a triangle; none when the polygon has no width"
 	|
 		triangles
@@ -207,7 +200,7 @@ PolygonSceneFbxRudesheim >> triangles [
 ]
 
 { #category : 'private' }
-PolygonSceneFbxRudesheim >> ear [
+PolygonSceneRudesheim >> ear [
 	|
 		places
 	|
@@ -234,14 +227,14 @@ PolygonSceneFbxRudesheim >> ear [
 				]
 				ifNone:
 				[
-					Error
-						signal:	'a polygon without an ear'.
+					self
+						error:	'a polygon without an ear'.
 				].
 		].
 ]
 
 { #category : 'private' }
-PolygonSceneFbxRudesheim >> cornersAt: anInteger [
+PolygonSceneRudesheim >> cornersAt: anInteger [
 	^
 	{
 		self remaining
@@ -254,7 +247,7 @@ PolygonSceneFbxRudesheim >> cornersAt: anInteger [
 ]
 
 { #category : 'private' }
-PolygonSceneFbxRudesheim >> turnAt: anInteger [
+PolygonSceneRudesheim >> turnAt: anInteger [
 	|
 		corners
 	|
@@ -275,7 +268,7 @@ PolygonSceneFbxRudesheim >> turnAt: anInteger [
 ]
 
 { #category : 'testing' }
-PolygonSceneFbxRudesheim >> isEar: anInteger [
+PolygonSceneRudesheim >> isEar: anInteger [
 	|
 		corners
 		triangle
@@ -316,7 +309,7 @@ PolygonSceneFbxRudesheim >> isEar: anInteger [
 ]
 
 { #category : 'testing' }
-PolygonSceneFbxRudesheim >> triangle: anArray
+PolygonSceneRudesheim >> triangle: anArray
 holds: aPoint [
 	"a point that sits on a corner does not count"
 	(

@@ -3,10 +3,8 @@ A binary FBX file of a version before 7500, read into records.
 "
 Class {
 	#name : 'DocumentSceneFbxRudesheim',
-	#superclass : 'Object',
+	#superclass : 'ByteStreamSceneRudesheim',
 	#instVars : [
-		'bytes',
-		'position',
 		'root'
 	],
 	#category : 'Rudesheim-Scene-Fbx-Document',
@@ -37,35 +35,6 @@ DocumentSceneFbxRudesheim class >> onBytes: aByteArray [
 { #category : 'initialization' }
 DocumentSceneFbxRudesheim >> setBytes: aByteArray [
 	bytes := aByteArray.
-]
-
-{ #category : 'defaults' }
-DocumentSceneFbxRudesheim >> defaultBytes [
-	^ self
-		error:	'bytes is not set'.
-]
-
-{ #category : 'accessing' }
-DocumentSceneFbxRudesheim >> bytes [
-	^ bytes
-		ifNil:
-		[
-			bytes := self defaultBytes.
-		].
-]
-
-{ #category : 'defaults' }
-DocumentSceneFbxRudesheim >> defaultPosition [
-	^ 0.
-]
-
-{ #category : 'accessing' }
-DocumentSceneFbxRudesheim >> position [
-	^ position
-		ifNil:
-		[
-			position := self defaultPosition.
-		].
 ]
 
 { #category : 'defaults' }
@@ -112,24 +81,27 @@ DocumentSceneFbxRudesheim >> connections [
 { #category : 'accessing' }
 DocumentSceneFbxRudesheim >> setting: aString
 ifAbsent: aBlockClosure [
+	^
 	(
-		self root
-			childrenNamed:	'GlobalSettings'
-	)
-		do:
-		[ :each |
-			^
-			(
+		(
+			self root
+				childrenNamed:	'GlobalSettings'
+		)
+			flatCollect:
+			[ :each |
 				each
 					property:	aString
 					ifAbsent:
 					[
-						^ aBlockClosure value.
-					]
-			) first.
+						#(  ).
+					].
+			]
+	)
+		ifEmpty:	aBlockClosure
+		ifNotEmpty:
+		[ :values |
+			values first.
 		].
-
-	^ aBlockClosure value.
 ]
 
 { #category : 'reading' }
@@ -145,18 +117,21 @@ DocumentSceneFbxRudesheim >> readRoot [
 	) asString = 'Kaydara FBX Binary'
 		ifFalse:
 		[
-			Error
-				signal:	'not a binary FBX file'.
+			self
+				error:	'not a binary FBX file'.
 		].
 
 	position := 23.
-	version := self nextUint32.
+
+	version :=
+		self
+			nextUnsigned:	4.
 
 	version < 7500
 		ifFalse:
 		[
-			Error
-				signal:	'FBX version ' , version printString , ' is not supported'.
+			self
+				error:	'FBX version ' , version printString , ' is not supported'.
 		].
 
 	nodes := OrderedCollection new.
@@ -182,14 +157,25 @@ DocumentSceneFbxRudesheim >> nextNodeInto: anOrderedCollection [
 	|
 
 	[
-		end := self nextUint32.
-		count := self nextUint32.
-		self nextUint32.
+		end :=
+			self
+				nextUnsigned:	4.
+
+		count :=
+			self
+				nextUnsigned:	4.
+
+		self
+			nextUnsigned:	4.
 
 		name :=
 		(
 			self
-				nextBytes:	self nextByte
+				next:
+				(
+					self
+						nextUnsigned:	1
+				)
 		) asString.
 
 		end = 0.
@@ -234,12 +220,20 @@ DocumentSceneFbxRudesheim >> nextProperty [
 		type
 	|
 
-	type := self nextByte asCharacter.
+	type :=
+	(
+		self
+			nextUnsigned:	1
+	) asCharacter.
 
 	type = $C
 		ifTrue:
 		[
-			^ self nextByte ~= 0.
+			^
+			(
+				self
+					nextUnsigned:	1
+			) ~= 0.
 		].
 
 	type = $Y
@@ -248,7 +242,7 @@ DocumentSceneFbxRudesheim >> nextProperty [
 			^
 			(
 				self
-					nextBytes:	2
+					next:	2
 			)
 				signedShortAt:	1.
 		].
@@ -259,7 +253,7 @@ DocumentSceneFbxRudesheim >> nextProperty [
 			^
 			(
 				self
-					nextBytes:	4
+					next:	4
 			)
 				signedLongAt:	1.
 		].
@@ -270,7 +264,7 @@ DocumentSceneFbxRudesheim >> nextProperty [
 			^
 			(
 				self
-					nextBytes:	8
+					next:	8
 			)
 				signedLongLongAt:	1.
 		].
@@ -281,7 +275,7 @@ DocumentSceneFbxRudesheim >> nextProperty [
 			^
 			(
 				self
-					nextBytes:	4
+					next:	4
 			)
 				float32AtOffset:	0.
 		].
@@ -292,7 +286,7 @@ DocumentSceneFbxRudesheim >> nextProperty [
 			^
 			(
 				self
-					nextBytes:	8
+					next:	8
 			)
 				doubleAt:	1.
 		].
@@ -303,7 +297,11 @@ DocumentSceneFbxRudesheim >> nextProperty [
 			^
 			(
 				self
-					nextBytes:	self nextUint32
+					next:
+					(
+						self
+							nextUnsigned:	4
+					)
 			) asString.
 		].
 
@@ -311,7 +309,11 @@ DocumentSceneFbxRudesheim >> nextProperty [
 		ifTrue:
 		[
 			^ self
-				nextBytes:	self nextUint32.
+				next:
+				(
+					self
+						nextUnsigned:	4
+				).
 		].
 
 	type = $d
@@ -374,8 +376,8 @@ DocumentSceneFbxRudesheim >> nextProperty [
 				].
 		].
 
-	^ Error
-		signal:	'unknown FBX property type ' , type asString.
+	^ self
+		error:	'unknown FBX property type ' , type asString.
 ]
 
 { #category : 'private' }
@@ -387,12 +389,23 @@ read: aBlockClosure [
 		data
 	|
 
-	count := self nextUint32.
-	isDeflated := self nextUint32 = 1.
+	count :=
+		self
+			nextUnsigned:	4.
+
+	isDeflated :=
+	(
+		self
+			nextUnsigned:	4
+	) = 1.
 
 	data :=
 		self
-			nextBytes:	self nextUint32.
+			next:
+			(
+				self
+					nextUnsigned:	4
+			).
 
 	isDeflated
 		ifTrue:
@@ -417,41 +430,3 @@ read: aBlockClosure [
 		].
 ]
 
-{ #category : 'private' }
-DocumentSceneFbxRudesheim >> nextByte [
-	|
-		byte
-	|
-
-	byte :=
-		self bytes
-			at:	self position + 1.
-
-	position := self position + 1.
-	^ byte.
-]
-
-{ #category : 'private' }
-DocumentSceneFbxRudesheim >> nextBytes: aSizeInteger [
-	|
-		answer
-	|
-
-	answer :=
-		self bytes
-			copyFrom:	self position + 1
-			to:	self position + aSizeInteger.
-
-	position := self position + aSizeInteger.
-	^ answer.
-]
-
-{ #category : 'private' }
-DocumentSceneFbxRudesheim >> nextUint32 [
-	^
-	(
-		self
-			nextBytes:	4
-	)
-		unsignedLongAt:	1.
-]

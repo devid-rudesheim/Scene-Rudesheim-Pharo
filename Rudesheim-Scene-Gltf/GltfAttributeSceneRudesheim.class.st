@@ -21,8 +21,8 @@ in: aDocumentSceneGltfRudesheim [
 			at:	self key
 			ifAbsent:
 			[
-				Error
-					signal:	'a mesh has no ' , self key.
+				self
+					error:	'a mesh has no ' , self key.
 			].
 
 	^ aDocumentSceneGltfRudesheim

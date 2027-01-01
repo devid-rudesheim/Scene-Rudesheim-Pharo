@@ -218,8 +218,8 @@ in: aDocumentSceneGltfRudesheim [
 	)
 		ifFalse:
 		[
-			Error
-				signal:	'unsupported interpolation: ' , interpolation.
+			self
+				error:	'unsupported interpolation: ' , interpolation.
 		].
 
 	times :=

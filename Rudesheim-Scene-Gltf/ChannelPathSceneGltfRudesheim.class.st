@@ -35,8 +35,8 @@ ChannelPathSceneGltfRudesheim class >> forKey: aString [
 		]
 		ifNone:
 		[
-			Error
-				signal:	'unknown animation path: ' , aString.
+			self
+				error:	'unknown animation path: ' , aString.
 		].
 ]
 

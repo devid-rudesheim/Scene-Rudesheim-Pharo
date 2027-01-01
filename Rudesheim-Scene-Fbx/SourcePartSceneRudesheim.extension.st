@@ -45,17 +45,13 @@ material: aMaterialSceneRudesheim [
 
 	placement := anAffineSceneRudesheim.
 
-	Rudesheim Scene Attribute geometric
-		do:
+	self
+		writeAttributes:	Rudesheim Scene Attribute geometric
+		reading:
 		[ :each |
-			each SourcePart
-				write:
-				(
-					each Fbx
-						read:	aMeshSceneFbxRudesheim
-						corners:	vertices asArray
-				)
-				to:	self.
+			each Fbx
+				read:	aMeshSceneFbxRudesheim
+				corners:	vertices asArray.
 		].
 
 	indices :=

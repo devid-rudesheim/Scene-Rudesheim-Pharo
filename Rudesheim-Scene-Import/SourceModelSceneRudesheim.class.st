@@ -243,3 +243,18 @@ SourceModelSceneRudesheim >> bindUnweightedParts [
 				bindToBone:	self bones size - 1.
 		].
 ]
+
+{ #category : 'instance creation' }
+SourceModelSceneRudesheim class >> fromDocumentReader: aDocumentReaderSceneRudesheim [
+	^ self new
+		setFromDocumentReader:	aDocumentReaderSceneRudesheim;
+		yourself.
+]
+
+{ #category : 'initialization' }
+SourceModelSceneRudesheim >> setFromDocumentReader: aDocumentReaderSceneRudesheim [
+	convention := aDocumentReaderSceneRudesheim convention.
+	parts := aDocumentReaderSceneRudesheim parts.
+	bones := aDocumentReaderSceneRudesheim bones.
+	bodies := aDocumentReaderSceneRudesheim bodies.
+]

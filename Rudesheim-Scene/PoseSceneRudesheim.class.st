@@ -75,21 +75,14 @@ motion: aMotionSceneRudesheim [
 
 { #category : 'accessing' }
 PoseSceneRudesheim >> collectTracksByName [
-	|
-		tracks
-	|
-
-	tracks := Dictionary new.
-
-	self motion boneTracks
-		do:
-		[ :each |
-			tracks
-				at:	each boneName
-				put:	each.
-		].
-
-	^ tracks.
+	^
+	(
+		self motion boneTracks
+			collect:
+			[ :each |
+				each boneName -> each.
+			]
+	) asDictionary.
 ]
 
 { #category : 'accessing' }

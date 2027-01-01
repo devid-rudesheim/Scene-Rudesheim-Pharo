@@ -17,8 +17,8 @@ ReaderSceneVmdRudesheim class >> canRead: aFileReference [
 { #category : 'reading' }
 ReaderSceneVmdRudesheim >> read: aSourceFileReference
 entry: aSourceManifestEntrySceneRudesheim [
-	^ Error
-		signal:	'a VMD file holds no model: ' , aSourceFileReference basename.
+	^ self
+		error:	'a VMD file holds no model: ' , aSourceFileReference basename.
 ]
 
 { #category : 'reading' }
@@ -33,8 +33,8 @@ ReaderSceneVmdRudesheim >> rigFor: aSourceManifestMotionEntrySceneRudesheim [
 	path isEmpty
 		ifTrue:
 		[
-			Error
-				signal:	'a VMD motion needs modelPath in the manifest'.
+			self
+				error:	'a VMD motion needs modelPath in the manifest'.
 		].
 
 	file :=

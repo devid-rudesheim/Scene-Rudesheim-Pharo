@@ -863,19 +863,18 @@ ConverterSceneRudesheimTest >> jointNamesOf: aGraphicsModelSceneRudesheim [
 	|
 
 	skeleton := aGraphicsModelSceneRudesheim skeleton.
-	names := Dictionary new.
 
-	skeleton names
-		doWithIndex:
-		[ :each :index |
-			names
-				at:
+	names :=
+	(
+		skeleton names
+			withIndexCollect:
+			[ :each :index |
 				(
 					skeleton jointSlots
 						signedLongAt:	( index - 1 ) * 4 + 1
-				)
-				put:	each.
-		].
+				) -> each.
+			]
+	) asDictionary.
 
 	^
 	(

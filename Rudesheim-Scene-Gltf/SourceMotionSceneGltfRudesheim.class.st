@@ -105,6 +105,7 @@ SourceMotionSceneGltfRudesheim >> checkMovesOnlySkeleton [
 		moving
 		pending
 		weightsPathGltfClass
+		strays
 	|
 
 	weightsPathGltfClass := Rudesheim Scene Gltf WeightsPath.
@@ -153,22 +154,25 @@ SourceMotionSceneGltfRudesheim >> checkMovesOnlySkeleton [
 				].
 		].
 
-	self channels
-		do:
+	strays :=
+	(
+		self channels
+			reject:
+			[ :each |
+				each path = weightsPathGltfClass.
+			]
+	)
+		reject:
 		[ :each |
-			each path = weightsPathGltfClass
-				ifFalse:
-				[
-					(
-						moving
-							includes:	each node
-					)
-						ifFalse:
-						[
-							Error
-								signal:	'an animation moves a node outside the skeleton: ' , each node printString.
-						].
-				].
+			moving
+				includes:	each node.
+		].
+
+	strays
+		ifNotEmpty:
+		[
+			self
+				error:	'an animation moves a node outside the skeleton: ' , strays first node printString.
 		].
 ]
 
@@ -277,8 +281,8 @@ SourceMotionSceneGltfRudesheim >> morphWeightsAt: aSecondsNumber [
 		]
 		ifFound:
 		[ :each |
-			Error
-				signal:	'two meshes animate a morph named ' , each.
+			self
+				error:	'two meshes animate a morph named ' , each.
 		].
 
 	^ weights asDictionary.

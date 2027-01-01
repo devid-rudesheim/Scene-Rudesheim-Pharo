@@ -3,11 +3,10 @@ Reads the meshes, materials and their pictures of a static FBX model (Y up, faci
 "
 Class {
 	#name : 'ReaderSceneFbxRudesheim',
-	#superclass : 'ReaderSceneRudesheim',
+	#superclass : 'DocumentReaderSceneRudesheim',
 	#instVars : [
 		'document',
-		'file',
-		'textures'
+		'file'
 	],
 	#category : 'Rudesheim-Scene-Fbx-Reader',
 	#package : 'Rudesheim-Scene-Fbx',
@@ -49,20 +48,6 @@ ReaderSceneFbxRudesheim >> file [
 		].
 ]
 
-{ #category : 'defaults' }
-ReaderSceneFbxRudesheim >> defaultTextures [
-	^ Dictionary new.
-]
-
-{ #category : 'accessing' }
-ReaderSceneFbxRudesheim >> textures [
-	^ textures
-		ifNil:
-		[
-			textures := self defaultTextures.
-		].
-]
-
 { #category : 'reading' }
 ReaderSceneFbxRudesheim >> open: aFileReference [
 	file := aFileReference.
@@ -74,34 +59,31 @@ ReaderSceneFbxRudesheim >> open: aFileReference [
 	self checkAxes.
 ]
 
-{ #category : 'reading' }
-ReaderSceneFbxRudesheim >> read: aSourceFileReference
-entry: aSourceManifestEntrySceneRudesheim [
-	self
-		open:	aSourceFileReference.
-
-	^ Rudesheim Scene SourceModel
-		fromFbxReader:	self.
-]
-
 { #category : 'testing' }
 ReaderSceneFbxRudesheim >> checkAxes [
-	#( #('UpAxis' 1) #('UpAxisSign' 1) #('FrontAxis' 2) #('FrontAxisSign' 1) #('CoordAxis' 0) #('CoordAxisSign' 1) )
-		do:
-		[ :each |
-			(
-				self document
-					setting:	each first
-					ifAbsent:
-					[
-						each second.
-					]
-			) = each second
-				ifFalse:
-				[
-					Error
-						signal:	'only Y up, +Z front FBX files are supported'.
-				].
+	|
+		isExpected
+	|
+
+	isExpected :=
+		#( #('UpAxis' 1) #('UpAxisSign' 1) #('FrontAxis' 2) #('FrontAxisSign' 1) #('CoordAxis' 0) #('CoordAxisSign' 1) )
+			allSatisfy:
+			[ :each |
+				(
+					self document
+						setting:	each first
+						ifAbsent:
+						[
+							each second.
+						]
+				) = each second.
+			].
+
+	isExpected
+		ifFalse:
+		[
+			self
+				error:	'only Y up, +Z front FBX files are supported'.
 		].
 ]
 
@@ -159,41 +141,34 @@ among: aCollection [
 		byId
 	|
 
-	byId := Dictionary new.
-
-	aCollection
-		do:
-		[ :each |
-			byId
-				at:	each id
-				put:	each.
-		].
+	byId :=
+	(
+		aCollection
+			collect:
+			[ :each |
+				each id -> each.
+			]
+	) asDictionary.
 
 	^
 	(
-		self document connections
+		(
+			self document connections
+				select:
+				[ :each |
+					each third = anIdInteger.
+				]
+		)
 			select:
 			[ :each |
-				each third = anIdInteger.
+				byId
+					includesKey:	each second.
 			]
 	)
-		flatCollect:
+		collect:
 		[ :each |
-			(
-				byId
-					includesKey:	each second
-			)
-				ifTrue:
-				[
-					{
-						byId
-							at:	each second
-					}.
-				]
-				ifFalse:
-				[
-					#(  ).
-				].
+			byId
+				at:	each second.
 		].
 ]
 
@@ -267,13 +242,8 @@ ReaderSceneFbxRudesheim >> partsOf: aNodeSceneFbxRudesheim [
 ReaderSceneFbxRudesheim >> placementOf: aNodeSceneFbxRudesheim [
 	"the model's own transform after those of the models it hangs under"
 	|
-		placement
 		parents
 	|
-
-	placement :=
-		self
-			localOf:	aNodeSceneFbxRudesheim.
 
 	parents :=
 	(
@@ -289,18 +259,20 @@ ReaderSceneFbxRudesheim >> placementOf: aNodeSceneFbxRudesheim [
 				].
 		].
 
-	parents
-		do:
-		[ :each |
-			placement :=
+	^ parents
+		inject:
+		(
+			self
+				localOf:	aNodeSceneFbxRudesheim
+		)
+		into:
+		[ :inner :each |
 			(
 				self
 					placementOf:	each
 			)
-				composedWith:	placement.
+				composedWith:	inner.
 		].
-
-	^ placement.
 ]
 
 { #category : 'converting' }
@@ -308,24 +280,14 @@ ReaderSceneFbxRudesheim >> localOf: aNodeSceneFbxRudesheim [
 	"translation after rotation (x, then y, then z) after scaling"
 	|
 		rotation
-		translation
-		scaling
-		affineClass
-		turn
+		quaternionClass
+		turns
 	|
 
 	self
 		checkTransformOf:	aNodeSceneFbxRudesheim.
 
-	affineClass := Rudesheim Scene Affine.
-
-	translation :=
-		aNodeSceneFbxRudesheim
-			property:	'Lcl Translation'
-			ifAbsent:
-			[
-				#( 0 0 0 ).
-			].
+	quaternionClass := Rudesheim Scene Quaternion.
 
 	rotation :=
 		aNodeSceneFbxRudesheim
@@ -335,116 +297,42 @@ ReaderSceneFbxRudesheim >> localOf: aNodeSceneFbxRudesheim [
 				#( 0 0 0 ).
 			].
 
-	scaling :=
-		aNodeSceneFbxRudesheim
-			property:	'Lcl Scaling'
-			ifAbsent:
-			[
-				#( 1 1 1 ).
-			].
-
-	turn :=
-		rotation
+	turns :=
+		#( #(1 0 0) #(0 1 0) #(0 0 1) )
+			with:	rotation asArray
 			collect:
-			[ :each |
-				each degreesToRadians.
+			[ :axis :degrees |
+				quaternionClass
+					axis:	axis
+					angle:	degrees degreesToRadians.
 			].
 
-	^
-	(
+	^ Rudesheim Scene Affine
+		translation:
 		(
-			(
-				affineClass
-					rows:
-					{
-						1.
-						0.
-						0.
-						translation first.
-						0.
-						1.
-						0.
-						translation second.
-						0.
-						0.
-						1.
-						translation third
-					}
-			)
-				composedWith:
-				(
-					affineClass
-						rows:
-						{
-							turn third cos.
-							turn third sin negated.
-							0.
-							0.
-							turn third sin.
-							turn third cos.
-							0.
-							0.
-							0.
-							0.
-							1.
-							0
-						}
-				)
+			aNodeSceneFbxRudesheim
+				property:	'Lcl Translation'
+				ifAbsent:
+				[
+					#( 0 0 0 ).
+				]
 		)
-			composedWith:
-			(
-				affineClass
-					rows:
-					{
-						turn second cos.
-						0.
-						turn second sin.
-						0.
-						0.
-						1.
-						0.
-						0.
-						turn second sin negated.
-						0.
-						turn second cos.
-						0
-					}
-			)
-	)
-		composedWith:
+		rotation:	turns third * turns second * turns first
+		scaling:
 		(
-			(
-				affineClass
-					rows:
-					{
-						1.
-						0.
-						0.
-						0.
-						0.
-						turn first cos.
-						turn first sin negated.
-						0.
-						0.
-						turn first sin.
-						turn first cos.
-						0
-					}
-			)
-				composedWith:
-				(
-					affineClass
-						scaleX:	scaling first
-						y:	scaling second
-						z:	scaling third
-				)
+			aNodeSceneFbxRudesheim
+				property:	'Lcl Scaling'
+				ifAbsent:
+				[
+					#( 1 1 1 ).
+				]
 		).
 ]
 
 { #category : 'testing' }
 ReaderSceneFbxRudesheim >> checkTransformOf: aNodeSceneFbxRudesheim [
 	#( 'PreRotation' 'PostRotation' 'RotationOffset' 'RotationPivot' 'ScalingOffset' 'ScalingPivot' 'GeometricTranslation' 'GeometricRotation' )
-		do:
+		detect:
 		[ :each |
 			(
 				(
@@ -459,12 +347,12 @@ ReaderSceneFbxRudesheim >> checkTransformOf: aNodeSceneFbxRudesheim [
 					[ :value |
 						value isZero.
 					]
-			)
-				ifFalse:
-				[
-					Error
-						signal:	each , ' is not supported'.
-				].
+			) not.
+		]
+		ifFound:
+		[ :each |
+			self
+				error:	each , ' is not supported'.
 		].
 ]
 
@@ -655,8 +543,8 @@ ReaderSceneFbxRudesheim >> textureFileNamed: aString [
 		at:	1
 		ifAbsent:
 		[
-			Error
-				signal:	'no picture ' , aString , ' for ' , self file basename.
+			self
+				error:	'no picture ' , aString , ' for ' , self file basename.
 		].
 ]
 
@@ -807,8 +695,8 @@ ReaderSceneFbxRudesheim >> boxOf: aNodeSceneFbxRudesheim [
 	)
 		ifFalse:
 		[
-			Error
-				signal:	aNodeSceneFbxRudesheim objectName , ' is not a box along the axes'.
+			self
+				error:	aNodeSceneFbxRudesheim objectName , ' is not a box along the axes'.
 		].
 
 	^

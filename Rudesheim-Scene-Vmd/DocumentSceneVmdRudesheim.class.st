@@ -3,10 +3,8 @@ The keys of a VMD file by the Shift-JIS bytes of their names, in file coordinate
 "
 Class {
 	#name : 'DocumentSceneVmdRudesheim',
-	#superclass : 'Object',
+	#superclass : 'ByteStreamSceneRudesheim',
 	#instVars : [
-		'bytes',
-		'position',
 		'boneKeys',
 		'morphKeys',
 		'switchKeys'
@@ -15,40 +13,6 @@ Class {
 	#package : 'Rudesheim-Scene-Vmd',
 	#tag : 'Reading'
 }
-
-{ #category : 'defaults' }
-DocumentSceneVmdRudesheim >> defaultBytes [
-	^ self
-		error:	'bytes is not set'.
-]
-
-{ #category : 'accessing' }
-DocumentSceneVmdRudesheim >> bytes [
-	^ bytes
-		ifNil:
-		[
-			bytes := self defaultBytes.
-		].
-]
-
-{ #category : 'defaults' }
-DocumentSceneVmdRudesheim >> defaultPosition [
-	^ 0.
-]
-
-{ #category : 'accessing' }
-DocumentSceneVmdRudesheim >> position [
-	^ position
-		ifNil:
-		[
-			position := self defaultPosition.
-		].
-]
-
-{ #category : 'accessing' }
-DocumentSceneVmdRudesheim >> position: anInteger [
-	position := anInteger.
-]
 
 { #category : 'defaults' }
 DocumentSceneVmdRudesheim >> defaultBoneKeys [
@@ -112,43 +76,6 @@ DocumentSceneVmdRudesheim class >> on: aByteArray [
 	^ self new
 		setBytes:	aByteArray;
 		yourself.
-]
-
-{ #category : 'reading' }
-DocumentSceneVmdRudesheim >> next: aCountInteger [
-	|
-		start
-		end
-	|
-
-	start := self position.
-	end := start + aCountInteger.
-
-	self bytes size < end
-		ifTrue:
-		[
-			Error
-				signal:	'unexpected end of the VMD file'.
-		].
-
-	self
-		position:	end.
-
-	^ self bytes
-		copyFrom:	start + 1
-		to:	end.
-]
-
-{ #category : 'reading' }
-DocumentSceneVmdRudesheim >> nextUnsigned: aSizeInteger [
-	^
-	(
-		self
-			next:	aSizeInteger
-	)
-		integerAt:	1
-		size:	aSizeInteger
-		signed:	false.
 ]
 
 { #category : 'reading' }
@@ -360,8 +287,8 @@ DocumentSceneVmdRudesheim >> read [
 	)
 		ifFalse:
 		[
-			Error
-				signal:	'not a VMD file'.
+			self
+				error:	'not a VMD file'.
 		].
 
 	nameLength := 20.
@@ -407,19 +334,15 @@ DocumentSceneVmdRudesheim >> read [
 			self readSwitchFrame.
 		].
 
-	{
-		self boneKeys.
-		self morphKeys.
-		self switchKeys
-	}
-		do:
-		[ :each |
-			each
-				do:
-				[ :keys |
-					keys sort.
-				].
-		].
+	(
+		{
+			self boneKeys.
+			self morphKeys.
+			self switchKeys
+		}
+			flatCollect:	#values
+	)
+		do:	#sort.
 ]
 
 { #category : 'accessing' }

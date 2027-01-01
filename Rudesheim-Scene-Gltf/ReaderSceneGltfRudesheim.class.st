@@ -3,11 +3,10 @@ glTF 2.0. Cameras, lights and the metallic roughness values are not read.
 "
 Class {
 	#name : 'ReaderSceneGltfRudesheim',
-	#superclass : 'ReaderSceneRudesheim',
+	#superclass : 'DocumentReaderSceneRudesheim',
 	#instVars : [
 		'document',
 		'globals',
-		'textures',
 		'bindPlacement'
 	],
 	#category : 'Rudesheim-Scene-Gltf-Reading',
@@ -50,20 +49,6 @@ ReaderSceneGltfRudesheim >> globals [
 ]
 
 { #category : 'defaults' }
-ReaderSceneGltfRudesheim >> defaultTextures [
-	^ Dictionary new.
-]
-
-{ #category : 'accessing' }
-ReaderSceneGltfRudesheim >> textures [
-	^ textures
-		ifNil:
-		[
-			textures := self defaultTextures.
-		].
-]
-
-{ #category : 'defaults' }
 ReaderSceneGltfRudesheim >> defaultBindPlacement [
 	^ self collectBindPlacement.
 ]
@@ -100,14 +85,10 @@ ReaderSceneGltfRudesheim class >> localOf: aDictionary [
 	|
 		affineClass
 		gltfClass
-		scalePathGltfClass
-		sceneNamespace
 	|
 
-	sceneNamespace := Rudesheim Scene.
-	affineClass := sceneNamespace Affine.
-	gltfClass := sceneNamespace Gltf.
-	scalePathGltfClass := gltfClass ScalePath.
+	affineClass := Rudesheim Scene Affine.
+	gltfClass := Rudesheim Scene Gltf.
 
 	(
 		aDictionary
@@ -123,40 +104,25 @@ ReaderSceneGltfRudesheim class >> localOf: aDictionary [
 				).
 		].
 
-	^
-	(
+	^ affineClass
+		translation:
 		(
-			sceneNamespace Quaternion
+			gltfClass TranslationPath
+				valueOf:	aDictionary
+		)
+		rotation:
+		(
+			Rudesheim Scene Quaternion
 				normalized:
 				(
 					gltfClass RotationPath
 						valueOf:	aDictionary
 				)
 		)
-			asAffineWithTranslation:
-			(
-				gltfClass TranslationPath
-					valueOf:	aDictionary
-			)
-	)
-		composedWith:
+		scaling:
 		(
-			affineClass
-				scaleX:
-				(
-					scalePathGltfClass
-						valueOf:	aDictionary
-				) first
-				y:
-				(
-					scalePathGltfClass
-						valueOf:	aDictionary
-				) second
-				z:
-				(
-					scalePathGltfClass
-						valueOf:	aDictionary
-				) third
+			gltfClass ScalePath
+				valueOf:	aDictionary
 		).
 ]
 
@@ -422,8 +388,8 @@ ReaderSceneGltfRudesheim >> bones [
 	) size
 		ifTrue:
 		[
-			Error
-				signal:	'more than one skin is not supported'.
+			self
+				error:	'more than one skin is not supported'.
 		].
 
 	inverses := self inverseBinds.
@@ -600,8 +566,8 @@ node: aNodeInteger [
 	)
 		ifFalse:
 		[
-			Error
-				signal:	'only triangle lists are supported'.
+			self
+				error:	'only triangle lists are supported'.
 		].
 
 	part := sceneNamespace SourcePart new.
@@ -630,21 +596,17 @@ node: aNodeInteger [
 			attributes := Rudesheim Scene Attribute all.
 		].
 
-	attributes
-		do:
+	part
+		writeAttributes:	attributes
+		reading:
 		[ :each |
-			each SourcePart
-				write:
+			each Gltf
+				read:
 				(
-					each Gltf
-						read:
-						(
-							aPrimitiveDictionary
-								at:	'attributes'
-						)
-						in:	self document
+					aPrimitiveDictionary
+						at:	'attributes'
 				)
-				to:	part.
+				in:	self document.
 		].
 
 	indices :=
@@ -745,16 +707,6 @@ ReaderSceneGltfRudesheim >> parts [
 		].
 ]
 
-{ #category : 'reading' }
-ReaderSceneGltfRudesheim >> read: aSourceFileReference
-entry: aSourceManifestEntrySceneRudesheim [
-	self
-		open:	aSourceFileReference.
-
-	^ Rudesheim Scene SourceModel
-		fromGltfReader:	self.
-]
-
 { #category : 'converting' }
 ReaderSceneGltfRudesheim >> morphNamesOf: aMeshDictionary [
 	|
@@ -819,8 +771,8 @@ ReaderSceneGltfRudesheim >> open: aSourceFileReference [
 	) isEmpty
 		ifFalse:
 		[
-			Error
-				signal:
+			self
+				error:
 					'required extensions are not supported: ' ,
 					(
 						self document
@@ -860,8 +812,8 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 	index < animations size
 		ifFalse:
 		[
-			Error
-				signal:	'there is no animation ' , index printString.
+			self
+				error:	'there is no animation ' , index printString.
 		].
 
 	^

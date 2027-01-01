@@ -375,8 +375,8 @@ PhysicsReaderScenePmxRudesheim >> readInto: aSourceModelSceneRudesheim [
 	self bytes position = self bytes bytes size
 		ifFalse:
 		[
-			Error
-				signal:	'bytes are left after the joints'.
+			self
+				error:	'bytes are left after the joints'.
 		].
 ]
 

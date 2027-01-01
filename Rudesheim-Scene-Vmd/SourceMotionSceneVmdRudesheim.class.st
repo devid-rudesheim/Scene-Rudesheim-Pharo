@@ -169,8 +169,8 @@ SourceMotionSceneVmdRudesheim >> checkMovesTheRig [
 			^ self.
 		].
 
-	Error
-		signal:	'the motion names no bone and no morph of the model'.
+	self
+		error:	'the motion names no bone and no morph of the model'.
 ]
 
 { #category : 'accessing' }

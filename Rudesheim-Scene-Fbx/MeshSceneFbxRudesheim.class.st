@@ -138,34 +138,41 @@ MeshSceneFbxRudesheim >> polygons [
 	|
 		vertexIndices
 		corners
-		polygons
-		start
+		ends
 	|
 
 	vertexIndices := self vertexIndices.
 	corners := self corners.
-	polygons := OrderedCollection new.
-	start := 1.
 
-	vertexIndices
-		doWithIndex:
-		[ :each :index |
-			each < 0
-				ifTrue:
-				[
-					polygons
-						add:
-						(
-							corners
-								copyFrom:	start
-								to:	index
-						).
-
-					start := index + 1.
-				].
+	"a negative number closes a polygon"
+	ends :=
+	(
+		1
+			to:	vertexIndices size
+	)
+		select:
+		[ :each |
+			(
+				vertexIndices
+					at:	each
+			) < 0.
 		].
 
-	^ polygons.
+	^ ends
+		withIndexCollect:
+		[ :end :index |
+			corners
+				copyFrom:
+				(
+					ends
+						at:	index - 1
+						ifAbsent:
+						[
+							0.
+						]
+				) + 1
+				to:	end.
+		].
 ]
 
 { #category : 'converting' }
@@ -204,7 +211,7 @@ MeshSceneFbxRudesheim >> trianglesByMaterial [
 		positionClass
 	|
 
-	polygonClass := Rudesheim Scene Fbx Polygon.
+	polygonClass := Rudesheim Scene Polygon.
 	positionClass := Rudesheim Scene Attribute Position Fbx.
 	polygons := self polygons.
 

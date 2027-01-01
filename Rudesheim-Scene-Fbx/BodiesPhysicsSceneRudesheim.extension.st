@@ -22,71 +22,83 @@ BodiesPhysicsSceneRudesheim class >> fromFbxReader: aReaderSceneFbxRudesheim [
 BodiesPhysicsSceneRudesheim >> setFromFbxReader: aReaderSceneFbxRudesheim
 models: anArray [
 	"still boxes (shape 1, mode 0, no mass) on the first bone, which collide with every group; sizes are half extents"
-	anArray
-		doWithIndex:
-		[ :each :index |
-			|
-				box
-				lowest
-				highest
-				offset
-			|
+	|
+		boxes
+		bytesClass
+	|
 
-			box :=
+	bytesClass := Rudesheim Scene Bytes.
+
+	boxes :=
+		anArray
+			collect:
+			[ :each |
 				aReaderSceneFbxRudesheim
 					boxOf:	each.
+			].
 
-			lowest := box first.
-			highest := box second.
-			offset := ( index - 1 ) * 12.
+	names :=
+	(
+		anArray
+			collect:	#objectName
+	) asArray.
 
-			names
-				at:	index
-				put:	each objectName.
+	shapes :=
+		ByteArray
+			new:	anArray size
+			withAll:	1.
 
-			shapes
-				at:	index
-				put:	1.
+	masks :=
+		bytesClass
+			bytesOfShorts:
+			(
+				anArray
+					collect:
+					[ :each |
+						65535.
+					]
+			).
 
-			masks
-				unsignedShortAt:	( index - 1 ) * 2 + 1
-				put:	65535.
+	rotations :=
+		bytesClass
+			bytesOfFloats:
+			(
+				anArray
+					flatCollect:
+					[ :each |
+						#( 0 0 0 1 ).
+					]
+			).
 
-			rotations
-				float32AtOffset:	( index - 1 ) * 16 + 12
-				put:	1.
+	sizes :=
+		bytesClass
+			bytesOfFloats:
+			(
+				boxes
+					flatCollect:
+					[ :box |
+						box second
+							with:	box first
+							collect:
+							[ :highest :lowest |
+								( highest - lowest ) asFloat / 2.
+							].
+					]
+			).
 
-			1
-				to:	3
-				do:
-				[ :axis |
-					sizes
-						float32AtOffset:	offset + ( ( axis - 1 ) * 4 )
-						put:
-						(
-							(
-								highest
-									at:	axis
-							) -
-							(
-								lowest
-									at:	axis
-							)
-						) asFloat / 2.
-
-					positions
-						float32AtOffset:	offset + ( ( axis - 1 ) * 4 )
-						put:
-						(
-							(
-								highest
-									at:	axis
-							) +
-							(
-								lowest
-									at:	axis
-							)
-						) asFloat / 2.
-				].
-		].
+	positions :=
+		bytesClass
+			bytesOfFloats:
+			(
+				boxes
+					flatCollect:
+					[ :box |
+						box second
+							with:	box first
+							collect:
+							[ :highest :lowest |
+								( highest + lowest ) asFloat / 2.
+							].
+					]
+			).
 ]

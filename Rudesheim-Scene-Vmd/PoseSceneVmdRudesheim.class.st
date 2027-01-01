@@ -515,20 +515,22 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 				distance
 			|
 
-			solver links
+			(
+				solver links
+					reject:
+					[ :each |
+						each bone = solver target.
+					]
+			)
 				do:
 				[ :each |
-					each bone = solver target
-						ifFalse:
-						[
-							self
-								turn:	each
-								towards:	goal
-								from:	target
-								solver:	solver
-								iteration:	iteration
-								planes:	planes.
-						].
+					self
+						turn:	each
+						towards:	goal
+						from:	target
+						solver:	solver
+						iteration:	iteration
+						planes:	planes.
 				].
 
 			distance :=

@@ -133,8 +133,8 @@ DocumentSceneGltfRudesheim >> bytesOfUri: aString [
 	)
 		ifTrue:
 		[
-			Error
-				signal:	'a uri leaves the model folder'.
+			self
+				error:	'a uri leaves the model folder'.
 		].
 
 	(
@@ -143,8 +143,8 @@ DocumentSceneGltfRudesheim >> bytesOfUri: aString [
 	)
 		ifTrue:
 		[
-			Error
-				signal:	'a uri leaves the model folder'.
+			self
+				error:	'a uri leaves the model folder'.
 		].
 
 	^

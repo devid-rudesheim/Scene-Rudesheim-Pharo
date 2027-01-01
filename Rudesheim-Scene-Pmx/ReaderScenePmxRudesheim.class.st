@@ -37,16 +37,12 @@ textures: aTextureArray [
 	morphClass := sceneNamespace Morph.
 	part := sceneNamespace SourcePart new.
 
-	Rudesheim Scene Attribute all
-		do:
+	part
+		writeAttributes:	Rudesheim Scene Attribute all
+		reading:
 		[ :each |
-			each SourcePart
-				write:
-				(
-					each PMX
-						read:	aSourceMikuSurfModel
-				)
-				to:	part.
+			each PMX
+				read:	aSourceMikuSurfModel.
 		].
 
 	^ part
@@ -221,8 +217,8 @@ solvers: aSolverArray [
 	)
 		ifTrue:
 		[
-			Error
-				signal:	'local append is not supported: ' , aMikuSurfBone name.
+			self
+				error:	'local append is not supported: ' , aMikuSurfBone name.
 		].
 
 	^ Rudesheim Scene Vmd RigBone

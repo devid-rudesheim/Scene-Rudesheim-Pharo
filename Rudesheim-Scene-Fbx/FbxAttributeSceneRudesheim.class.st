@@ -65,8 +65,8 @@ FbxAttributeSceneRudesheim class >> numbersIn: aMeshSceneFbxRudesheim [
 	) = 'ByPolygonVertex'
 		ifFalse:
 		[
-			Error
-				signal:	self key , ' is not given by polygon vertex'.
+			self
+				error:	self key , ' is not given by polygon vertex'.
 		].
 
 	cornerCount := aMeshSceneFbxRudesheim vertexIndices size.

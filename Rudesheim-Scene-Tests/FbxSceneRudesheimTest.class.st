@@ -653,7 +653,7 @@ FbxSceneRudesheimTest >> testConcavePolygonKeepsItsArea [
 		polygonClass
 	|
 
-	polygonClass := Rudesheim Scene Fbx Polygon.
+	polygonClass := Rudesheim Scene Polygon.
 
 	corners :=
 	(
@@ -735,7 +735,7 @@ FbxSceneRudesheimTest >> testPolygonWithoutWidthHasNoTriangle [
 	self
 		assert:
 		(
-			Rudesheim Scene Fbx Polygon
+			Rudesheim Scene Polygon
 				onPoints:	#( #(0 0 0) #(1 0 0) #(2 0 0) )
 		) triangles isEmpty.
 ]
