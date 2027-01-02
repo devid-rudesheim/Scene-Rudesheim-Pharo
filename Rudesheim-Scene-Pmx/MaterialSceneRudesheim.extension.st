@@ -14,8 +14,12 @@ MaterialSceneRudesheim >> setFromPmxDocument: aDocumentScenePmxRudesheim
 indexStart: aStartInteger [
 	|
 		flags
+		textures
+		materialClass
 	|
 
+	materialClass := self class.
+	textures := aDocumentScenePmxRudesheim textures.
 	name := aDocumentScenePmxRudesheim nextText.
 	"the English name"
 	aDocumentScenePmxRudesheim nextText.
@@ -51,23 +55,23 @@ indexStart: aStartInteger [
 			anyMask:	1.
 
 	baseTextures :=
-		self
+		materialClass
 			pmxTexturesAt:	aDocumentScenePmxRudesheim nextTextureIndex
-			in:	aDocumentScenePmxRudesheim textures.
+			in:	textures.
 
 	sphereTextures :=
-		self
+		materialClass
 			pmxTexturesAt:	aDocumentScenePmxRudesheim nextTextureIndex
-			in:	aDocumentScenePmxRudesheim textures.
+			in:	textures.
 
 	sphereMode :=
 		aDocumentScenePmxRudesheim
 			nextUnsigned:	1.
 
 	toonTextures :=
-		self
+		materialClass
 			pmxTexturesAt:	aDocumentScenePmxRudesheim nextToonTextureIndex
-			in:	aDocumentScenePmxRudesheim textures.
+			in:	textures.
 
 	"the memo"
 	aDocumentScenePmxRudesheim nextText.
@@ -113,7 +117,7 @@ values: aValueArray [
 ]
 
 { #category : '*Rudesheim-Scene-Pmx' }
-MaterialSceneRudesheim >> pmxTexturesAt: anIndexInteger
+MaterialSceneRudesheim class >> pmxTexturesAt: anIndexInteger
 in: aTextureArray [
 	"none for -1"
 	-1 < anIndexInteger

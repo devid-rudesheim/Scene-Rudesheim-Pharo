@@ -18,10 +18,7 @@ MorphSceneRudesheim class >> fromPmxMorph: aMorphScenePmxRudesheim [
 				bytesOfIntegers:
 				(
 					offsets
-						collect:
-						[ :each |
-							each first.
-						]
+						collect:	#first
 				)
 		)
 		deltas:
@@ -30,10 +27,7 @@ MorphSceneRudesheim class >> fromPmxMorph: aMorphScenePmxRudesheim [
 				bytesOfFloats:
 				(
 					offsets
-						flatCollect:
-						[ :each |
-							each allButFirst.
-						]
+						flatCollect:	#allButFirst
 				)
 		).
 ]

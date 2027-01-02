@@ -634,6 +634,7 @@ PmxSceneRudesheimTest >> write: aByteArray [
 	"the model file in a folder of its own, with its pictures"
 	|
 		folder
+		model
 	|
 
 	folder := FileLocator temp asFileReference / 'rudesheim-scene-pmx-test'.
@@ -654,35 +655,40 @@ PmxSceneRudesheimTest >> write: aByteArray [
 				nextPutAll:	self targa.
 		].
 
-	folder / 'model.pmx'
+	model := folder / 'model.pmx'.
+
+	model
 		binaryWriteStreamDo:
 		[ :stream |
 			stream
 				nextPutAll:	aByteArray.
 		].
 
-	^ folder / 'model.pmx'.
+	^ model.
 ]
 
 { #category : 'fixtures' }
 PmxSceneRudesheimTest >> sourceModel [
 	|
+		sceneNamespace
 		entry
 		file
 	|
+
+	sceneNamespace := Rudesheim Scene.
 
 	file :=
 		self
 			write:	self bytes.
 
-	entry := Rudesheim Scene ManifestEntry new.
+	entry := sceneNamespace ManifestEntry new.
 
 	entry
 		appliedMorphNames:	#( 'tint' ).
 
 	^
 	(
-		Rudesheim Scene Reader
+		sceneNamespace Reader
 			for:	file
 	)
 		read:	file
@@ -693,35 +699,35 @@ PmxSceneRudesheimTest >> sourceModel [
 PmxSceneRudesheimTest >> testReadsEveryWayOfWeighting [
 	|
 		part
-		weights
-		indices
+		spherical
 		bytesClass
 	|
 
 	bytesClass := Rudesheim Scene Bytes.
 	part := self sourceModel parts first.
-
-	weights :=
-		bytesClass
-			floatsOf:	part jointWeights.
-
-	indices :=
-		bytesClass
-			unsignedShortsOf:	part jointIndices.
+	spherical := part sphericalDeform.
 
 	self
-		assert:	weights asArray
+		assert:
+		(
+			bytesClass
+				floatsOf:	part jointWeights
+		) asArray
 		equals:	#( 1.0 0.0 0.0 0.0 0.25 0.75 0.0 0.0 0.5 0.25 0.25 0.0 0.75 0.25 0.0 0.0 1.0 0.0 0.0 0.0 ).
 
 	self
-		assert:	indices asArray
+		assert:
+		(
+			bytesClass
+				unsignedShortsOf:	part jointIndices
+		) asArray
 		equals:	#( 1 0 0 0 1 2 0 0 0 1 2 0 0 1 0 0 2 1 0 0 ).
 
 	self
 		assert:
 		(
 			bytesClass
-				unsignedLongsOf:	part sphericalDeform vertexIndices
+				unsignedLongsOf:	spherical vertexIndices
 		) asArray
 		equals:	#( 3 ).
 
@@ -729,7 +735,7 @@ PmxSceneRudesheimTest >> testReadsEveryWayOfWeighting [
 		assert:
 		(
 			bytesClass
-				floatsOf:	part sphericalDeform parameters
+				floatsOf:	spherical parameters
 		) asArray
 		equals:	#( 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 ).
 ]
@@ -788,12 +794,10 @@ PmxSceneRudesheimTest >> testReadsMaterialAndPictures [
 	|
 		material
 		bitmap
-		targa
 	|
 
 	material := self sourceModel parts first materials first.
 	bitmap := material baseTextures first.
-	targa := material toonTextures first.
 
 	self
 		assert:	material diffuse asArray
@@ -829,7 +833,7 @@ PmxSceneRudesheimTest >> testReadsMaterialAndPictures [
 		assert:	bitmap isClamped.
 
 	self
-		assert:	targa pixels
+		assert:	material toonTextures first pixels
 		equals:	#[30 20 10 40 30 20 10 40 30 20 10 40 30 20 10 40].
 ]
 
@@ -847,10 +851,7 @@ PmxSceneRudesheimTest >> testKeepsOnlyMorphsThatMoveVertices [
 		assert:
 		(
 			morphs
-				collect:
-				[ :each |
-					each name.
-				]
+				collect:	#name
 		) asArray
 		equals:	#( 'move' 'group' ).
 
@@ -875,36 +876,35 @@ PmxSceneRudesheimTest >> testKeepsOnlyMorphsThatMoveVertices [
 PmxSceneRudesheimTest >> testReadsBonesBodiesAndJoints [
 	|
 		model
-		bytesClass
+		bones
+		bodies
 	|
 
-	bytesClass := Rudesheim Scene Bytes.
 	model := self sourceModel.
+	bones := model bones.
+	bodies := model bodies.
 
 	self
 		assert:
 		(
-			model bones
-				collect:
-				[ :each |
-					each name.
-				]
+			bones
+				collect:	#name
 		) asArray
 		equals:	#( 'root' 'ik' 'follow' ).
 
 	self
-		assert:	model bones second parent
+		assert:	bones second parent
 		equals:	0.
 
 	self
-		assert:	model bodies names first
+		assert:	bodies names first
 		equals:	'body'.
 
 	self
 		assert:
 		(
-			bytesClass
-				floats:	model bodies sizes
+			Rudesheim Scene Bytes
+				floats:	bodies sizes
 				at:	0
 				size:	3
 		) asArray
@@ -919,7 +919,10 @@ PmxSceneRudesheimTest >> testReadsBonesBodiesAndJoints [
 PmxSceneRudesheimTest >> testReadsTheRig [
 	|
 		rig
+		bones
 		solver
+		link
+		follower
 	|
 
 	rig :=
@@ -930,7 +933,10 @@ PmxSceneRudesheimTest >> testReadsTheRig [
 					write:	self bytes
 			).
 
-	solver := rig bones second inverseKinematics first.
+	bones := rig bones.
+	solver := bones second inverseKinematics first.
+	link := solver links first.
+	follower := bones third.
 
 	self
 		assert:	rig morphNames asArray
@@ -945,36 +951,43 @@ PmxSceneRudesheimTest >> testReadsTheRig [
 		equals:	4.
 
 	self
-		assert:	solver links first bone
+		assert:	link bone
 		equals:	1.
 
 	self
-		assert:	solver links first lower asArray
+		assert:	link lower asArray
 		equals:	#( -1.0 0.0 0.0 ).
 
 	self
-		assert:	rig bones third appendSource
+		assert:	follower appendSource
 		equals:	0.
 
 	self
-		assert:	rig bones third appendRatio
+		assert:	follower appendRatio
 		equals:	0.5.
 ]
 
 { #category : 'tests' }
 PmxSceneRudesheimTest >> testBuildsADatabase [
 	|
-		file
+		sceneNamespace
 		folder
+		manifest
+		database
 	|
 
-	file :=
+	sceneNamespace := Rudesheim Scene.
+
+	folder :=
+	(
 		self
-			write:	self bytes.
+			write:	self bytes
+	) parent.
 
-	folder := file parent.
+	manifest := folder / 'manifest.ston'.
+	database := folder / 'assets.soil'.
 
-	folder / 'manifest.ston'
+	manifest
 		writeStreamDo:
 		[ :stream |
 			stream
@@ -982,14 +995,14 @@ PmxSceneRudesheimTest >> testBuildsADatabase [
 		].
 
 	(
-		Rudesheim Scene Builder
-			onManifest:	folder / 'manifest.ston'
+		sceneNamespace Builder
+			onManifest:	manifest
 	)
-		buildInto:	folder / 'assets.soil'.
+		buildInto:	database.
 
 	(
-		Rudesheim Scene Store
-			onPath:	folder / 'assets.soil'
+		sceneNamespace Store
+			onPath:	database
 	)
 		readDo:
 		[ :catalog |
@@ -1025,20 +1038,23 @@ PmxSceneRudesheimTest >> testRejectsAnotherFile [
 { #category : 'tests' }
 PmxSceneRudesheimTest >> testRejectsBytesLeftOver [
 	|
+		sceneNamespace
 		entry
 		file
 	|
+
+	sceneNamespace := Rudesheim Scene.
 
 	file :=
 		self
 			write:	self bytes , #[0].
 
-	entry := Rudesheim Scene ManifestEntry new.
+	entry := sceneNamespace ManifestEntry new.
 
 	self
 		should:
 		[
-			Rudesheim Scene PMX Reader new
+			sceneNamespace PMX Reader new
 				read:	file
 				entry:	entry.
 		]

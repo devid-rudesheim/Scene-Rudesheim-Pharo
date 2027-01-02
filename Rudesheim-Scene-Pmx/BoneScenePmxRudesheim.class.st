@@ -149,6 +149,10 @@ BoneScenePmxRudesheim >> isLocalAppended [
 
 { #category : 'initialization' }
 BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
+	|
+		bits
+	|
+
 	name := aDocumentScenePmxRudesheim nextText.
 	"the English name"
 	aDocumentScenePmxRudesheim nextText.
@@ -170,8 +174,10 @@ BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 	self
 		skipTailFrom:	aDocumentScenePmxRudesheim.
 
+	bits := self flags.
+
 	(
-		flags
+		bits
 			anyMask:	16r300
 	)
 		ifTrue:
@@ -187,7 +193,7 @@ BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 
 	"fixed axis, local axes and external parent"
 	(
-		flags
+		bits
 			anyMask:	16r400
 	)
 		ifTrue:
@@ -197,7 +203,7 @@ BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 		].
 
 	(
-		flags
+		bits
 			anyMask:	16r800
 	)
 		ifTrue:
@@ -207,7 +213,7 @@ BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 		].
 
 	(
-		flags
+		bits
 			anyMask:	16r2000
 	)
 		ifTrue:
@@ -217,7 +223,7 @@ BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 		].
 
 	(
-		flags
+		bits
 			anyMask:	16r20
 	)
 		ifTrue:

@@ -44,5 +44,5 @@ pixels: aByteArray [
 	extent := anExtentPoint.
 	pixels := aByteArray.
 	"narrow pictures are toon ramps"
-	isClamped := anExtentPoint x <= 32.
+	isClamped := 32 >= anExtentPoint x.
 ]

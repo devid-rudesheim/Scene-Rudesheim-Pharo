@@ -117,26 +117,16 @@ ReaderScenePmxRudesheim >> parts [
 { #category : 'accessing' }
 ReaderScenePmxRudesheim >> bones [
 	|
-		affineClass
-		sceneNamespace
 		sourceBoneClass
 	|
 
-	sceneNamespace := Rudesheim Scene.
-	affineClass := sceneNamespace Affine.
-	sourceBoneClass := sceneNamespace SourceBone.
+	sourceBoneClass := Rudesheim Scene SourceBone.
 
 	^ self document bones
 		collect:
 		[ :each |
 			sourceBoneClass
-				name:	each name
-				parent:	each parent
-				rest:
-				(
-					affineClass
-						fromPmxHead:	each head
-				).
+				fromPmxBone:	each.
 		].
 ]
 
@@ -153,7 +143,7 @@ ReaderScenePmxRudesheim >> joints [
 { #category : 'reading' }
 ReaderScenePmxRudesheim >> readRig: aFileReference [
 	|
-		document
+		modelDocument
 		rigBoneClass
 		vmdClass
 		sceneNamespace
@@ -163,7 +153,7 @@ ReaderScenePmxRudesheim >> readRig: aFileReference [
 	vmdClass := sceneNamespace Vmd.
 	rigBoneClass := vmdClass RigBone.
 
-	document :=
+	modelDocument :=
 		sceneNamespace PMX Document
 			onFile:	aFileReference
 			appliedMorphNames:	#(  ).
@@ -171,7 +161,7 @@ ReaderScenePmxRudesheim >> readRig: aFileReference [
 	^ vmdClass Rig
 		bones:
 		(
-			document bones
+			modelDocument bones
 				collect:
 				[ :each |
 					rigBoneClass
@@ -180,11 +170,8 @@ ReaderScenePmxRudesheim >> readRig: aFileReference [
 		)
 		morphNames:
 		(
-			document morphs
-				collect:
-				[ :each |
-					each name.
-				]
+			modelDocument morphs
+				collect:	#name
 		)
 		convention:	self convention.
 ]

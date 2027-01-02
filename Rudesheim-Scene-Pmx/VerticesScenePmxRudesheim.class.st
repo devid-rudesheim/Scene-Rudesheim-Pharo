@@ -29,21 +29,29 @@ VerticesScenePmxRudesheim class >> count: aCountInteger [
 
 { #category : 'initialization' }
 VerticesScenePmxRudesheim >> setCount: aCountInteger [
+	|
+		vectors
+		pairs
+	|
+
+	vectors := aCountInteger * 12.
+	pairs := aCountInteger * 8.
+
 	positions :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectors.
 
 	normals :=
 		ByteArray
-			new:	aCountInteger * 12.
+			new:	vectors.
 
 	textureCoordinates :=
 		ByteArray
-			new:	aCountInteger * 8.
+			new:	pairs.
 
 	jointIndices :=
 		ByteArray
-			new:	aCountInteger * 8.
+			new:	pairs.
 
 	jointWeights :=
 		ByteArray
@@ -168,13 +176,21 @@ VerticesScenePmxRudesheim >> sphericalParameters [
 
 { #category : 'defaults' }
 VerticesScenePmxRudesheim >> defaultDeformTypes [
+	|
+		pmxClass
+		quadDeform
+	|
+
+	pmxClass := Rudesheim Scene PMX.
+	quadDeform := pmxClass QuadDeform.
+
 	^
 	{
-		Rudesheim Scene PMX SingleDeform.
-		Rudesheim Scene PMX PairDeform.
-		Rudesheim Scene PMX QuadDeform.
-		Rudesheim Scene PMX SphericalDeform.
-		Rudesheim Scene PMX QuadDeform
+		pmxClass SingleDeform.
+		pmxClass PairDeform.
+		quadDeform.
+		pmxClass SphericalDeform.
+		quadDeform
 	}.
 ]
 
@@ -188,14 +204,20 @@ VerticesScenePmxRudesheim >> deformTypes [
 ]
 
 { #category : 'reading' }
-VerticesScenePmxRudesheim >> copy: aSizeInteger
+VerticesScenePmxRudesheim class >> copy: aSizeInteger
 from: aDocumentScenePmxRudesheim
 into: aTargetByteArray
 at: anIndexInteger [
 	"the next record of a column, as it is in the file"
+	|
+		start
+	|
+
+	start := anIndexInteger * aSizeInteger.
+
 	aTargetByteArray
-		replaceFrom:	anIndexInteger * aSizeInteger + 1
-		to:	( anIndexInteger + 1 ) * aSizeInteger
+		replaceFrom:	start + 1
+		to:	start + aSizeInteger
 		with:
 		(
 			aDocumentScenePmxRudesheim
@@ -207,19 +229,25 @@ at: anIndexInteger [
 { #category : 'reading' }
 VerticesScenePmxRudesheim >> readFrom: aDocumentScenePmxRudesheim
 at: anIndexInteger [
-	self
+	|
+		verticesClass
+	|
+
+	verticesClass := self class.
+
+	verticesClass
 		copy:	12
 		from:	aDocumentScenePmxRudesheim
 		into:	self positions
 		at:	anIndexInteger.
 
-	self
+	verticesClass
 		copy:	12
 		from:	aDocumentScenePmxRudesheim
 		into:	self normals
 		at:	anIndexInteger.
 
-	self
+	verticesClass
 		copy:	8
 		from:	aDocumentScenePmxRudesheim
 		into:	self textureCoordinates
@@ -240,7 +268,7 @@ at: anIndexInteger [
 		into:	self
 		at:	anIndexInteger.
 
-	self
+	verticesClass
 		copy:	4
 		from:	aDocumentScenePmxRudesheim
 		into:	self edgeScales
@@ -252,11 +280,17 @@ VerticesScenePmxRudesheim >> bones: aBoneArray
 weights: aWeightArray
 at: anIndexInteger [
 	"up to four of each; the rest stay zero, as does a bone numbered -1"
+	|
+		start
+	|
+
+	start := anIndexInteger * 4 - 1.
+
 	aBoneArray
 		doWithIndex:
 		[ :each :index |
 			self jointIndices
-				unsignedShortAt:	( anIndexInteger * 4 + index - 1 ) * 2 + 1
+				unsignedShortAt:	( start + index ) * 2 + 1
 				put:
 				(
 					each
@@ -268,7 +302,7 @@ at: anIndexInteger [
 		doWithIndex:
 		[ :each :index |
 			self jointWeights
-				float32AtOffset:	( anIndexInteger * 4 + index - 1 ) * 4
+				float32AtOffset:	( start + index ) * 4
 				put:	each asFloat.
 		].
 ]

@@ -46,7 +46,7 @@ from: aDocumentScenePmxRudesheim [
 
 	targets := aDocumentScenePmxRudesheim materials.
 
-	material < 0
+	0 > material
 		ifFalse:
 		[
 			targets :=

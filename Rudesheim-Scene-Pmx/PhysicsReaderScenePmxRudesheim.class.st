@@ -88,20 +88,26 @@ PhysicsReaderScenePmxRudesheim >> read [
 
 { #category : 'reading' }
 PhysicsReaderScenePmxRudesheim >> skipDisplayFrames [
+	|
+		source
+	|
+
+	source := self document.
+
 	(
-		self document
+		source
 			nextSigned:	4
 	)
 		timesRepeat:
 		[
-			self document nextText.
-			self document nextText.
+			source nextText.
+			source nextText.
 
-			self document
+			source
 				skip:	1.
 
 			(
-				self document
+				source
 					nextSigned:	4
 			)
 				timesRepeat:
@@ -110,19 +116,19 @@ PhysicsReaderScenePmxRudesheim >> skipDisplayFrames [
 						size
 					|
 
-					size := self document morphIndexSize.
+					size := source morphIndexSize.
 
 					0 =
 					(
-						self document
+						source
 							nextUnsigned:	1
 					)
 						ifTrue:
 						[
-							size := self document boneIndexSize.
+							size := source boneIndexSize.
 						].
 
-					self document
+					source
 						skip:	size.
 				].
 		].
@@ -187,19 +193,21 @@ PhysicsReaderScenePmxRudesheim >> nextQuaternion [
 PhysicsReaderScenePmxRudesheim >> readBodies [
 	|
 		count
-		bodies
+		columns
 		bytesClass
 		sceneNamespace
+		source
 	|
 
+	source := self document.
 	sceneNamespace := Rudesheim Scene.
 	bytesClass := sceneNamespace Bytes.
 
 	count :=
-		self document
+		source
 			nextSigned:	4.
 
-	bodies :=
+	columns :=
 		sceneNamespace BodiesPhysics
 			count:	count.
 
@@ -215,47 +223,47 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 			row := index + 1.
 			offset := index * 4.
 
-			bodies names
+			columns names
 				at:	row
-				put:	self document nextText.
+				put:	source nextText.
 
-			self document nextText.
+			source nextText.
 
-			bodies bones
+			columns bones
 				signedLongAt:	offset + 1
 				put:
 				(
-					self document
-						nextSigned:	self document boneIndexSize
+					source
+						nextSigned:	source boneIndexSize
 				).
 
-			bodies groups
+			columns groups
 				at:	row
 				put:
 				(
-					self document
+					source
 						nextUnsigned:	1
 				).
 
-			bodies masks
+			columns masks
 				unsignedShortAt:	index * 2 + 1
 				put:
 				(
-					self document
+					source
 						nextUnsigned:	2
 				).
 
-			bodies shapes
+			columns shapes
 				at:	row
 				put:
 				(
-					self document
+					source
 						nextUnsigned:	1
 				).
 
 			{
-				bodies sizes.
-				bodies positions
+				columns sizes.
+				columns positions
 			}
 				do:
 				[ :each |
@@ -264,59 +272,61 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 						at:	index
 						put:
 						(
-							self document
+							source
 								nextFloats:	3
 						).
 				].
 
 			bytesClass
-				floats:	bodies rotations
+				floats:	columns rotations
 				at:	index
 				put:	self nextQuaternion.
 
 			{
-				bodies masses.
-				bodies linearDampings.
-				bodies angularDampings.
-				bodies restitutions.
-				bodies frictions
+				columns masses.
+				columns linearDampings.
+				columns angularDampings.
+				columns restitutions.
+				columns frictions
 			}
 				do:
 				[ :each |
 					each
 						float32AtOffset:	offset
-						put:	self document nextFloat.
+						put:	source nextFloat.
 				].
 
-			bodies modes
+			columns modes
 				at:	row
 				put:
 				(
-					self document
+					source
 						nextUnsigned:	1
 				).
 		].
 
-	^ bodies.
+	^ columns.
 ]
 
 { #category : 'reading' }
 PhysicsReaderScenePmxRudesheim >> readJoints [
 	|
 		count
-		joints
+		columns
 		bytesClass
 		sceneNamespace
+		source
 	|
 
+	source := self document.
 	sceneNamespace := Rudesheim Scene.
 	bytesClass := sceneNamespace Bytes.
 
 	count :=
-		self document
+		source
 			nextSigned:	4.
 
-	joints :=
+	columns :=
 		sceneNamespace JointsPhysics
 			count:	count.
 
@@ -326,60 +336,62 @@ PhysicsReaderScenePmxRudesheim >> readJoints [
 		[ :index |
 			|
 				row
+				offset
 			|
 
 			row := index + 1.
+			offset := index * 4 + 1.
 
-			joints names
+			columns names
 				at:	row
-				put:	self document nextText.
+				put:	source nextText.
 
-			self document nextText.
+			source nextText.
 
-			joints types
+			columns types
 				at:	row
 				put:
 				(
-					self document
+					source
 						nextUnsigned:	1
 				).
 
 			{
-				joints bodiesA.
-				joints bodiesB
+				columns bodiesA.
+				columns bodiesB
 			}
 				do:
 				[ :each |
 					each
-						signedLongAt:	index * 4 + 1
+						signedLongAt:	offset
 						put:
 						(
-							self document
-								nextSigned:	self document rigidBodyIndexSize
+							source
+								nextSigned:	source rigidBodyIndexSize
 						).
 				].
 
 			bytesClass
-				floats:	joints positions
+				floats:	columns positions
 				at:	index
 				put:
 				(
-					self document
+					source
 						nextFloats:	3
 				).
 
 			bytesClass
-				floats:	joints rotations
+				floats:	columns rotations
 				at:	index
 				put:	self nextQuaternion.
 
 			{
-				joints translationLower.
-				joints translationUpper.
-				joints rotationLower.
-				joints rotationUpper.
-				joints translationSprings.
-				joints rotationSprings
+				columns translationLower.
+				columns translationUpper.
+				columns rotationLower.
+				columns rotationUpper.
+				columns translationSprings.
+				columns rotationSprings
 			}
 				do:
 				[ :each |
@@ -388,11 +400,11 @@ PhysicsReaderScenePmxRudesheim >> readJoints [
 						at:	index
 						put:
 						(
-							self document
+							source
 								nextFloats:	3
 						).
 				].
 		].
 
-	^ joints.
+	^ columns.
 ]

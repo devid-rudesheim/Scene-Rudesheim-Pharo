@@ -43,62 +43,24 @@ pixelSize: aPixelSizeInteger [
 		whileTrue:
 		[
 			|
-				control
-				count
-				chunk
+				packet
+				end
 			|
 
-			control :=
-				aByteStreamSceneRudesheim
-					nextUnsigned:	1.
+			packet :=
+				self
+					packetFrom:	aByteStreamSceneRudesheim
+					pixelSize:	aPixelSizeInteger.
 
-			count :=
-			(
-				control
-					bitAnd:	127
-			) + 1.
+			end := filled + packet size.
 
-			(
-				control
-					anyMask:	128
-			)
-				ifTrue:
-				[
-					chunk :=
-						aByteStreamSceneRudesheim
-							next:	aPixelSizeInteger.
+			raw
+				replaceFrom:	filled + 1
+				to:	end
+				with:	packet
+				startingAt:	1.
 
-					count
-						timesRepeat:
-						[
-							raw
-								replaceFrom:	filled + 1
-								to:	filled + aPixelSizeInteger
-								with:	chunk
-								startingAt:	1.
-
-							filled := filled + aPixelSizeInteger.
-						].
-				].
-
-			(
-				control
-					anyMask:	128
-			)
-				ifFalse:
-				[
-					raw
-						replaceFrom:	filled + 1
-						to:	filled + ( count * aPixelSizeInteger )
-						with:
-						(
-							aByteStreamSceneRudesheim
-								next:	count * aPixelSizeInteger
-						)
-						startingAt:	1.
-
-					filled := filled + ( count * aPixelSizeInteger ).
-				].
+			filled := end.
 		].
 
 	^ raw.
@@ -143,9 +105,11 @@ pixelSize: aPixelSizeInteger [
 { #category : 'decoding' }
 TargaDecoderScenePmxRudesheim class >> decode: aByteArray [
 	|
+		sceneNamespace
 		stream
 		width
 		height
+		pixelCount
 		depth
 		descriptor
 		pixelSize
@@ -163,8 +127,10 @@ TargaDecoderScenePmxRudesheim class >> decode: aByteArray [
 				error:	'colour mapped TGA'.
 		].
 
+	sceneNamespace := Rudesheim Scene.
+
 	stream :=
-		Rudesheim Scene ByteStream
+		sceneNamespace ByteStream
 			on:	aByteArray.
 
 	stream
@@ -197,20 +163,21 @@ TargaDecoderScenePmxRudesheim class >> decode: aByteArray [
 		].
 
 	pixelSize := depth // 8.
+	pixelCount := width * height.
 
 	raw :=
 		self
 			rawPixels:	aByteArray
-			size:	width * height * pixelSize
+			size:	pixelCount * pixelSize
 			pixelSize:	pixelSize.
 
 	pixels :=
 		ByteArray
-			new:	width * height * 4
+			new:	pixelCount * 4
 			withAll:	255.
 
 	0
-		to:	width * height - 1
+		to:	pixelCount - 1
 		do:
 		[ :each |
 			|
@@ -221,32 +188,13 @@ TargaDecoderScenePmxRudesheim class >> decode: aByteArray [
 			source := each * pixelSize.
 			target := each * 4.
 
-			"blue, green, red in the file"
-			pixels
-				at:	target + 1
-				put:
-				(
-					raw
-						at:	source + 3
-				).
+			self
+				copyColour:	raw
+				at:	source
+				into:	pixels
+				at:	target.
 
-			pixels
-				at:	target + 2
-				put:
-				(
-					raw
-						at:	source + 2
-				).
-
-			pixels
-				at:	target + 3
-				put:
-				(
-					raw
-						at:	source + 1
-				).
-
-			pixelSize = 4
+			4 = pixelSize
 				ifTrue:
 				[
 					pixels
@@ -273,7 +221,53 @@ TargaDecoderScenePmxRudesheim class >> decode: aByteArray [
 					height:	height.
 		].
 
-	^ Rudesheim Scene Texture
+	^ sceneNamespace Texture
 		pmxExtent:	width @ height
 		pixels:	pixels.
+]
+
+{ #category : 'decoding' }
+TargaDecoderScenePmxRudesheim class >> packetFrom: aByteStreamSceneRudesheim
+pixelSize: aPixelSizeInteger [
+	"the pixels of the next packet: as they are, or one of them repeated"
+	|
+		control
+		count
+		pixel
+	|
+
+	control :=
+		aByteStreamSceneRudesheim
+			nextUnsigned:	1.
+
+	count :=
+	(
+		control
+			bitAnd:	127
+	) + 1.
+
+	(
+		control
+			anyMask:	128
+	)
+		ifFalse:
+		[
+			^ aByteStreamSceneRudesheim
+				next:	count * aPixelSizeInteger.
+		].
+
+	pixel :=
+		aByteStreamSceneRudesheim
+			next:	aPixelSizeInteger.
+
+	^ ByteArray
+		streamContents:
+		[ :stream |
+			count
+				timesRepeat:
+				[
+					stream
+						nextPutAll:	pixel.
+				].
+		].
 ]

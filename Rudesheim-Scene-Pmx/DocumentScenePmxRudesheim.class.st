@@ -34,10 +34,7 @@ appliedMorphNames: aNameArray [
 		onBytes:
 		(
 			aFileReference
-				binaryReadStreamDo:
-				[ :stream |
-					stream upToEnd.
-				]
+				binaryReadStreamDo:	#upToEnd
 		)
 		folder:	aFileReference parent
 		appliedMorphNames:	aNameArray.
@@ -330,7 +327,13 @@ DocumentScenePmxRudesheim >> nextCounted: aBlockClosure [
 { #category : 'reading' }
 DocumentScenePmxRudesheim >> nextVertexIndex [
 	"signed only in the widest form"
-	self vertexIndexSize = 4
+	|
+		size
+	|
+
+	size := self vertexIndexSize.
+
+	4 = size
 		ifTrue:
 		[
 			^ self
@@ -338,7 +341,7 @@ DocumentScenePmxRudesheim >> nextVertexIndex [
 		].
 
 	^ self
-		nextUnsigned:	self vertexIndexSize.
+		nextUnsigned:	size.
 ]
 
 { #category : 'reading' }
@@ -462,13 +465,14 @@ DocumentScenePmxRudesheim >> readHeader [
 DocumentScenePmxRudesheim >> readVertices [
 	|
 		count
+		columns
 	|
 
 	count :=
 		self
 			nextSigned:	4.
 
-	vertices :=
+	columns :=
 		Rudesheim Scene PMX Vertices
 			count:	count.
 
@@ -476,10 +480,12 @@ DocumentScenePmxRudesheim >> readVertices [
 		to:	count - 1
 		do:
 		[ :each |
-			vertices
+			columns
 				readFrom:	self
 				at:	each.
 		].
+
+	vertices := columns.
 ]
 
 { #category : 'reading' }
@@ -519,18 +525,14 @@ DocumentScenePmxRudesheim >> textureAt: aString [
 		aString
 			splitOn:	$/.
 
-	parts
-		do:
-		[ :each |
-			(
-				#( '' '..' )
-					includes:	each
-			)
-				ifTrue:
-				[
-					self
-						error:	'texture outside the model folder'.
-				].
+	(
+		parts
+			includesAny:	#( '' '..' )
+	)
+		ifTrue:
+		[
+			self
+				error:	'texture outside the model folder'.
 		].
 
 	^ Rudesheim Scene Texture
@@ -544,10 +546,7 @@ DocumentScenePmxRudesheim >> textureAt: aString [
 						parent / each.
 					]
 			)
-				binaryReadStreamDo:
-				[ :stream |
-					stream upToEnd.
-				]
+				binaryReadStreamDo:	#upToEnd
 		).
 ]
 

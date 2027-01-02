@@ -20,11 +20,12 @@ BitmapDecoderScenePmxRudesheim class >> accepts: aByteArray [
 { #category : 'decoding' }
 BitmapDecoderScenePmxRudesheim class >> decode: aByteArray [
 	|
+		sceneNamespace
 		stream
 		offset
-		headerSize
 		width
 		height
+		rows
 		depth
 		stride
 		palette
@@ -32,8 +33,10 @@ BitmapDecoderScenePmxRudesheim class >> decode: aByteArray [
 		target
 	|
 
+	sceneNamespace := Rudesheim Scene.
+
 	stream :=
-		Rudesheim Scene ByteStream
+		sceneNamespace ByteStream
 			on:	aByteArray.
 
 	stream
@@ -43,9 +46,13 @@ BitmapDecoderScenePmxRudesheim class >> decode: aByteArray [
 		stream
 			nextUnsigned:	4.
 
-	headerSize :=
-		stream
-			nextUnsigned:	4.
+	"the palette follows the file header and the picture header"
+	palette :=
+		14 +
+		(
+			stream
+				nextUnsigned:	4
+		).
 
 	width :=
 		stream
@@ -54,6 +61,8 @@ BitmapDecoderScenePmxRudesheim class >> decode: aByteArray [
 	height :=
 		stream
 			nextSigned:	4.
+
+	rows := height abs.
 
 	stream
 		skip:	2.
@@ -85,17 +94,15 @@ BitmapDecoderScenePmxRudesheim class >> decode: aByteArray [
 	stride :=
 	( width * depth + 31 ) // 32 * 4.
 
-	palette := 14 + headerSize.
-
 	pixels :=
 		ByteArray
-			new:	width * height abs * 4
+			new:	width * rows * 4
 			withAll:	255.
 
 	target := 0.
 
 	0
-		to:	height abs - 1
+		to:	rows - 1
 		do:
 		[ :row |
 			0
@@ -108,7 +115,7 @@ BitmapDecoderScenePmxRudesheim class >> decode: aByteArray [
 
 					source := offset + ( row * stride ) + ( column * depth // 8 ).
 
-					depth = 8
+					8 = depth
 						ifTrue:
 						[
 							source :=
@@ -121,47 +128,28 @@ BitmapDecoderScenePmxRudesheim class >> decode: aByteArray [
 								).
 						].
 
-					"blue, green, red in the file"
-					pixels
-						at:	target + 1
-						put:
-						(
-							aByteArray
-								at:	source + 3
-						).
-
-					pixels
-						at:	target + 2
-						put:
-						(
-							aByteArray
-								at:	source + 2
-						).
-
-					pixels
-						at:	target + 3
-						put:
-						(
-							aByteArray
-								at:	source + 1
-						).
+					self
+						copyColour:	aByteArray
+						at:	source
+						into:	pixels
+						at:	target.
 
 					target := target + 4.
 				].
 		].
 
 	"a positive height stores the bottom row first"
-	height > 0
+	0 < height
 		ifTrue:
 		[
 			pixels :=
 				self
 					flip:	pixels
 					width:	width
-					height:	height.
+					height:	rows.
 		].
 
-	^ Rudesheim Scene Texture
-		pmxExtent:	width @ height abs
+	^ sceneNamespace Texture
+		pmxExtent:	width @ rows
 		pixels:	pixels.
 ]

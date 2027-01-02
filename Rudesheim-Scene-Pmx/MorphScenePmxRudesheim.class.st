@@ -141,12 +141,15 @@ MorphScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 MorphScenePmxRudesheim >> expandedAmong: aMorphArray [
 	"the vertex moves of this morph, or of the morphs of its group, summed per vertex"
 	|
+		entries
 		parts
 		total
 	|
 
+	entries := self groupEntries.
+
 	parts :=
-		self groupEntries
+		entries
 			select:
 			[ :each |
 				each first
@@ -162,7 +165,7 @@ MorphScenePmxRudesheim >> expandedAmong: aMorphArray [
 				}.
 			].
 
-	self groupEntries isEmpty
+	entries isEmpty
 		ifTrue:
 		[
 			parts :=
@@ -183,39 +186,22 @@ MorphScenePmxRudesheim >> expandedAmong: aMorphArray [
 				do:
 				[ :offset |
 					|
-						sum
+						vertex
 					|
 
-					sum :=
-						total
-							at:	offset first
-							ifAbsentPut:
-							[
-								{
-									0.
-									0.
-									0
-								} copy.
-							].
+					vertex := offset first.
 
-					1
-						to:	3
-						do:
-						[ :axis |
-							sum
-								at:	axis
-								put:
-								(
-									sum
-										at:	axis
-								) +
-								(
-									(
-										offset
-											at:	axis + 1
-									) * part second
-								).
-						].
+					total
+						at:	vertex
+						put:
+						(
+							total
+								at:	vertex
+								ifAbsent:
+								[
+									#( 0 0 0 ).
+								]
+						) + ( offset allButFirst * part second ).
 				].
 		].
 
