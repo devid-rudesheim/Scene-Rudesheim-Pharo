@@ -79,3 +79,28 @@ SceneRudesheim class >> SourcePart [
 SceneRudesheim class >> Validator [
 	^ ValidatorSceneRudesheim.
 ]
+
+{ #category : '*Rudesheim-Scene-Import' }
+SceneRudesheim class >> DocumentReader [
+	^ DocumentReaderSceneRudesheim.
+]
+
+{ #category : '*Rudesheim-Scene-Import' }
+SceneRudesheim class >> ByteStream [
+	^ ByteStreamSceneRudesheim.
+]
+
+{ #category : '*Rudesheim-Scene-Import' }
+SceneRudesheim class >> Polygon [
+	^ PolygonSceneRudesheim.
+]
+
+{ #category : '*Rudesheim-Scene-Import' }
+SceneRudesheim class >> Mapping [
+	^ MappingSceneRudesheim.
+]
+
+{ #category : '*Rudesheim-Scene-Import' }
+SceneRudesheim class >> Reference [
+	^ ReferenceSceneRudesheim.
+]

@@ -44,36 +44,42 @@ BaselineOfRudesheimScene >> baseline: spec [
 					spec
 						requires:	#( 'Rudesheim-Scene' ).
 				];
-				package:	'Rudesheim-SceneGltf'
+				package:	'Rudesheim-Scene-Gltf'
 				with:
 				[
 					spec
 						requires:	#( 'Rudesheim-Scene-Import' ).
 				];
-				package:	'Rudesheim-SceneVmd'
+				package:	'Rudesheim-Scene-Fbx'
 				with:
 				[
 					spec
 						requires:	#( 'Rudesheim-Scene-Import' ).
 				];
-				package:	'Rudesheim-ScenePmx'
+				package:	'Rudesheim-Scene-Vmd'
 				with:
 				[
 					spec
-						requires:	#( 'Rudesheim-SceneVmd' ).
+						requires:	#( 'Rudesheim-Scene-Import' ).
+				];
+				package:	'Rudesheim-Scene-Pmx'
+				with:
+				[
+					spec
+						requires:	#( 'Rudesheim-Scene-Vmd' ).
 				];
 				package:	'Rudesheim-Scene-Tests'
 				with:
 				[
 					spec
-						requires:	#( 'Rudesheim-SceneGltf' 'Rudesheim-SceneVmd' ).
+						requires:	#( 'Rudesheim-Scene-Gltf' 'Rudesheim-Scene-Vmd' 'Rudesheim-Scene-Fbx' ).
 				];
 				group:	#core
 				with:	#( 'Rudesheim-Scene' );
 				group:	#import
-				with:	#( #core 'Rudesheim-Scene-Import' 'Rudesheim-SceneGltf' 'Rudesheim-SceneVmd' );
+				with:	#( #core 'Rudesheim-Scene-Import' 'Rudesheim-Scene-Gltf' 'Rudesheim-Scene-Vmd' 'Rudesheim-Scene-Fbx' );
 				group:	#pmx
-				with:	#( #import 'Rudesheim-ScenePmx' );
+				with:	#( #import 'Rudesheim-Scene-Pmx' );
 				group:	#tests
 				with:	#( #core 'Rudesheim-Scene-Tests' );
 				group:	#default

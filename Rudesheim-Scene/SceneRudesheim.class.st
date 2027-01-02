@@ -1,6 +1,8 @@
 Class {
 	#name : 'SceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Facade',
 	#package : 'Rudesheim-Scene',
 	#tag : 'Facade'

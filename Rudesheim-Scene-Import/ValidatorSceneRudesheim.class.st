@@ -4,6 +4,8 @@ Signals an Error for a converted model that would draw wrongly.
 Class {
 	#name : 'ValidatorSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Import-Convert',
 	#package : 'Rudesheim-Scene-Import',
 	#tag : 'Convert'
@@ -29,8 +31,8 @@ ValidatorSceneRudesheim class >> checkIndices: aGraphicsModelSceneRudesheim [
 	0 = ( indices size \\ 12 )
 		ifFalse:
 		[
-			Error
-				signal:	'indices are not triangles'.
+			self
+				error:	'indices are not triangles'.
 		].
 
 	corners :=
@@ -46,8 +48,8 @@ ValidatorSceneRudesheim class >> checkIndices: aGraphicsModelSceneRudesheim [
 	)
 		ifFalse:
 		[
-			Error
-				signal:	'index out of the vertices'.
+			self
+				error:	'index out of the vertices'.
 		].
 
 	covered :=
@@ -61,8 +63,8 @@ ValidatorSceneRudesheim class >> checkIndices: aGraphicsModelSceneRudesheim [
 	corners size = covered
 		ifFalse:
 		[
-			Error
-				signal:	'materials do not cover the indices'.
+			self
+				error:	'materials do not cover the indices'.
 		].
 ]
 
@@ -79,22 +81,22 @@ ValidatorSceneRudesheim class >> checkJoints: aGraphicsModelSceneRudesheim [
 	self jointLimit < jointCount
 		ifTrue:
 		[
-			Error
-				signal:	'too many joints for the shader: ' , jointCount printString.
+			self
+				error:	'too many joints for the shader: ' , jointCount printString.
 		].
 
 	vertices jointWeights size = ( vertices count * 16 )
 		ifFalse:
 		[
-			Error
-				signal:	'not every vertex has weights'.
+			self
+				error:	'not every vertex has weights'.
 		].
 
 	vertices jointIndices size = ( vertices count * 8 )
 		ifFalse:
 		[
-			Error
-				signal:	'not every vertex has joints'.
+			self
+				error:	'not every vertex has joints'.
 		].
 
 	0
@@ -102,44 +104,51 @@ ValidatorSceneRudesheim class >> checkJoints: aGraphicsModelSceneRudesheim [
 		do:
 		[ :vertex |
 			|
+				slots
 				total
 			|
 
-			total := 0.
-
-			0
-				to:	3
-				do:
+			slots :=
+			(
+				0
+					to:	3
+			)
+				collect:
 				[ :each |
-					|
-						slot
-					|
-
-					slot := vertex * 4 + each.
-
-					(
-						vertices jointIndices
-							unsignedShortAt:	slot * 2 + 1
-					) < jointCount
-						ifFalse:
-						[
-							Error
-								signal:	'joint out of the palette'.
-						].
-
-					total :=
-						total +
-						(
-							vertices jointWeights
-								float32AtOffset:	slot * 4
-						).
+					vertex * 4 + each.
 				].
+
+			(
+				slots
+					allSatisfy:
+					[ :each |
+						(
+							vertices jointIndices
+								unsignedShortAt:	each * 2 + 1
+						) < jointCount.
+					]
+			)
+				ifFalse:
+				[
+					self
+						error:	'joint out of the palette'.
+				].
+
+			total :=
+			(
+				slots
+					collect:
+					[ :each |
+						vertices jointWeights
+							float32AtOffset:	each * 4.
+					]
+			) sum.
 
 			0.01 < ( total - 1 ) abs
 				ifTrue:
 				[
-					Error
-						signal:	'weights do not sum to one: ' , total printString.
+					self
+						error:	'weights do not sum to one: ' , total printString.
 				].
 		].
 ]
@@ -157,20 +166,22 @@ ValidatorSceneRudesheim class >> reversedFaceRatio: aGraphicsModelSceneRudesheim
 	bytesClass := Rudesheim Scene Bytes.
 	indices := aGraphicsModelSceneRudesheim indices.
 	vertices := aGraphicsModelSceneRudesheim vertices.
-	reversed := 0.
 	faces := indices size // 12.
 
-	0
-		to:	faces - 1
-		do:
+	reversed :=
+	(
+		0
+			to:	faces - 1
+	)
+		count:
 		[ :face |
 			|
 				corners
 				points
 				first
 				second
-				normal
 				cross
+				normal
 			|
 
 			corners :=
@@ -212,11 +223,7 @@ ValidatorSceneRudesheim class >> reversedFaceRatio: aGraphicsModelSceneRudesheim
 						).
 					].
 
-			( cross * normal ) sum < 0
-				ifTrue:
-				[
-					reversed := reversed + 1.
-				].
+			( cross * normal ) sum < 0.
 		].
 
 	^ reversed /
@@ -241,7 +248,7 @@ ValidatorSceneRudesheim class >> validate: aGraphicsModelSceneRudesheim [
 	)
 		ifTrue:
 		[
-			Error
-				signal:	'most faces look away from their normals: ' , aGraphicsModelSceneRudesheim name.
+			self
+				error:	'most faces look away from their normals: ' , aGraphicsModelSceneRudesheim name.
 		].
 ]

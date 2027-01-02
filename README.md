@@ -12,9 +12,9 @@ Metacello new
 | group | packages | use |
 |---|---|---|
 | `core` (default) | Rudesheim-Scene | asset classes, catalog, store, posing. Needed at run time |
-| `import` | + Rudesheim-Scene-Import, Rudesheim-SceneGltf, Rudesheim-SceneVmd | building a database from glTF files and VMD motions |
-| `pmx` | + Rudesheim-ScenePmx | PMX files. Needs the `MikuSurf` package (`MikuSurfPmxReader`), which is not part of this repository: load it first |
-| `tests` | core, Rudesheim-Scene-Import, Rudesheim-SceneGltf, Rudesheim-SceneVmd, Rudesheim-Scene-Tests | |
+| `import` | + Rudesheim-Scene-Import, Rudesheim-Scene-Gltf, Rudesheim-Scene-Fbx, Rudesheim-Scene-Vmd | building a database from glTF and FBX files and VMD motions |
+| `pmx` | + Rudesheim-Scene-Pmx | PMX files. Needs the `MikuSurf` package (`MikuSurfPmxReader`), which is not part of this repository: load it first |
+| `tests` | core, Rudesheim-Scene-Import, Rudesheim-Scene-Gltf, Rudesheim-Scene-Fbx, Rudesheim-Scene-Vmd, Rudesheim-Scene-Tests | |
 
 ## Converting: building a database
 
@@ -48,6 +48,20 @@ catalog := (Rudesheim Scene Builder onManifest: folder / 'manifest.ston') buildI
 catalog graphicsModelNames. "#('CesiumMan')"
 catalog motionNames. "#('CesiumMan walk')"
 ```
+
+### FBX models
+
+A binary FBX file (version before 7500) is read as a still model: the manifest entry is the same as for glTF.
+
+```smalltalk
+ManifestEntrySceneRudesheim {
+	#name : 'vending machine',
+	#path : 'FBX/SM_VendingMachine_01.fbx',
+	#license : '...'
+}
+```
+
+Meshes and materials are read with their base colour, normal and emission pictures, and `T_X_ORM.png` (occlusion, roughness, metallic) when it lies beside `T_X_BaseColor.png`. Pictures are looked for beside the file, in a `Textures` folder beside it, or in one next to its folder (the path stored in the file is not used). Objects named `UBX_...` are collision boxes: they are not drawn but kept as still box bodies in `model bodies` (shape 1, sizes are half extents); a box that does not lie along the axes is rejected. Only Y up, +Z front files without pivots or pre-rotations are supported; skeletons and animation are not read. Pictures are stored at full size, so large ones make a large database.
 
 ### VMD motions
 
@@ -95,7 +109,17 @@ model materials do: [ :material |
 	material diffuse. "RGBA"
 	material baseTextures do: [ :texture | "empty or one element"
 		texture extent.
-		texture pixels ] ]. "RGBA8"
+		texture pixels ]. "RGBA8"
+	"the same kind of collection; only the FBX import fills these"
+	material normalTextures. "linear, OpenGL style"
+	material ormTextures. "linear: red occlusion, green roughness, blue metallic"
+	material emissiveTextures. "sRGB"
+	material emissive. "RGB"
+	material emissiveStrength. "multiplies emissive in linear light"
+	material metallic. "0..1"
+	material roughness. "0..1"
+	material isMasked. "cut out texels with little alpha"
+	material isBlended ]. "draw translucent"
 ```
 
 Every frame:

@@ -4,6 +4,8 @@ Reads and writes groups of little endian 32 bit floats in a ByteArray.
 Class {
 	#name : 'BytesSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Math',
 	#package : 'Rudesheim-Scene',
 	#tag : 'Math'
@@ -14,31 +16,22 @@ BytesSceneRudesheim class >> floats: aSourceByteArray
 at: anIndexInteger
 size: aSizeInteger [
 	|
-		values
 		start
 	|
-
-	values :=
-		Array
-			new:	aSizeInteger.
 
 	start :=
 	( ( anIndexInteger * aSizeInteger - 1 ) ) * 4.
 
-	1
-		to:	aSizeInteger
-		do:
+	^
+	(
+		1
+			to:	aSizeInteger
+	)
+		collect:
 		[ :each |
-			values
-				at:	each
-				put:
-				(
-					aSourceByteArray
-						float32AtOffset:	each * 4 + start
-				).
+			aSourceByteArray
+				float32AtOffset:	each * 4 + start.
 		].
-
-	^ values.
 ]
 
 { #category : 'accessing' }
@@ -183,28 +176,24 @@ at: aFirstInteger
 size: aSizeInteger
 stride: aStrideInteger [
 	"the same bytes of every record, the records being one stride long"
-	^ ByteArray
-		streamContents:
-		[ :stream |
-			0
-				to:	aByteArray size // aStrideInteger - 1
-				do:
-				[ :each |
-					|
-						start
-					|
+	^
+	(
+		0
+			to:	aByteArray size // aStrideInteger - 1
+	)
+		flatCollect:
+		[ :each |
+			|
+				start
+			|
 
-					start := each * aStrideInteger + aFirstInteger.
+			start := each * aStrideInteger + aFirstInteger.
 
-					stream
-						nextPutAll:
-						(
-							aByteArray
-								copyFrom:	start
-								to:	start + aSizeInteger - 1
-						).
-				].
-		].
+			aByteArray
+				copyFrom:	start
+				to:	start + aSizeInteger - 1.
+		]
+		as:	ByteArray.
 ]
 
 { #category : 'converting' }

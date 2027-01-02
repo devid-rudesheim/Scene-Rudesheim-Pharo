@@ -1,6 +1,8 @@
 Class {
 	#name : 'VerticesTextureCoordinateAttributeSceneRudesheim',
 	#superclass : 'Object',
+	#traits : 'TShouldntNewRudesheim',
+	#classTraits : 'TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Attributes',
 	#package : 'Rudesheim-Scene',
 	#tag : 'Attributes'
