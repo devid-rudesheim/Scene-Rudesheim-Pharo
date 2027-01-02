@@ -308,31 +308,38 @@ MotionConverterSceneRudesheim >> continuousRotations: aQuaternionArray [
 { #category : 'testing' }
 MotionConverterSceneRudesheim >> isAtRest: aRotationFrameArray
 translations: aTranslationFrameArray [
-	1 < aRotationFrameArray size
-		ifTrue:
-		[
-			^ false.
-		].
-
-	1 < aTranslationFrameArray size
-		ifTrue:
-		[
-			^ false.
-		].
-
 	(
-		self
-			isSame:	aRotationFrameArray first
-			as:	#( 0 0 0 1 )
+		{
+			aRotationFrameArray.
+			aTranslationFrameArray
+		}
+			anySatisfy:
+			[ :each |
+				1 < each size.
+			]
 	)
-		ifFalse:
+		ifTrue:
 		[
 			^ false.
 		].
 
-	^ self
-		isSame:	aTranslationFrameArray first
-		as:	#( 0 0 0 ).
+	^
+	{
+		{
+			aRotationFrameArray first.
+			#( 0 0 0 1 )
+		}.
+		{
+			aTranslationFrameArray first.
+			#( 0 0 0 )
+		}
+	}
+		allSatisfy:
+		[ :each |
+			self
+				isSame:	each first
+				as:	each last.
+		].
 ]
 
 { #category : 'converting' }

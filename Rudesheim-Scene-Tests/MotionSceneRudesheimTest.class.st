@@ -259,17 +259,15 @@ MotionSceneRudesheimTest >> testPaletteCarriesTheChildrenWithTheRoot [
 	)
 		paletteAt:	1.
 
-	self
-		assertSlot:	0
-		of:	palette
-		moves:	#( 2 0 0 )
-		to:	#( 1 1 0 ).
-
-	self
-		assertSlot:	2
-		of:	palette
-		moves:	#( 5 0 0 )
-		to:	#( 1 4 0 ).
+	#( #(0 #(2 0 0) #(1 1 0)) #(2 #(5 0 0) #(1 4 0)) )
+		do:
+		[ :each |
+			self
+				assertSlot:	each first
+				of:	palette
+				moves:	each second
+				to:	each third.
+		].
 ]
 
 { #category : 'tests' }
@@ -302,25 +300,28 @@ MotionSceneRudesheimTest >> testPaletteBetweenFramesAndLooping [
 		0
 	}.
 
-	self
-		assertSlot:	0
-		of:
-		(
-			pose
-				paletteAt:	0.5
-		)
-		moves:	#( 2 0 0 )
-		to:	expected.
-
-	self
-		assertSlot:	0
-		of:
-		(
-			pose
-				paletteAt:	3
-		)
-		moves:	#( 2 0 0 )
-		to:	#( 1 1 0 ).
+	{
+		{
+			0.5.
+			expected
+		}.
+		{
+			3.
+			#( 1 1 0 )
+		}
+	}
+		do:
+		[ :each |
+			self
+				assertSlot:	0
+				of:
+				(
+					pose
+						paletteAt:	each first
+				)
+				moves:	#( 2 0 0 )
+				to:	each last.
+		].
 
 	motion
 		isLooping:	true.

@@ -228,37 +228,18 @@ GltfSceneRudesheimTest >> testCubicSplineFollowsItsTangents [
 			} asDictionary
 			in:	document.
 
-	self
-		assert:
-		(
-			channel
-				valueAt:	1
-		) first
-		closeTo:	5.
-
-	self
-		assert:
-		(
-			channel
-				valueAt:	0.5
-		) first
-		closeTo:	1.5625.
-
-	self
-		assert:
-		(
-			channel
-				valueAt:	0
-		) first
-		closeTo:	0.
-
-	self
-		assert:
-		(
-			channel
-				valueAt:	3
-		) first
-		closeTo:	10.
+	"seconds, x"
+	#( #(1 5) #(0.5 1.5625) #(0 0) #(3 10) )
+		do:
+		[ :each |
+			self
+				assert:
+				(
+					channel
+						valueAt:	each first
+				) first
+				closeTo:	each last.
+		].
 ]
 
 { #category : 'tests' }
@@ -288,36 +269,35 @@ GltfSceneRudesheimTest >> testOcclusionAndSurfacePicturesAreJoined [
 			isClamped:	false
 			isMipmapped:	true.
 
-	joined :=
-	(
-		ormClass
-			occlusions:
+	"occlusion pictures, expected pixels"
+	{
+		{
 			{
 				occlusion
-			}
-			metallicRoughnesses:
-			{
-				surface
-			}
-	) asTextureSceneRudesheim.
+			}.
+			#[10 50 60 255]
+		}.
+		{
+			#(  ).
+			#[255 50 60 255]
+		}
+	}
+		do:
+		[ :each |
+			joined :=
+			(
+				ormClass
+					occlusions:	each first
+					metallicRoughnesses:
+					{
+						surface
+					}
+			) asTextureSceneRudesheim.
 
-	self
-		assert:	joined pixels
-		equals:	#[10 50 60 255].
-
-	joined :=
-	(
-		ormClass
-			occlusions:	#(  )
-			metallicRoughnesses:
-			{
-				surface
-			}
-	) asTextureSceneRudesheim.
-
-	self
-		assert:	joined pixels
-		equals:	#[255 50 60 255].
+			self
+				assert:	joined pixels
+				equals:	each last.
+		].
 ]
 
 { #category : 'tests' }
@@ -342,21 +322,26 @@ GltfSceneRudesheimTest >> testBonesOfTwoSkinsFollowEachOther [
 
 	bones := reader bones.
 
-	self
-		assert:
-		(
-			bones
-				collect:	#name
-		) asArray
-		equals:	#( 'hip' 'knee' 'tail' ).
-
-	self
-		assert:
-		(
-			bones
-				collect:	#parent
-		) asArray
-		equals:	#( -1 0 -1 ).
+	{
+		{
+			#name.
+			#( 'hip' 'knee' 'tail' )
+		}.
+		{
+			#parent.
+			#( -1 0 -1 )
+		}
+	}
+		do:
+		[ :each |
+			self
+				assert:
+				(
+					bones
+						collect:	each first
+				) asArray
+				equals:	each last.
+		].
 
 	skin := reader skins second.
 

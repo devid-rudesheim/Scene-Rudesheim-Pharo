@@ -87,20 +87,22 @@ OrmTextureSceneGltfRudesheim >> asTextureSceneRudesheim [
 			withAll:	255.
 
 	{
-		( occlusionTextures -> #( 1 ) ).
-		( surfaceTextures -> #( 2 3 ) )
+		{
+			occlusionTextures.
+			#( 1 )
+		}.
+		{
+			surfaceTextures.
+			#( 2 3 )
+		}
 	}
 		do:
-		[ :pair |
-			pair key
-				do:
-				[ :each |
-					self
-						write:	each
-						to:	pixels
-						extent:	extent
-						channels:	pair value.
-				].
+		[ :each |
+			self
+				write:	each first
+				to:	pixels
+				extent:	extent
+				channels:	each last.
 		].
 
 	^ Rudesheim Scene Texture
@@ -111,62 +113,70 @@ OrmTextureSceneGltfRudesheim >> asTextureSceneRudesheim [
 ]
 
 { #category : 'converting' }
-OrmTextureSceneGltfRudesheim >> write: aTextureSceneRudesheim
+OrmTextureSceneGltfRudesheim >> write: aTextureArray
 to: aByteArray
 extent: anExtentPoint
 channels: aChannelArray [
 	"nearest pixel where the sizes differ"
 	|
-		source
-		sourceWidth
-		sourceHeight
 		width
 		height
 	|
 
-	source := aTextureSceneRudesheim pixels.
-	sourceWidth := aTextureSceneRudesheim extent x.
-	sourceHeight := aTextureSceneRudesheim extent y.
 	width := anExtentPoint x.
 	height := anExtentPoint y.
 
-	0
-		to:	height - 1
+	aTextureArray
 		do:
-		[ :y |
+		[ :each |
 			|
-				sourceRow
-				row
+				source
+				sourceWidth
+				sourceHeight
 			|
 
-			sourceRow := y * sourceHeight // height * sourceWidth.
-			row := y * width.
+			source := each pixels.
+			sourceWidth := each extent x.
+			sourceHeight := each extent y.
 
 			0
-				to:	width - 1
+				to:	height - 1
 				do:
-				[ :x |
+				[ :y |
 					|
-						from
-						to
+						sourceRow
+						row
 					|
 
-					from :=
-					( ( sourceRow + ( x * sourceWidth // width ) ) ) * 4.
+					sourceRow := y * sourceHeight // height * sourceWidth.
+					row := y * width.
 
-					to :=
-					( ( row + x ) ) * 4.
-
-					aChannelArray
+					0
+						to:	width - 1
 						do:
-						[ :channel |
-							aByteArray
-								at:	to + channel
-								put:
-								(
-									source
-										at:	from + channel
-								).
+						[ :x |
+							|
+								from
+								to
+							|
+
+							from :=
+							( ( sourceRow + ( x * sourceWidth // width ) ) ) * 4.
+
+							to :=
+							( ( row + x ) ) * 4.
+
+							aChannelArray
+								do:
+								[ :channel |
+									aByteArray
+										at:	to + channel
+										put:
+										(
+											source
+												at:	from + channel
+										).
+								].
 						].
 				].
 		].
