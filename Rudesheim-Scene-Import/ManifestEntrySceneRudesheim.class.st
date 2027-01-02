@@ -70,11 +70,6 @@ ManifestEntrySceneRudesheim >> license [
 		].
 ]
 
-{ #category : 'accessing' }
-ManifestEntrySceneRudesheim >> license: aString [
-	license := aString.
-]
-
 { #category : 'defaults' }
 ManifestEntrySceneRudesheim >> defaultAppliedMorphNames [
 	^ #(  ).

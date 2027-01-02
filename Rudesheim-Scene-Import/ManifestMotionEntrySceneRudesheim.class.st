@@ -29,11 +29,6 @@ ManifestMotionEntrySceneRudesheim >> animationIndex [
 		].
 ]
 
-{ #category : 'accessing' }
-ManifestMotionEntrySceneRudesheim >> animationIndex: anInteger [
-	animationIndex := anInteger.
-]
-
 { #category : 'defaults' }
 ManifestMotionEntrySceneRudesheim >> defaultFrameRate [
 	^ 30.
@@ -95,9 +90,4 @@ ManifestMotionEntrySceneRudesheim >> modelPath [
 		[
 			modelPath := self defaultModelPath.
 		].
-]
-
-{ #category : 'accessing' }
-ManifestMotionEntrySceneRudesheim >> modelPath: aString [
-	modelPath := aString.
 ]

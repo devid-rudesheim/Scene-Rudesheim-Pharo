@@ -48,11 +48,6 @@ PoseSceneVmdRudesheim >> translations [
 		].
 ]
 
-{ #category : 'accessing' }
-PoseSceneVmdRudesheim >> translations: anArray [
-	translations := anArray.
-]
-
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultRotations [
 	^ self identityRotations.
@@ -86,11 +81,6 @@ PoseSceneVmdRudesheim >> ikRotations [
 		].
 ]
 
-{ #category : 'accessing' }
-PoseSceneVmdRudesheim >> ikRotations: anArray [
-	ikRotations := anArray.
-]
-
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultAppendRotations [
 	^ self identityRotations.
@@ -103,11 +93,6 @@ PoseSceneVmdRudesheim >> appendRotations [
 		[
 			appendRotations := self defaultAppendRotations.
 		].
-]
-
-{ #category : 'accessing' }
-PoseSceneVmdRudesheim >> appendRotations: anArray [
-	appendRotations := anArray.
 ]
 
 { #category : 'defaults' }
@@ -124,11 +109,6 @@ PoseSceneVmdRudesheim >> appendTranslations [
 		].
 ]
 
-{ #category : 'accessing' }
-PoseSceneVmdRudesheim >> appendTranslations: anArray [
-	appendTranslations := anArray.
-]
-
 { #category : 'defaults' }
 PoseSceneVmdRudesheim >> defaultDisabled [
 	^ Set new.
@@ -141,11 +121,6 @@ PoseSceneVmdRudesheim >> disabled [
 		[
 			disabled := self defaultDisabled.
 		].
-]
-
-{ #category : 'accessing' }
-PoseSceneVmdRudesheim >> disabled: aSet [
-	disabled := aSet.
 ]
 
 { #category : 'instance creation' }

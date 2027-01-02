@@ -29,11 +29,6 @@ CatalogSceneRudesheim >> graphicsModelsByName [
 		].
 ]
 
-{ #category : 'accessing' }
-CatalogSceneRudesheim >> graphicsModelsByName: aDictionary [
-	graphicsModelsByName := aDictionary.
-]
-
 { #category : 'defaults' }
 CatalogSceneRudesheim >> defaultTexturesByHash [
 	^ Dictionary new.
@@ -46,11 +41,6 @@ CatalogSceneRudesheim >> texturesByHash [
 		[
 			texturesByHash := self defaultTexturesByHash.
 		].
-]
-
-{ #category : 'accessing' }
-CatalogSceneRudesheim >> texturesByHash: aDictionary [
-	texturesByHash := aDictionary.
 ]
 
 { #category : 'adding' }
@@ -140,11 +130,6 @@ CatalogSceneRudesheim >> motionsByName [
 		[
 			motionsByName := self defaultMotionsByName.
 		].
-]
-
-{ #category : 'accessing' }
-CatalogSceneRudesheim >> motionsByName: aDictionary [
-	motionsByName := aDictionary.
 ]
 
 { #category : 'adding' }

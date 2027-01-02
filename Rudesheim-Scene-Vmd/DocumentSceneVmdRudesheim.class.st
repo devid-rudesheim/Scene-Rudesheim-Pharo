@@ -28,11 +28,6 @@ DocumentSceneVmdRudesheim >> boneKeys [
 		].
 ]
 
-{ #category : 'accessing' }
-DocumentSceneVmdRudesheim >> boneKeys: aDictionary [
-	boneKeys := aDictionary.
-]
-
 { #category : 'defaults' }
 DocumentSceneVmdRudesheim >> defaultMorphKeys [
 	^ Dictionary new.
@@ -47,11 +42,6 @@ DocumentSceneVmdRudesheim >> morphKeys [
 		].
 ]
 
-{ #category : 'accessing' }
-DocumentSceneVmdRudesheim >> morphKeys: aDictionary [
-	morphKeys := aDictionary.
-]
-
 { #category : 'defaults' }
 DocumentSceneVmdRudesheim >> defaultSwitchKeys [
 	^ Dictionary new.
@@ -64,11 +54,6 @@ DocumentSceneVmdRudesheim >> switchKeys [
 		[
 			switchKeys := self defaultSwitchKeys.
 		].
-]
-
-{ #category : 'accessing' }
-DocumentSceneVmdRudesheim >> switchKeys: aDictionary [
-	switchKeys := aDictionary.
 ]
 
 { #category : 'reading' }

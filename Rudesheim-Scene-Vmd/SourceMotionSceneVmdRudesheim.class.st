@@ -60,11 +60,6 @@ SourceMotionSceneVmdRudesheim >> boneNames [
 		].
 ]
 
-{ #category : 'accessing' }
-SourceMotionSceneVmdRudesheim >> boneNames: anArray [
-	boneNames := anArray.
-]
-
 { #category : 'defaults' }
 SourceMotionSceneVmdRudesheim >> defaultMorphNames [
 	^ self collectMorphNames.

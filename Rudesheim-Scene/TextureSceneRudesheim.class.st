@@ -100,11 +100,6 @@ TextureSceneRudesheim >> contentHash [
 		].
 ]
 
-{ #category : 'accessing' }
-TextureSceneRudesheim >> contentHash: aString [
-	contentHash := aString.
-]
-
 { #category : 'converting' }
 TextureSceneRudesheim >> asTextureSceneRudesheim [
 	^ self.

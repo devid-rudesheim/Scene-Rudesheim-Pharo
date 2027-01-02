@@ -43,11 +43,6 @@ MotionConverterSceneRudesheim >> rests [
 		].
 ]
 
-{ #category : 'accessing' }
-MotionConverterSceneRudesheim >> rests: anArray [
-	rests := anArray.
-]
-
 { #category : 'defaults' }
 MotionConverterSceneRudesheim >> defaultTimes [
 	^ self collectTimes.
@@ -60,11 +55,6 @@ MotionConverterSceneRudesheim >> times [
 		[
 			times := self defaultTimes.
 		].
-]
-
-{ #category : 'accessing' }
-MotionConverterSceneRudesheim >> times: anArray [
-	times := anArray.
 ]
 
 { #category : 'instance creation' }
