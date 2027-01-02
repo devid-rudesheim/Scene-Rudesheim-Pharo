@@ -5,8 +5,8 @@ A key is the run of numbers the file holds for one time.
 Class {
 	#name : 'InterpolationSceneGltfRudesheim',
 	#superclass : 'Object',
-	#traits : 'TShouldntNewRudesheim',
-	#classTraits : 'TShouldntNewRudesheim classTrait',
+	#traits : 'TKeyedSceneGltfRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TKeyedSceneGltfRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Gltf-Animation',
 	#package : 'Rudesheim-Scene-Gltf',
 	#tag : 'Animation'
@@ -29,17 +29,8 @@ InterpolationSceneGltfRudesheim class >> all [
 ]
 
 { #category : 'accessing' }
-InterpolationSceneGltfRudesheim class >> forKey: aString [
-	^ self all
-		detect:
-		[ :each |
-			each key = aString.
-		]
-		ifNone:
-		[
-			self
-				error:	'unsupported interpolation: ' , aString.
-		].
+InterpolationSceneGltfRudesheim class >> unknownKeyMessage [
+	^ 'unsupported interpolation: '.
 ]
 
 { #category : 'accessing' }
