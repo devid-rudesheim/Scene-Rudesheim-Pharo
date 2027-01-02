@@ -71,35 +71,6 @@ DocumentSceneVmdRudesheim >> switchKeys: aDictionary [
 	switchKeys := aDictionary.
 ]
 
-{ #category : 'instance creation' }
-DocumentSceneVmdRudesheim class >> on: aByteArray [
-	^ self new
-		setBytes:	aByteArray;
-		yourself.
-]
-
-{ #category : 'reading' }
-DocumentSceneVmdRudesheim >> nextFloats: aCountInteger [
-	|
-		read
-	|
-
-	read :=
-		self
-			next:	aCountInteger * 4.
-
-	^
-	(
-		0
-			to:	aCountInteger - 1
-	) asArray
-		collect:
-		[ :each |
-			read
-				float32AtOffset:	each * 4.
-		].
-]
-
 { #category : 'reading' }
 DocumentSceneVmdRudesheim >> nextName: aLengthInteger [
 	"the Shift-JIS bytes up to the zero"

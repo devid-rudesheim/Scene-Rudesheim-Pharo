@@ -1,54 +1,120 @@
 Extension { #name : 'MaterialSceneRudesheim' }
 
 { #category : '*Rudesheim-Scene-Pmx' }
-MaterialSceneRudesheim class >> fromPmxMaterial: aMikuSurfMaterial
-textures: aTextureArray [
+MaterialSceneRudesheim class >> fromPmxDocument: aDocumentScenePmxRudesheim [
+indexStart: aStartInteger
 	^ self new
-		setFromPmxMaterial:	aMikuSurfMaterial
-		textures:	aTextureArray;
+		setFromPmxDocument:	aDocumentScenePmxRudesheim
+		indexStart:	aStartInteger;
 		yourself.
 ]
 
 { #category : '*Rudesheim-Scene-Pmx' }
-MaterialSceneRudesheim >> setFromPmxMaterial: aMikuSurfMaterial
-textures: aTextureArray [
-	name := aMikuSurfMaterial name.
-	indexStart := aMikuSurfMaterial indexStart.
-	indexCount := aMikuSurfMaterial indexCount.
-	diffuse := aMikuSurfMaterial diffuse asArray.
-	ambient := aMikuSurfMaterial ambient asArray.
-	edgeColor := aMikuSurfMaterial edgeColor asArray.
-	edgeWidth := aMikuSurfMaterial edgeSize * 0.025.
+MaterialSceneRudesheim >> setFromPmxDocument: aDocumentScenePmxRudesheim
+indexStart: aStartInteger [
+	|
+		flags
+	|
+
+	name := aDocumentScenePmxRudesheim nextText.
+	"the English name"
+	aDocumentScenePmxRudesheim nextText.
+
+	diffuse :=
+		aDocumentScenePmxRudesheim
+			nextFloats:	4.
+
+	"specular colour and power"
+	aDocumentScenePmxRudesheim
+		skip:	16.
+
+	ambient :=
+		aDocumentScenePmxRudesheim
+			nextFloats:	3.
+
+	flags :=
+		aDocumentScenePmxRudesheim
+			nextUnsigned:	1.
+
+	edgeColor :=
+		aDocumentScenePmxRudesheim
+			nextFloats:	4.
+
+	edgeWidth := aDocumentScenePmxRudesheim nextFloat * 0.025.
 
 	isEdged :=
-		aMikuSurfMaterial flags
+		flags
 			anyMask:	16.
 
 	isDoubleSided :=
-		aMikuSurfMaterial flags
+		flags
 			anyMask:	1.
 
 	baseTextures :=
 		self
-			pmxTexturesAt:	aMikuSurfMaterial textureIndex
-			in:	aTextureArray.
+			pmxTexturesAt:	aDocumentScenePmxRudesheim nextTextureIndex
+			in:	aDocumentScenePmxRudesheim textures.
 
 	sphereTextures :=
 		self
-			pmxTexturesAt:	aMikuSurfMaterial sphereIndex
-			in:	aTextureArray.
+			pmxTexturesAt:	aDocumentScenePmxRudesheim nextTextureIndex
+			in:	aDocumentScenePmxRudesheim textures.
+
+	sphereMode :=
+		aDocumentScenePmxRudesheim
+			nextUnsigned:	1.
 
 	toonTextures :=
 		self
-			pmxTexturesAt:	aMikuSurfMaterial toonIndex
-			in:	aTextureArray.
+			pmxTexturesAt:	aDocumentScenePmxRudesheim nextToonTextureIndex
+			in:	aDocumentScenePmxRudesheim textures.
 
-	sphereMode := aMikuSurfMaterial sphereMode.
+	"the memo"
+	aDocumentScenePmxRudesheim nextText.
+	indexStart := aStartInteger.
+
+	indexCount :=
+		aDocumentScenePmxRudesheim
+			nextSigned:	4.
 ]
 
 { #category : '*Rudesheim-Scene-Pmx' }
-MaterialSceneRudesheim >> pmxTexturesAt: anIndexInteger
-in: aTextureArray [
+MaterialSceneRudesheim >> applyPmxOperator: aSelectorSymbol
+values: aValueArray [
+	"the 28 numbers of a material morph; only the colours the asset keeps"
+	diffuse :=
+		self diffuse
+			with:
+			(
+				aValueArray
+					first:	4
+			)
+			collect:
+			[ :each :value |
+				each
+					perform:	aSelectorSymbol
+					with:	value.
+			].
+
+	ambient :=
+		self ambient
+			with:
+			(
+				aValueArray
+					copyFrom:	9
+					to:	11
+			)
+			collect:
+			[ :each :value |
+				each
+					perform:	aSelectorSymbol
+					with:	value.
+			].
+]
+
+{ #category : '*Rudesheim-Scene-Pmx' }
+MaterialSceneRudesheim >> pmxTexturesAt: anIndexInteger [
+in: aTextureArray
 	"none for -1"
 	-1 < anIndexInteger
 		ifTrue:

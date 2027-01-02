@@ -5,56 +5,103 @@ Class {
 	#name : 'PhysicsReaderScenePmxRudesheim',
 	#superclass : 'Object',
 	#instVars : [
-		'pmxReader'
+		'document',
+		'bodies',
+		'joints'
 	],
 	#category : 'Rudesheim-Scene-Pmx-Reading',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Reading'
 }
 
-{ #category : 'defaults' }
-PhysicsReaderScenePmxRudesheim >> defaultPmxReader [
-	^ self
-		error:	'pmxReader is not set'.
-]
-
-{ #category : 'accessing' }
-PhysicsReaderScenePmxRudesheim >> pmxReader [
-	^ pmxReader
-		ifNil:
-		[
-			pmxReader := self defaultPmxReader.
-		].
-]
-
 { #category : 'instance creation' }
-PhysicsReaderScenePmxRudesheim class >> on: aMikuSurfPmxReader [
+PhysicsReaderScenePmxRudesheim class >> on: aDocumentScenePmxRudesheim [
 	^ self new
-		setPmxReader:	aMikuSurfPmxReader;
+		setDocument:	aDocumentScenePmxRudesheim;
 		yourself.
 ]
 
+{ #category : 'defaults' }
+PhysicsReaderScenePmxRudesheim >> defaultDocument [
+	^ self
+		error:	'document is not set'.
+]
+
 { #category : 'accessing' }
-PhysicsReaderScenePmxRudesheim >> bytes [
-	^ self pmxReader byteReader.
+PhysicsReaderScenePmxRudesheim >> document [
+	^ document
+		ifNil:
+		[
+			document := self defaultDocument.
+		].
+]
+
+{ #category : 'defaults' }
+PhysicsReaderScenePmxRudesheim >> defaultBodies [
+	^ self
+		error:	'bodies is not set'.
+]
+
+{ #category : 'accessing' }
+PhysicsReaderScenePmxRudesheim >> bodies [
+	^ bodies
+		ifNil:
+		[
+			bodies := self defaultBodies.
+		].
+]
+
+{ #category : 'defaults' }
+PhysicsReaderScenePmxRudesheim >> defaultJoints [
+	^ self
+		error:	'joints is not set'.
+]
+
+{ #category : 'accessing' }
+PhysicsReaderScenePmxRudesheim >> joints [
+	^ joints
+		ifNil:
+		[
+			joints := self defaultJoints.
+		].
+]
+
+{ #category : 'initialization' }
+PhysicsReaderScenePmxRudesheim >> setDocument: aDocumentScenePmxRudesheim [
+	document := aDocumentScenePmxRudesheim.
+	self read.
+]
+
+{ #category : 'reading' }
+PhysicsReaderScenePmxRudesheim >> read [
+	self skipDisplayFrames.
+	bodies := self readBodies.
+	joints := self readJoints.
+
+	self document isAtEnd
+		ifFalse:
+		[
+			self
+				error:	'bytes are left after the joints'.
+		].
 ]
 
 { #category : 'reading' }
 PhysicsReaderScenePmxRudesheim >> skipDisplayFrames [
 	(
-		self bytes
+		self document
 			nextSigned:	4
 	)
 		timesRepeat:
 		[
-			self bytes nextText.
-			self bytes nextText.
+			self document nextText.
+			self document nextText.
 
-			self bytes
+			self document
 				skip:	1.
 
 			(
-				self bytes
+				self document
 					nextSigned:	4
 			)
 				timesRepeat:
@@ -63,19 +110,19 @@ PhysicsReaderScenePmxRudesheim >> skipDisplayFrames [
 						size
 					|
 
-					size := self pmxReader morphIndexSize.
+					size := self document morphIndexSize.
 
 					0 =
 					(
-						self bytes
+						self document
 							nextUnsigned:	1
 					)
 						ifTrue:
 						[
-							size := self pmxReader boneIndexSize.
+							size := self document boneIndexSize.
 						].
 
-					self bytes
+					self document
 						skip:	size.
 				].
 		].
@@ -89,7 +136,7 @@ PhysicsReaderScenePmxRudesheim >> nextQuaternion [
 	|
 
 	angles :=
-		self bytes
+		self document
 			nextFloats:	3.
 
 	about :=
@@ -149,7 +196,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 	bytesClass := sceneNamespace Bytes.
 
 	count :=
-		self bytes
+		self document
 			nextSigned:	4.
 
 	bodies :=
@@ -170,23 +217,23 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 
 			bodies names
 				at:	row
-				put:	self bytes nextText.
+				put:	self document nextText.
 
-			self bytes nextText.
+			self document nextText.
 
 			bodies bones
 				signedLongAt:	offset + 1
 				put:
 				(
-					self bytes
-						nextSigned:	self pmxReader boneIndexSize
+					self document
+						nextSigned:	self document boneIndexSize
 				).
 
 			bodies groups
 				at:	row
 				put:
 				(
-					self bytes
+					self document
 						nextUnsigned:	1
 				).
 
@@ -194,7 +241,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 				unsignedShortAt:	index * 2 + 1
 				put:
 				(
-					self bytes
+					self document
 						nextUnsigned:	2
 				).
 
@@ -202,7 +249,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 				at:	row
 				put:
 				(
-					self bytes
+					self document
 						nextUnsigned:	1
 				).
 
@@ -217,7 +264,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 						at:	index
 						put:
 						(
-							self bytes
+							self document
 								nextFloats:	3
 						).
 				].
@@ -238,14 +285,14 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 				[ :each |
 					each
 						float32AtOffset:	offset
-						put:	self bytes nextFloat.
+						put:	self document nextFloat.
 				].
 
 			bodies modes
 				at:	row
 				put:
 				(
-					self bytes
+					self document
 						nextUnsigned:	1
 				).
 		].
@@ -254,7 +301,7 @@ PhysicsReaderScenePmxRudesheim >> readBodies [
 ]
 
 { #category : 'reading' }
-PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
+PhysicsReaderScenePmxRudesheim >> readJoints [
 	|
 		count
 		joints
@@ -266,7 +313,7 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 	bytesClass := sceneNamespace Bytes.
 
 	count :=
-		self bytes
+		self document
 			nextSigned:	4.
 
 	joints :=
@@ -285,15 +332,15 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 
 			joints names
 				at:	row
-				put:	self bytes nextText.
+				put:	self document nextText.
 
-			self bytes nextText.
+			self document nextText.
 
 			joints types
 				at:	row
 				put:
 				(
-					self bytes
+					self document
 						nextUnsigned:	1
 				).
 
@@ -307,8 +354,8 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 						signedLongAt:	index * 4 + 1
 						put:
 						(
-							self bytes
-								nextSigned:	aBodyIndexSizeInteger
+							self document
+								nextSigned:	self document rigidBodyIndexSize
 						).
 				].
 
@@ -317,7 +364,7 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 				at:	index
 				put:
 				(
-					self bytes
+					self document
 						nextFloats:	3
 				).
 
@@ -341,46 +388,11 @@ PhysicsReaderScenePmxRudesheim >> readJoints: aBodyIndexSizeInteger [
 						at:	index
 						put:
 						(
-							self bytes
+							self document
 								nextFloats:	3
 						).
 				].
 		].
 
 	^ joints.
-]
-
-{ #category : 'reading' }
-PhysicsReaderScenePmxRudesheim >> readInto: aSourceModelSceneRudesheim [
-	|
-		bodyIndexSize
-	|
-
-	bodyIndexSize :=
-		self bytes bytes
-			at:	17.
-
-	self skipDisplayFrames.
-
-	aSourceModelSceneRudesheim
-		bodies:	self readBodies.
-
-	aSourceModelSceneRudesheim
-		joints:
-		(
-			self
-				readJoints:	bodyIndexSize
-		).
-
-	self bytes position = self bytes bytes size
-		ifFalse:
-		[
-			self
-				error:	'bytes are left after the joints'.
-		].
-]
-
-{ #category : 'initialization' }
-PhysicsReaderScenePmxRudesheim >> setPmxReader: aMikuSurfPmxReader [
-	pmxReader := aMikuSurfPmxReader.
 ]

@@ -1,3 +1,6 @@
+"
+The JointWeight column of the vertices of a PMX file. PMX has no names for its attributes, so there is no key.
+"
 Class {
 	#name : 'PmxJointWeightAttributeSceneRudesheim',
 	#superclass : 'Object',
@@ -9,29 +12,6 @@ Class {
 }
 
 { #category : 'reading' }
-PmxJointWeightAttributeSceneRudesheim class >> read: aMikuSurfModel [
-	|
-		bytes
-	|
-
-	bytes :=
-		ByteArray
-			new:	aMikuSurfModel skins size * 16.
-
-	aMikuSurfModel skins
-		doWithIndex:
-		[ :skin :vertex |
-			skin weights
-				doWithIndex:
-				[ :weight :index |
-					bytes
-						float32AtOffset:
-						(
-							( ( vertex - 1 ) ) * 4 + index - 1
-						) * 4
-						put:	weight asFloat.
-				].
-		].
-
-	^ bytes.
+PmxJointWeightAttributeSceneRudesheim class >> read: aVerticesScenePmxRudesheim [
+	^ aVerticesScenePmxRudesheim jointWeights.
 ]

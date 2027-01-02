@@ -1,9 +1,14 @@
 "
-PMX 2.0 through the viewer's MikuSurfPmxReader. That reader mirrors the depth itself, so the mirroring is undone here to hand the converter file coordinates.
+PMX 2.0.
 "
 Class {
 	#name : 'ReaderScenePmxRudesheim',
-	#superclass : 'ReaderSceneRudesheim',
+	#superclass : 'DocumentReaderSceneRudesheim',
+	#instVars : [
+		'appliedMorphNames',
+		'document',
+		'physics'
+	],
 	#category : 'Rudesheim-Scene-Pmx-Reading',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Reading'
@@ -12,148 +17,6 @@ Class {
 { #category : 'testing' }
 ReaderScenePmxRudesheim class >> canRead: aFileReference [
 	^ 'pmx' = aFileReference extension asLowercase.
-]
-
-{ #category : 'converting' }
-ReaderScenePmxRudesheim >> partOf: aSourceMikuSurfModel
-textures: aTextureArray [
-	^ self class
-		partOf:	aSourceMikuSurfModel
-		textures:	aTextureArray.
-]
-
-{ #category : 'converting' }
-ReaderScenePmxRudesheim class >> partOf: aSourceMikuSurfModel
-textures: aTextureArray [
-	|
-		part
-		materialClass
-		morphClass
-		sceneNamespace
-	|
-
-	sceneNamespace := Rudesheim Scene.
-	materialClass := sceneNamespace Material.
-	morphClass := sceneNamespace Morph.
-	part := sceneNamespace SourcePart new.
-
-	part
-		writeAttributes:	Rudesheim Scene Attribute all
-		reading:
-		[ :each |
-			each PMX
-				read:	aSourceMikuSurfModel.
-		].
-
-	^ part
-		indices:	aSourceMikuSurfModel indexData;
-		materials:
-		(
-			aSourceMikuSurfModel materials asArray
-				collect:
-				[ :each |
-					materialClass
-						fromPmxMaterial:	each
-						textures:	aTextureArray.
-				]
-		);
-		morphs:
-		(
-			aSourceMikuSurfModel morphs asArray
-				collect:
-				[ :each |
-					morphClass
-						fromPmxMorph:	each.
-				]
-		);
-		yourself.
-]
-
-{ #category : 'converting' }
-ReaderScenePmxRudesheim >> bonesOf: aMikuSurfModel [
-	^ self class
-		bonesOf:	aMikuSurfModel.
-]
-
-{ #category : 'converting' }
-ReaderScenePmxRudesheim class >> bonesOf: aMikuSurfModel [
-	|
-		affineClass
-		sceneNamespace
-		sourceBoneClass
-	|
-
-	sceneNamespace := Rudesheim Scene.
-	affineClass := sceneNamespace Affine.
-	sourceBoneClass := sceneNamespace SourceBone.
-
-	^ aMikuSurfModel bones asArray
-		collect:
-		[ :each |
-			sourceBoneClass
-				name:	each name
-				parent:	each parent
-				rest:
-				(
-					affineClass
-						fromPmxHead:	each head
-				).
-		].
-]
-
-{ #category : 'reading' }
-ReaderScenePmxRudesheim >> read: aSourceFileReference
-entry: aSourceManifestEntrySceneRudesheim [
-	|
-		pmxReader
-		pmxModel
-		textures
-		sourceModel
-		pmxClass
-		sceneNamespace
-		textureClass
-	|
-
-	sceneNamespace := Rudesheim Scene.
-	pmxClass := sceneNamespace PMX.
-	textureClass := sceneNamespace Texture.
-
-	pmxReader :=
-		pmxClass File
-			onFile:	aSourceFileReference.
-
-	pmxModel :=
-		pmxReader
-			appliedMaterialMorphNames:	aSourceManifestEntrySceneRudesheim appliedMorphNames;
-			read.
-
-	textures :=
-		pmxModel textures asArray
-			collect:
-			[ :each |
-				textureClass
-					fromPmxTexture:	each.
-			].
-
-	sourceModel :=
-		sceneNamespace SourceModel
-			fromPmxReader:	self
-			model:	pmxModel
-			textures:	textures
-			file:	pmxReader.
-
-	(
-		pmxClass PhysicsReader
-			on:	pmxReader
-	)
-		readInto:	sourceModel.
-
-	^ sourceModel.
-]
-
-{ #category : 'reading' }
-ReaderScenePmxRudesheim >> convention [
-	^ self class convention.
 ]
 
 { #category : 'reading' }
@@ -175,91 +38,149 @@ ReaderScenePmxRudesheim class >> convention [
 		).
 ]
 
-{ #category : 'converting' }
-ReaderScenePmxRudesheim >> partOf: aSourceMikuSurfModel
-textures: aTextureArray
-reader: aReaderPmxFileScenePmxRudesheim [
-	^
-	(
-		self
-			partOf:	aSourceMikuSurfModel
-			textures:	aTextureArray
-	)
-		edgeScales:
-		(
-			self
-				edgeScalesOf:	aSourceMikuSurfModel
-		);
-		sphericalDeform:
-		(
-			Rudesheim Scene SphericalDeform
-				fromPmxFile:	aReaderPmxFileScenePmxRudesheim
-		);
-		yourself.
+{ #category : 'reading' }
+ReaderScenePmxRudesheim >> convention [
+	^ self class convention.
 ]
 
-{ #category : 'converting' }
-ReaderScenePmxRudesheim >> edgeScalesOf: aMikuSurfModel [
-	"the ninth number of the 36 byte vertex"
-	^ Rudesheim Scene Bytes
-		columnOf:	aMikuSurfModel vertexData
-		at:	33
-		size:	4
-		stride:	36.
+{ #category : 'defaults' }
+ReaderScenePmxRudesheim >> defaultAppliedMorphNames [
+	^ #(  ).
 ]
 
-{ #category : 'converting' }
-ReaderScenePmxRudesheim >> rigBoneOf: aMikuSurfBone
-solvers: aSolverArray [
-	(
-		aMikuSurfBone flags
-			anyMask:	16r80
-	)
-		ifTrue:
+{ #category : 'accessing' }
+ReaderScenePmxRudesheim >> appliedMorphNames [
+	^ appliedMorphNames
+		ifNil:
 		[
-			self
-				error:	'local append is not supported: ' , aMikuSurfBone name.
+			appliedMorphNames := self defaultAppliedMorphNames.
 		].
+]
 
-	^ Rudesheim Scene Vmd RigBone
-		fromPmxBone:	aMikuSurfBone
-		solvers:	aSolverArray.
+{ #category : 'defaults' }
+ReaderScenePmxRudesheim >> defaultDocument [
+	^ self
+		error:	'document is not set'.
+]
+
+{ #category : 'accessing' }
+ReaderScenePmxRudesheim >> document [
+	^ document
+		ifNil:
+		[
+			document := self defaultDocument.
+		].
+]
+
+{ #category : 'defaults' }
+ReaderScenePmxRudesheim >> defaultPhysics [
+	^ Rudesheim Scene PMX PhysicsReader
+		on:	self document.
+]
+
+{ #category : 'accessing' }
+ReaderScenePmxRudesheim >> physics [
+	^ physics
+		ifNil:
+		[
+			physics := self defaultPhysics.
+		].
+]
+
+{ #category : 'reading' }
+ReaderScenePmxRudesheim >> read: aSourceFileReference [
+entry: aSourceManifestEntrySceneRudesheim
+	appliedMorphNames := aSourceManifestEntrySceneRudesheim appliedMorphNames.
+
+	^ super
+		read:	aSourceFileReference
+		entry:	aSourceManifestEntrySceneRudesheim.
+]
+
+{ #category : 'reading' }
+ReaderScenePmxRudesheim >> open: aSourceFileReference [
+	document :=
+		Rudesheim Scene PMX Document
+			onFile:	aSourceFileReference
+			appliedMorphNames:	self appliedMorphNames.
+]
+
+{ #category : 'accessing' }
+ReaderScenePmxRudesheim >> parts [
+	^
+	{
+		Rudesheim Scene SourcePart
+			fromPmxDocument:	self document
+	}.
+]
+
+{ #category : 'accessing' }
+ReaderScenePmxRudesheim >> bones [
+	|
+		affineClass
+		sceneNamespace
+		sourceBoneClass
+	|
+
+	sceneNamespace := Rudesheim Scene.
+	affineClass := sceneNamespace Affine.
+	sourceBoneClass := sceneNamespace SourceBone.
+
+	^ self document bones
+		collect:
+		[ :each |
+			sourceBoneClass
+				name:	each name
+				parent:	each parent
+				rest:
+				(
+					affineClass
+						fromPmxHead:	each head
+				).
+		].
+]
+
+{ #category : 'accessing' }
+ReaderScenePmxRudesheim >> bodies [
+	^ self physics bodies.
+]
+
+{ #category : 'accessing' }
+ReaderScenePmxRudesheim >> joints [
+	^ self physics joints.
 ]
 
 { #category : 'reading' }
 ReaderScenePmxRudesheim >> readRig: aFileReference [
 	|
-		pmxReader
-		pmxModel
+		document
+		rigBoneClass
+		vmdClass
 		sceneNamespace
 	|
 
 	sceneNamespace := Rudesheim Scene.
+	vmdClass := sceneNamespace Vmd.
+	rigBoneClass := vmdClass RigBone.
 
-	pmxReader :=
-		sceneNamespace PMX File
-			onFile:	aFileReference.
+	document :=
+		sceneNamespace PMX Document
+			onFile:	aFileReference
+			appliedMorphNames:	#(  ).
 
-	pmxModel := pmxReader read.
-
-	^ sceneNamespace Vmd Rig
+	^ vmdClass Rig
 		bones:
 		(
-			pmxModel bones asArray
-				collectWithIndex:
-				[ :each :index |
-					self
-						rigBoneOf:	each
-						solvers:
-						(
-							pmxReader solvers
-								at:	index
-						).
+			document bones
+				collect:
+				[ :each |
+					rigBoneClass
+						fromPmxBone:	each.
 				]
 		)
 		morphNames:
 		(
-			pmxModel morphs asArray
+			document morphs
 				collect:
 				[ :each |
 					each name.

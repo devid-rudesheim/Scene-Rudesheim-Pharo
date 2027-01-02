@@ -257,4 +257,5 @@ SourceModelSceneRudesheim >> setFromDocumentReader: aDocumentReaderSceneRudeshei
 	parts := aDocumentReaderSceneRudesheim parts.
 	bones := aDocumentReaderSceneRudesheim bones.
 	bodies := aDocumentReaderSceneRudesheim bodies.
+	joints := aDocumentReaderSceneRudesheim joints.
 ]

@@ -1,3 +1,6 @@
+"
+The TextureCoordinate column of the vertices of a PMX file. PMX has no names for its attributes, so there is no key.
+"
 Class {
 	#name : 'PmxTextureCoordinateAttributeSceneRudesheim',
 	#superclass : 'Object',
@@ -9,10 +12,6 @@ Class {
 }
 
 { #category : 'reading' }
-PmxTextureCoordinateAttributeSceneRudesheim class >> read: aMikuSurfModel [
-	^ Rudesheim Scene Bytes
-		columnOf:	aMikuSurfModel vertexData
-		at:	25
-		size:	8
-		stride:	36.
+PmxTextureCoordinateAttributeSceneRudesheim class >> read: aVerticesScenePmxRudesheim [
+	^ aVerticesScenePmxRudesheim textureCoordinates.
 ]

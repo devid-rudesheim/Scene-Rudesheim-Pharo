@@ -47,3 +47,9 @@ entry: aSourceManifestEntrySceneRudesheim [
 DocumentReaderSceneRudesheim >> open: aSourceFileReference [
 	self subclassResponsibility.
 ]
+
+{ #category : 'accessing' }
+DocumentReaderSceneRudesheim >> joints [
+	"for formats without constraints"
+	^ Rudesheim Scene JointsPhysics new.
+]
