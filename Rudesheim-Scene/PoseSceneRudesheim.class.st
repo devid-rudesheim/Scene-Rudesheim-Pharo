@@ -59,11 +59,6 @@ PoseSceneRudesheim >> tracksByName [
 		].
 ]
 
-{ #category : 'accessing' }
-PoseSceneRudesheim >> tracksByName: aDictionary [
-	tracksByName := aDictionary.
-]
-
 { #category : 'instance creation' }
 PoseSceneRudesheim class >> skeleton: aSkeletonSceneRudesheim
 motion: aMotionSceneRudesheim [
