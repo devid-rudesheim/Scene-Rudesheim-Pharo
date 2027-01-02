@@ -111,10 +111,7 @@ CatalogSceneRudesheim >> sharedObjects [
 	^
 	(
 		self graphicsModelsByName values
-			flatCollect:
-			[ :each |
-				each sharedObjects.
-			]
+			flatCollect:	#sharedObjects
 	) asIdentitySet asArray , self motionsByName values asArray.
 ]
 

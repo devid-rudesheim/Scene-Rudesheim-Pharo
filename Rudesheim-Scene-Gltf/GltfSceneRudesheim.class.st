@@ -60,3 +60,33 @@ GltfSceneRudesheim class >> TranslationPath [
 GltfSceneRudesheim class >> WeightsPath [
 	^ WeightsPathSceneGltfRudesheim.
 ]
+
+{ #category : 'namespace' }
+GltfSceneRudesheim class >> Interpolation [
+	^ InterpolationSceneGltfRudesheim.
+]
+
+{ #category : 'namespace' }
+GltfSceneRudesheim class >> LinearInterpolation [
+	^ LinearInterpolationSceneGltfRudesheim.
+]
+
+{ #category : 'namespace' }
+GltfSceneRudesheim class >> StepInterpolation [
+	^ StepInterpolationSceneGltfRudesheim.
+]
+
+{ #category : 'namespace' }
+GltfSceneRudesheim class >> CubicSplineInterpolation [
+	^ CubicSplineInterpolationSceneGltfRudesheim.
+]
+
+{ #category : 'namespace' }
+GltfSceneRudesheim class >> Skin [
+	^ SkinSceneGltfRudesheim.
+]
+
+{ #category : 'namespace' }
+GltfSceneRudesheim class >> OrmTexture [
+	^ OrmTextureSceneGltfRudesheim.
+]

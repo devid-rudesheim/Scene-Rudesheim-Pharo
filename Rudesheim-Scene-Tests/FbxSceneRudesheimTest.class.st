@@ -179,21 +179,37 @@ FbxSceneRudesheimTest >> writeArray: anArray
 on: aWriteStream [
 	"whole numbers as int32, others as double"
 	|
-		isWhole
 		bytes
 		size
+		type
+		writing
 	|
 
-	isWhole :=
-		anArray
-			allSatisfy:	#isInteger.
-
 	size := 8.
+	type := $d.
 
-	isWhole
+	writing :=
+	[ :value :position |
+		bytes
+			doubleAt:	position
+			put:	value asFloat.
+	].
+
+	(
+		anArray
+			allSatisfy:	#isInteger
+	)
 		ifTrue:
 		[
 			size := 4.
+			type := $i.
+
+			writing :=
+			[ :value :position |
+				bytes
+					signedLongAt:	position
+					put:	value.
+			].
 		].
 
 	bytes :=
@@ -203,55 +219,28 @@ on: aWriteStream [
 	anArray
 		doWithIndex:
 		[ :each :index |
-			isWhole
-				ifTrue:
-				[
-					bytes
-						signedLongAt:	( index - 1 ) * size + 1
-						put:	each.
-				]
-				ifFalse:
-				[
-					bytes
-						doubleAt:	( index - 1 ) * size + 1
-						put:	each asFloat.
-				].
+			writing
+				value:	each
+				value:	( index - 1 ) * size + 1.
 		].
 
 	aWriteStream
-		nextPut:
-		(
-			isWhole
-				ifTrue:
-				[
-					$i.
-				]
-				ifFalse:
-				[
-					$d.
-				]
-		) asInteger.
+		nextPut:	type asInteger.
 
-	aWriteStream
-		nextPutAll:
-		(
-			self
-				uint32:	anArray size
-		).
-
-	aWriteStream
-		nextPutAll:
-		(
-			self
-				uint32:	0
-		).
-
-	aWriteStream
-		nextPutAll:
-		(
-			self
-				uint32:	bytes size
-		).
+	{
+		anArray size.
+		0.
+		bytes size
+	}
+		do:
+		[ :each |
+			aWriteStream
+				nextPutAll:
+				(
+					self
+						uint32:	each
+				).
+		].
 
 	aWriteStream
 		nextPutAll:	bytes.

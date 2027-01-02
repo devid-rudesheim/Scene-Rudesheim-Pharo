@@ -53,10 +53,7 @@ TextureFilesSceneFbxRudesheim >> allNamed: aString [
 		( folder / 'Textures' / aString ).
 		( folder parent / 'Textures' / aString )
 	}
-		select:
-		[ :each |
-			each isFile.
-		].
+		select:	#isFile.
 ]
 
 { #category : 'accessing' }

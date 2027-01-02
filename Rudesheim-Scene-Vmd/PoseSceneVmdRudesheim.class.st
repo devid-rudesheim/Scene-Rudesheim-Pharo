@@ -437,20 +437,6 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 			distanceFrom:	target
 			to:	goal.
 
-	best < 1.0e-5
-		ifTrue:
-		[
-			^ self.
-		].
-
-	kept :=
-		slots
-			collect:
-			[ :each |
-				self ikRotations
-					at:	each.
-			].
-
 	1
 		to:	solver loopCount
 		do:
@@ -458,6 +444,20 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 			|
 				distance
 			|
+
+			best < 1.0e-5
+				ifTrue:
+				[
+					^ self.
+				].
+
+			kept :=
+				slots
+					collect:
+					[ :each |
+						self ikRotations
+							at:	each.
+					].
 
 			(
 				solver links
@@ -498,20 +498,6 @@ with: aSolverInverseKinematicsSceneVmdRudesheim [
 				].
 
 			best := distance.
-
-			kept :=
-				slots
-					collect:
-					[ :each |
-						self ikRotations
-							at:	each.
-					].
-
-			best < 1.0e-5
-				ifTrue:
-				[
-					^ self.
-				].
 		].
 ]
 

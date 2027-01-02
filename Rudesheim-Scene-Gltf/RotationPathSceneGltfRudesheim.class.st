@@ -40,3 +40,13 @@ by: aFractionNumber [
 			by:	aFractionNumber
 	) asArray.
 ]
+
+{ #category : 'sampling' }
+RotationPathSceneGltfRudesheim class >> valueFromSpline: aValueArray [
+	"a spline leaves the unit sphere"
+	^
+	(
+		Rudesheim Scene Quaternion
+			normalized:	aValueArray
+	) asArray.
+]

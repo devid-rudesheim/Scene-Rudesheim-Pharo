@@ -125,10 +125,7 @@ BuilderSceneRudesheim class >> contentHashOf: aFileReference [
 			hashMessage:
 			(
 				aFileReference
-					binaryReadStreamDo:
-					[ :stream |
-						stream upToEnd.
-					]
+					binaryReadStreamDo:	#upToEnd
 			)
 	) hex.
 ]

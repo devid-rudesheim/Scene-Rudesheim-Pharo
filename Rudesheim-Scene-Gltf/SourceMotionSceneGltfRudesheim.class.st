@@ -75,10 +75,7 @@ SourceMotionSceneGltfRudesheim >> nodesAt: aSecondsNumber [
 
 	nodes :=
 		self reader nodes asArray
-			collect:
-			[ :each |
-				each copy.
-			].
+			collect:	#copy.
 
 	self channels
 		do:
@@ -196,11 +193,7 @@ SourceMotionSceneGltfRudesheim >> boneTransformsAt: aSecondsNumber [
 					nodesAt:	aSecondsNumber
 			).
 
-	^
-	(
-		self reader skin
-			at:	'joints'
-	) asArray
+	^ self reader joints
 		collect:
 		[ :each |
 			globals
@@ -265,10 +258,7 @@ SourceMotionSceneGltfRudesheim >> morphWeightsAt: aSecondsNumber [
 
 	names :=
 		weights
-			collect:
-			[ :each |
-				each key.
-			].
+			collect:	#key.
 
 	names
 		detect:

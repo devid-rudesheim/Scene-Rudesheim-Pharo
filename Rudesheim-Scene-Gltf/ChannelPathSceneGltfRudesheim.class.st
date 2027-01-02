@@ -4,8 +4,8 @@ One animated property of a node. Each subclass writes its glTF name once, in key
 Class {
 	#name : 'ChannelPathSceneGltfRudesheim',
 	#superclass : 'Object',
-	#traits : 'TShouldntNewRudesheim',
-	#classTraits : 'TShouldntNewRudesheim classTrait',
+	#traits : 'TKeyedSceneGltfRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TKeyedSceneGltfRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Gltf-Animation',
 	#package : 'Rudesheim-Scene-Gltf',
 	#tag : 'Animation'
@@ -29,17 +29,8 @@ ChannelPathSceneGltfRudesheim class >> all [
 ]
 
 { #category : 'accessing' }
-ChannelPathSceneGltfRudesheim class >> forKey: aString [
-	^ self all
-		detect:
-		[ :each |
-			each key = aString.
-		]
-		ifNone:
-		[
-			self
-				error:	'unknown animation path: ' , aString.
-		].
+ChannelPathSceneGltfRudesheim class >> unknownKeyMessage [
+	^ 'unknown animation path: '.
 ]
 
 { #category : 'accessing' }
@@ -67,4 +58,9 @@ ChannelPathSceneGltfRudesheim class >> interpolate: aValueArray
 to: aTargetValueArray
 by: aFractionNumber [
 	^ ( ( aTargetValueArray - aValueArray ) ) * aFractionNumber + aValueArray.
+]
+
+{ #category : 'sampling' }
+ChannelPathSceneGltfRudesheim class >> valueFromSpline: aValueArray [
+	^ aValueArray.
 ]

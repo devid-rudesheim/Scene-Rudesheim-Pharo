@@ -205,19 +205,13 @@ factors: aFactorArray [
 			bytesOfFloats:
 			(
 				ends
-					collect:
-					[ :each |
-						each first.
-					]
+					collect:	#first
 			).
 		bytesClass
 			bytesOfFloats:
 			(
 				ends
-					collect:
-					[ :each |
-						each second.
-					]
+					collect:	#second
 			)
 	}.
 ]

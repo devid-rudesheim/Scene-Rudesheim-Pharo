@@ -119,60 +119,27 @@ PmxSceneRudesheimTest >> writeVerticesOn: aWriteStream [
 		size:	4
 		on:	aWriteStream.
 
-	self
-		vertexAt:	#( 0 0 0 )
-		weighting:
-		(
+	"position, kind of weighting, bones, floats"
+	#(
+		#( #(0 0 0) 0 #(1) #() )
+		#( #(0 1 0) 1 #(1 2) #(0.25) )
+		#( #(1 0 0) 2 #(0 1 2 255) #(0.5 0.25 0.25 0) )
+		#( #(1 1 0) 3 #(0 1) #(0.75 1 2 3 4 5 6 7 8 9) )
+		#( #(2 2 0) 4 #(2 1 0 0) #(1 0 0 0) )
+	)
+		do:
+		[ :each |
 			self
-				weighting:	0
-				bones:	#( 1 )
-				floats:	#(  )
-		)
-		on:	aWriteStream.
-
-	self
-		vertexAt:	#( 0 1 0 )
-		weighting:
-		(
-			self
-				weighting:	1
-				bones:	#( 1 2 )
-				floats:	#( 0.25 )
-		)
-		on:	aWriteStream.
-
-	self
-		vertexAt:	#( 1 0 0 )
-		weighting:
-		(
-			self
-				weighting:	2
-				bones:	#( 0 1 2 255 )
-				floats:	#( 0.5 0.25 0.25 0 )
-		)
-		on:	aWriteStream.
-
-	self
-		vertexAt:	#( 1 1 0 )
-		weighting:
-		(
-			self
-				weighting:	3
-				bones:	#( 0 1 )
-				floats:	#( 0.75 1 2 3 4 5 6 7 8 9 )
-		)
-		on:	aWriteStream.
-
-	self
-		vertexAt:	#( 2 2 0 )
-		weighting:
-		(
-			self
-				weighting:	4
-				bones:	#( 2 1 0 0 )
-				floats:	#( 1 0 0 0 )
-		)
-		on:	aWriteStream.
+				vertexAt:	each first
+				weighting:
+				(
+					self
+						weighting:	each second
+						bones:	each third
+						floats:	each fourth
+				)
+				on:	aWriteStream.
+		].
 
 	self
 		integer:	3
@@ -252,15 +219,14 @@ PmxSceneRudesheimTest >> writeBonesOn: aWriteStream [
 	aWriteStream
 		nextPut:	255.
 
-	self
-		integer:	0
-		size:	4
-		on:	aWriteStream.
-
-	self
-		integer:	0
-		size:	2
-		on:	aWriteStream.
+	#( #(0 4) #(0 2) )
+		do:
+		[ :each |
+			self
+				integer:	each first
+				size:	each last
+				on:	aWriteStream.
+		].
 
 	self
 		floats:	#( 0 0 0 )
@@ -280,15 +246,14 @@ PmxSceneRudesheimTest >> writeBonesOn: aWriteStream [
 	aWriteStream
 		nextPut:	0.
 
-	self
-		integer:	1
-		size:	4
-		on:	aWriteStream.
-
-	self
-		integer:	16r21
-		size:	2
-		on:	aWriteStream.
+	#( #(1 4) #(16r21 2) )
+		do:
+		[ :each |
+			self
+				integer:	each first
+				size:	each last
+				on:	aWriteStream.
+		].
 
 	aWriteStream
 		nextPutAll:	#[0 2].
@@ -573,39 +538,14 @@ PmxSceneRudesheimTest >> bitmap [
 	stream
 		nextPutAll:	'BM' asByteArray.
 
-	self
-		integer:	70
-		size:	4
-		on:	stream.
-
-	self
-		integer:	0
-		size:	4
-		on:	stream.
-
-	self
-		integer:	54
-		size:	4
-		on:	stream.
-
-	#( 40 2 2 )
+	#( #(70 4) #(0 4) #(54 4) #(40 4) #(2 4) #(2 4) #(1 2) #(24 2) )
 		do:
 		[ :each |
 			self
-				integer:	each
-				size:	4
+				integer:	each first
+				size:	each last
 				on:	stream.
 		].
-
-	self
-		integer:	1
-		size:	2
-		on:	stream.
-
-	self
-		integer:	24
-		size:	2
-		on:	stream.
 
 	stream
 		nextPutAll:
@@ -614,11 +554,12 @@ PmxSceneRudesheimTest >> bitmap [
 				new:	24
 		).
 
-	stream
-		nextPutAll:	#[0 0 255 0 255 0 0 0].
-
-	stream
-		nextPutAll:	#[255 0 0 255 255 255 0 0].
+	#( #[0 0 255 0 255 0 0 0] #[255 0 0 255 255 255 0 0] )
+		do:
+		[ :each |
+			stream
+				nextPutAll:	each.
+		].
 
 	^ stream contents.
 ]
