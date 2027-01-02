@@ -144,10 +144,7 @@ MotionConverterSceneRudesheim >> differencesAt: aSecondsNumber [
 
 	parents :=
 		self sourceMotion bones
-			collect:
-			[ :each |
-				each parent.
-			].
+			collect:	#parent.
 
 	^
 	(
@@ -413,10 +410,7 @@ MotionConverterSceneRudesheim >> boneTracks: aFrameArray [
 
 	(
 		tracks
-			collect:
-			[ :each |
-				each boneName.
-			]
+			collect:	#boneName
 	) asSet size = tracks size
 		ifFalse:
 		[

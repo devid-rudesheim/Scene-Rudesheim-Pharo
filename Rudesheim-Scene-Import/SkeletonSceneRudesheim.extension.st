@@ -31,20 +31,14 @@ SkeletonSceneRudesheim >> setFromConverter: aSkeletonConverterSceneRudesheim [
 
 	names :=
 		bones
-			collect:
-			[ :each |
-				each name.
-			].
+			collect:	#name.
 
 	parents :=
 		bytesClass
 			bytesOfSignedIntegers:
 			(
 				bones
-					collect:
-					[ :each |
-						each parent.
-					]
+					collect:	#parent
 			).
 
 	heads :=
@@ -52,10 +46,7 @@ SkeletonSceneRudesheim >> setFromConverter: aSkeletonConverterSceneRudesheim [
 			bytesOfFloats:
 			(
 				rests
-					flatCollect:
-					[ :each |
-						each first.
-					]
+					flatCollect:	#first
 			).
 
 	rotations :=

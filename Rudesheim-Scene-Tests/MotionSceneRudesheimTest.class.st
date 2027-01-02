@@ -221,10 +221,7 @@ MotionSceneRudesheimTest >> testOnlyMovingBonesAndMorphsGetTracks [
 		assert:
 		(
 			motion boneTracks
-				collect:
-				[ :each |
-					each boneName.
-				]
+				collect:	#boneName
 		) asArray
 		equals:	#( 'root' ).
 
@@ -236,10 +233,7 @@ MotionSceneRudesheimTest >> testOnlyMovingBonesAndMorphsGetTracks [
 		assert:
 		(
 			motion morphTracks
-				collect:
-				[ :each |
-					each morphName.
-				]
+				collect:	#morphName
 		) asArray
 		equals:	#( 'open' ).
 ]

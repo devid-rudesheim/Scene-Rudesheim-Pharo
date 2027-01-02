@@ -143,7 +143,7 @@ GltfSceneRudesheimTest >> motionErrorWithInterpolation: aString [
 		( Rudesheim Scene Reader for: file ) readMotion: file entry: Rudesheim Scene ManifestMotionEntry new.
 		'no error' ]
 		on: Error
-		do: [ :error | error messageText ]
+		do: #messageText
 ]
 
 { #category : 'tests' }

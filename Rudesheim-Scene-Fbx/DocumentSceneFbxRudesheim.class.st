@@ -21,10 +21,7 @@ source: aSourceReaderSceneFbxRudesheim [
 		onBytes:
 		(
 			aFileReference
-				binaryReadStreamDo:
-				[ :stream |
-					stream upToEnd.
-				]
+				binaryReadStreamDo:	#upToEnd
 		)
 		source:	aSourceReaderSceneFbxRudesheim.
 ]
@@ -109,10 +106,7 @@ DocumentSceneFbxRudesheim >> connections [
 		)
 			childrenNamed:	'C'
 	)
-		collect:
-		[ :each |
-			each properties.
-		].
+		collect:	#properties.
 ]
 
 { #category : 'accessing' }
@@ -135,10 +129,7 @@ ifAbsent: aBlockClosure [
 			]
 	)
 		ifEmpty:	aBlockClosure
-		ifNotEmpty:
-		[ :values |
-			values first.
-		].
+		ifNotEmpty:	#first.
 ]
 
 { #category : 'reading' }

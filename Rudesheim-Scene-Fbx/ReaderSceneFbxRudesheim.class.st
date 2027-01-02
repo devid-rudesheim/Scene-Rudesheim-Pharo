@@ -403,10 +403,7 @@ ReaderSceneFbxRudesheim >> checkTransformOf: aNodeSceneFbxRudesheim [
 							#( 0 0 0 ).
 						]
 				)
-					allSatisfy:
-					[ :value |
-						value isZero.
-					]
+					allSatisfy:	#isZero
 			) not.
 		]
 		ifFound:
@@ -562,10 +559,7 @@ ReaderSceneFbxRudesheim >> textureAt: aString [
 						self textureFiles
 							fileNamed:	aString
 					)
-						binaryReadStreamDo:
-						[ :stream |
-							stream upToEnd.
-						]
+						binaryReadStreamDo:	#upToEnd
 				)
 				isClamped:	false
 				isMipmapped:	true.
