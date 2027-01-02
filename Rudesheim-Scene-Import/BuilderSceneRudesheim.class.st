@@ -5,7 +5,8 @@ Class {
 	#name : 'BuilderSceneRudesheim',
 	#superclass : 'Object',
 	#instVars : [
-		'manifest'
+		'manifest',
+		'attachments'
 	],
 	#category : 'Rudesheim-Scene-Import-Build',
 	#package : 'Rudesheim-Scene-Import',
@@ -32,6 +33,30 @@ BuilderSceneRudesheim class >> onManifest: aFileReference [
 	^ self new
 		setManifest:	aFileReference;
 		yourself.
+]
+
+{ #category : 'instance creation' }
+BuilderSceneRudesheim class >> onManifest: aFileReference
+attachments: anAttachmentsObject [
+	"anAttachmentsObject answers attachmentsFor: a graphics model with the objects the application wants kept for it"
+	^ self new
+		setManifest:	aFileReference
+		attachments:	anAttachmentsObject;
+		yourself.
+]
+
+{ #category : 'defaults' }
+BuilderSceneRudesheim >> defaultAttachments [
+	^ Rudesheim Scene NoAttachment.
+]
+
+{ #category : 'accessing' }
+BuilderSceneRudesheim >> attachments [
+	^ attachments
+		ifNil:
+		[
+			attachments := self defaultAttachments.
+		].
 ]
 
 { #category : 'accessing' }
@@ -100,6 +125,24 @@ BuilderSceneRudesheim >> buildInto: aFileReference [
 				from:	self.
 		].
 
+	catalog graphicsModelNames
+		do:
+		[ :each |
+			(
+				self attachments
+					attachmentsFor:
+					(
+						catalog
+							graphicsModelNamed:	each
+					)
+			)
+				do:
+				[ :attachment |
+					catalog
+						addAttachment:	attachment.
+				].
+		].
+
 	building := aFileReference parent / ( aFileReference basename , '.building' ).
 	building ensureDeleteAll.
 
@@ -164,4 +207,11 @@ BuilderSceneRudesheim >> motionFor: aManifestMotionEntrySceneRudesheim [
 { #category : 'initialization' }
 BuilderSceneRudesheim >> setManifest: aFileReference [
 	manifest := aFileReference.
+]
+
+{ #category : 'initialization' }
+BuilderSceneRudesheim >> setManifest: aFileReference
+attachments: anAttachmentsObject [
+	manifest := aFileReference.
+	attachments := anAttachmentsObject.
 ]
