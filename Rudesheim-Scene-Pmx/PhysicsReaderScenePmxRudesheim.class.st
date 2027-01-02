@@ -80,7 +80,7 @@ PhysicsReaderScenePmxRudesheim >> read [
 
 	source := self document.
 
-	Rudesheim Scene Section physicsPMX
+	Rudesheim Scene Section PMX physics
 		do:
 		[ :each |
 			each PMX

@@ -30,7 +30,7 @@ PmxVertexSectionSceneRudesheim class >> read: aDocumentScenePmxRudesheim [
 			count:	count.
 
 	records :=
-		Rudesheim Scene Attribute geometricPMX
+		Rudesheim Scene Attribute PMX geometric
 			collect:	#PMX.
 
 	deformTypes := columns deformTypes.

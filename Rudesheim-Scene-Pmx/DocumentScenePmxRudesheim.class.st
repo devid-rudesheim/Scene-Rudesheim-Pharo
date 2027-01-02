@@ -328,7 +328,7 @@ DocumentScenePmxRudesheim >> nextToonTextureIndex [
 { #category : 'reading' }
 DocumentScenePmxRudesheim >> read [
 	"up to the morphs; what follows belongs to PhysicsReaderScenePmxRudesheim"
-	Rudesheim Scene Section allPMX
+	Rudesheim Scene Section PMX all
 		do:
 		[ :each |
 			each PMX
