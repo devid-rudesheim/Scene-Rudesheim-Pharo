@@ -30,11 +30,6 @@ StageSceneRudesheim >> name [
 		].
 ]
 
-{ #category : 'accessing' }
-StageSceneRudesheim >> name: aString [
-	name := aString.
-]
-
 { #category : 'defaults' }
 StageSceneRudesheim >> defaultPlacements [
 	^ #(  ).
@@ -47,11 +42,6 @@ StageSceneRudesheim >> placements [
 		[
 			placements := self defaultPlacements.
 		].
-]
-
-{ #category : 'accessing' }
-StageSceneRudesheim >> placements: aPlacementsArray [
-	placements := aPlacementsArray.
 ]
 
 { #category : 'defaults' }
@@ -68,20 +58,13 @@ StageSceneRudesheim >> paths [
 		].
 ]
 
-{ #category : 'accessing' }
-StageSceneRudesheim >> paths: aPathsArray [
-	paths := aPathsArray.
-]
-
 { #category : 'reading' }
 StageSceneRudesheim class >> read: aFileReference [
 	^ aFileReference
 		readStreamDo:
-		[ :each |
-			(
-				STON reader
-					on:	each
-			) next.
+		[ :stream |
+			STON
+				fromStream:	stream.
 		].
 ]
 

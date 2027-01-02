@@ -69,16 +69,6 @@ CatalogSceneRudesheim >> shareTextures: anArray [
 
 { #category : 'adding' }
 CatalogSceneRudesheim >> add: aGraphicsModelSceneRudesheim [
-	(
-		self graphicsModelsByName
-			includesKey:	aGraphicsModelSceneRudesheim name
-	)
-		ifTrue:
-		[
-			self
-				error:	'two graphics models are named ' , aGraphicsModelSceneRudesheim name.
-		].
-
 	aGraphicsModelSceneRudesheim materials
 		do:
 		[ :each |
@@ -105,8 +95,8 @@ CatalogSceneRudesheim >> add: aGraphicsModelSceneRudesheim [
 		].
 
 	self graphicsModelsByName
-		at:	aGraphicsModelSceneRudesheim name
-		put:	aGraphicsModelSceneRudesheim.
+		addRudesheim:	aGraphicsModelSceneRudesheim
+		kind:	'graphics models'.
 ]
 
 { #category : 'accessing' }
@@ -159,19 +149,9 @@ CatalogSceneRudesheim >> motionsByName: aDictionary [
 
 { #category : 'adding' }
 CatalogSceneRudesheim >> addMotion: aMotionSceneRudesheim [
-	(
-		self motionsByName
-			includesKey:	aMotionSceneRudesheim name
-	)
-		ifTrue:
-		[
-			self
-				error:	'two motions are named ' , aMotionSceneRudesheim name.
-		].
-
 	self motionsByName
-		at:	aMotionSceneRudesheim name
-		put:	aMotionSceneRudesheim.
+		addRudesheim:	aMotionSceneRudesheim
+		kind:	'motions'.
 ]
 
 { #category : 'accessing' }
@@ -199,26 +179,11 @@ CatalogSceneRudesheim >> stagesByName [
 		].
 ]
 
-{ #category : 'accessing' }
-CatalogSceneRudesheim >> stagesByName: aDictionary [
-	stagesByName := aDictionary.
-]
-
 { #category : 'adding' }
 CatalogSceneRudesheim >> addStage: aStageSceneRudesheim [
-	(
-		self stagesByName
-			includesKey:	aStageSceneRudesheim name
-	)
-		ifTrue:
-		[
-			self
-				error:	'two stages are named ' , aStageSceneRudesheim name.
-		].
-
 	self stagesByName
-		at:	aStageSceneRudesheim name
-		put:	aStageSceneRudesheim.
+		addRudesheim:	aStageSceneRudesheim
+		kind:	'stages'.
 ]
 
 { #category : 'accessing' }

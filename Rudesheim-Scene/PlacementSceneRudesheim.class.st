@@ -31,11 +31,6 @@ PlacementSceneRudesheim >> kind [
 		].
 ]
 
-{ #category : 'accessing' }
-PlacementSceneRudesheim >> kind: aSymbol [
-	kind := aSymbol.
-]
-
 { #category : 'defaults' }
 PlacementSceneRudesheim >> defaultPosition [
 	^ self
@@ -49,11 +44,6 @@ PlacementSceneRudesheim >> position [
 		[
 			position := self defaultPosition.
 		].
-]
-
-{ #category : 'accessing' }
-PlacementSceneRudesheim >> position: aPositionArray [
-	position := aPositionArray.
 ]
 
 { #category : 'defaults' }
@@ -70,11 +60,6 @@ PlacementSceneRudesheim >> yaw [
 		].
 ]
 
-{ #category : 'accessing' }
-PlacementSceneRudesheim >> yaw: aNumber [
-	yaw := aNumber.
-]
-
 { #category : 'defaults' }
 PlacementSceneRudesheim >> defaultProperties [
 	^ OrderedDictionary new.
@@ -87,11 +72,6 @@ PlacementSceneRudesheim >> properties [
 		[
 			properties := self defaultProperties.
 		].
-]
-
-{ #category : 'accessing' }
-PlacementSceneRudesheim >> properties: aDictionary [
-	properties := aDictionary.
 ]
 
 { #category : 'accessing' }

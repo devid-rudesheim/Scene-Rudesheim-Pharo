@@ -29,11 +29,6 @@ PathSceneRudesheim >> name [
 		].
 ]
 
-{ #category : 'accessing' }
-PathSceneRudesheim >> name: aString [
-	name := aString.
-]
-
 { #category : 'defaults' }
 PathSceneRudesheim >> defaultPoints [
 	^ self
@@ -47,9 +42,4 @@ PathSceneRudesheim >> points [
 		[
 			points := self defaultPoints.
 		].
-]
-
-{ #category : 'accessing' }
-PathSceneRudesheim >> points: aPointsArray [
-	points := aPointsArray.
 ]

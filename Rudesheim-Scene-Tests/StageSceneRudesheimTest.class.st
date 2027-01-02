@@ -99,20 +99,22 @@ StageSceneRudesheimTest >> testStoredStageIsReadBack [
 		catalog
 		directory
 		sceneNamespace
+		stage
 		store
 	|
 
 	sceneNamespace := Rudesheim Scene.
 	catalog := sceneNamespace Catalog new.
+	stage := self stage.
 
 	catalog
-		addStage:	self stage.
+		addStage:	stage.
 
 	self
 		should:
 		[
 			catalog
-				addStage:	self stage.
+				addStage:	stage.
 		]
 		raise:	Error.
 

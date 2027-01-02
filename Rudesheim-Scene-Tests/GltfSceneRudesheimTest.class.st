@@ -133,6 +133,7 @@ GltfSceneRudesheimTest >> motionErrorWithInterpolation: aString [
 	|
 		folder
 		bytes
+		file
 	|
 
 	folder := FileLocator temp asFileReference / ( 'rudesheim-scene-gltf-test-' , UUID new asString36 ).
@@ -144,7 +145,9 @@ GltfSceneRudesheimTest >> motionErrorWithInterpolation: aString [
 		doWithIndex: [ :each :index | bytes float32AtOffset: ( index - 1 ) * 4 put: each. ].
 	folder / 'move.bin' binaryWriteStreamDo: [ :stream | stream nextPutAll: bytes. ].
 
-	folder / 'move.gltf'
+	file := folder / 'move.gltf'.
+
+	file
 		writeStreamDo:
 		[ :stream |
 			stream
@@ -158,8 +161,8 @@ GltfSceneRudesheimTest >> motionErrorWithInterpolation: aString [
 
 	^ [
 		[
-			( Rudesheim Scene Reader for: folder / 'move.gltf' )
-				readMotion: folder / 'move.gltf'
+			( Rudesheim Scene Reader for: file )
+				readMotion: file
 				entry: Rudesheim Scene ManifestMotionEntry new.
 			'no error'.
 		]
