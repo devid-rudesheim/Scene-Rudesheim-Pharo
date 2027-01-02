@@ -559,15 +559,15 @@ mesh: aMeshDictionary
 node: aNodeInteger [
 	|
 		part
-		attributes
 		indices
 		sceneNamespace
+		attributeClass
+		reading
 		nodeDefinition
-		skinned
-		skin
 	|
 
 	sceneNamespace := Rudesheim Scene.
+	attributeClass := sceneNamespace Attribute.
 
 	4 =
 	(
@@ -593,19 +593,35 @@ node: aNodeInteger [
 				at:	aNodeInteger
 		).
 
-	attributes := Rudesheim Scene Attribute geometric.
+	reading :=
+	[ :each |
+		each Gltf
+			read:
+			(
+				aPrimitiveDictionary
+					at:	'attributes'
+			)
+			in:	self document.
+	].
+
+	part
+		writeAttributes:	attributeClass geometric
+		reading:	reading.
 
 	nodeDefinition :=
 		self nodes
 			at:	aNodeInteger + 1.
 
-	skinned :=
+	(
 		nodeDefinition
-			includesKey:	'skin'.
-
-	skinned
+			includesKey:	'skin'
+	)
 		ifTrue:
 		[
+			|
+				skin
+			|
+
 			skin :=
 				self skins
 					at:
@@ -617,25 +633,10 @@ node: aNodeInteger [
 			part
 				placement:	skin bindPlacement.
 
-			attributes := Rudesheim Scene Attribute all.
-		].
+			part
+				writeAttributes:	attributeClass influence
+				reading:	reading.
 
-	part
-		writeAttributes:	attributes
-		reading:
-		[ :each |
-			each Gltf
-				read:
-				(
-					aPrimitiveDictionary
-						at:	'attributes'
-				)
-				in:	self document.
-		].
-
-	skinned
-		ifTrue:
-		[
 			part
 				jointIndices:
 				(
