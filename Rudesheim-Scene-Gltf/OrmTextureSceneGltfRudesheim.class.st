@@ -66,81 +66,84 @@ OrmTextureSceneGltfRudesheim >> asTextureSceneRudesheim [
 		occlusionTextures
 		surfaceTextures
 		frame
-		composed
+		extent
 		pixels
 	|
 
 	occlusionTextures :=
 		self occlusions
-			collect:
-			[ :each |
-				each asTextureSceneRudesheim.
-			].
+			collect:	#asTextureSceneRudesheim.
 
 	surfaceTextures :=
 		self metallicRoughnesses
-			collect:
-			[ :each |
-				each asTextureSceneRudesheim.
-			].
+			collect:	#asTextureSceneRudesheim.
 
 	frame := ( surfaceTextures , occlusionTextures ) first.
+	extent := frame extent.
 
 	pixels :=
 		ByteArray
 			new:	frame pixels size
 			withAll:	255.
 
-	occlusionTextures
+	{
+		( occlusionTextures -> #( 1 ) ).
+		( surfaceTextures -> #( 2 3 ) )
+	}
 		do:
-		[ :each |
-			self
-				copyChannels:	#( 1 )
-				of:	each
-				into:	pixels
-				extent:	frame extent.
+		[ :pair |
+			pair key
+				do:
+				[ :each |
+					self
+						write:	each
+						to:	pixels
+						extent:	extent
+						channels:	pair value.
+				].
 		].
 
-	surfaceTextures
-		do:
-		[ :each |
-			self
-				copyChannels:	#( 2 3 )
-				of:	each
-				into:	pixels
-				extent:	frame extent.
-		].
-
-	composed :=
-		Rudesheim Scene Texture
-			extent:	frame extent
-			pixels:	pixels
-			isClamped:	frame isClamped
-			isMipmapped:	frame isMipmapped.
-
-	^ composed.
+	^ Rudesheim Scene Texture
+		extent:	extent
+		pixels:	pixels
+		isClamped:	frame isClamped
+		isMipmapped:	frame isMipmapped.
 ]
 
 { #category : 'converting' }
-OrmTextureSceneGltfRudesheim >> copyChannels: aChannelArray
-of: aTextureSceneRudesheim
-into: aByteArray
-extent: anExtentPoint [
+OrmTextureSceneGltfRudesheim >> write: aTextureSceneRudesheim
+to: aByteArray
+extent: anExtentPoint
+channels: aChannelArray [
 	"nearest pixel where the sizes differ"
 	|
 		source
-		extent
+		sourceWidth
+		sourceHeight
+		width
+		height
 	|
 
 	source := aTextureSceneRudesheim pixels.
-	extent := aTextureSceneRudesheim extent.
+	sourceWidth := aTextureSceneRudesheim extent x.
+	sourceHeight := aTextureSceneRudesheim extent y.
+	width := anExtentPoint x.
+	height := anExtentPoint y.
 
 	0
-		to:	anExtentPoint y - 1
+		to:	height - 1
 		do:
 		[ :y |
+			|
+				sourceRow
+				row
+			|
+
+			sourceRow := y * sourceHeight // height * sourceWidth.
+			row := y * width.
+
 			0
-				to:	anExtentPoint x - 1
+				to:	width - 1
 				do:
 				[ :x |
 					|
@@ -149,10 +152,10 @@ extent: anExtentPoint [
 					|
 
 					from :=
-					( ( y * extent y // anExtentPoint y * extent x + ( x * extent x // anExtentPoint x ) ) ) * 4.
+					( ( sourceRow + ( x * sourceWidth // width ) ) ) * 4.
 
 					to :=
-					( ( y * anExtentPoint x + x ) ) * 4.
+					( ( row + x ) ) * 4.
 
 					aChannelArray
 						do:

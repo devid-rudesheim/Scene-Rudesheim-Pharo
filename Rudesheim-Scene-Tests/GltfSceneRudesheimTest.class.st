@@ -130,46 +130,20 @@ GltfSceneRudesheimTest >> testReadsAPlacedTriangle [
 { #category : 'private' }
 GltfSceneRudesheimTest >> motionErrorWithInterpolation: aString [
 	"reads an animation that moves a node outside any skeleton and answers what the reader says"
-	|
-		folder
-		bytes
-		file
-	|
-
-	folder := FileLocator temp asFileReference / ( 'rudesheim-scene-gltf-test-' , UUID new asString36 ).
-	folder ensureCreateDirectory.
-
-	"two times and two translations"
-	bytes := ByteArray new: 32.
-	#( 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 )
-		doWithIndex: [ :each :index | bytes float32AtOffset: ( index - 1 ) * 4 put: each. ].
-	folder / 'move.bin' binaryWriteStreamDo: [ :stream | stream nextPutAll: bytes. ].
-
-	file := folder / 'move.gltf'.
-
-	file
-		writeStreamDo:
-		[ :stream |
-			stream
-				nextPutAll: '{"asset":{"version":"2.0"},"nodes":[{}],
-"buffers":[{"uri":"move.bin","byteLength":32}],
+	| json file |
+	json := '{"asset":{"version":"2.0"},"nodes":[{}],
+"buffers":[{"uri":"data.bin","byteLength":32}],
 "bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":8},{"buffer":0,"byteOffset":8,"byteLength":24}],
 "accessors":[{"bufferView":0,"componentType":5126,"count":2,"type":"SCALAR"},{"bufferView":1,"componentType":5126,"count":2,"type":"VEC3"}],
 "animations":[{"channels":[{"sampler":0,"target":{"node":0,"path":"translation"}}],
 "samplers":[{"input":0,"output":1,"interpolation":"' , aString , '"}]}]}'.
-		].
-
+	"two times and two translations"
+	file := ( self document: json floats: #( 0 1 0 0 0 1 0 0 ) ) file.
 	^ [
-		[
-			( Rudesheim Scene Reader for: file )
-				readMotion: file
-				entry: Rudesheim Scene ManifestMotionEntry new.
-			'no error'.
-		]
-			on: Error
-			do: [ :error | error messageText. ].
-	]
-		ensure: [ folder ensureDeleteAll. ].
+		( Rudesheim Scene Reader for: file ) readMotion: file entry: Rudesheim Scene ManifestMotionEntry new.
+		'no error' ]
+		on: Error
+		do: [ :error | error messageText ]
 ]
 
 { #category : 'tests' }
@@ -186,33 +160,25 @@ GltfSceneRudesheimTest >> testMotionOutsideTheSkeletonIsRejected [
 { #category : 'private' }
 GltfSceneRudesheimTest >> document: aJsonString
 floats: aNumberArray [
-	"a glTF file made of aJsonString with aNumberArray in its one buffer"
+	"a glTF file made of aJsonString with aNumberArray in its one buffer; each call replaces the one before"
 	|
 		folder
-		bytes
 		file
 	|
 
-	folder := FileLocator temp asFileReference / ( 'rudesheim-scene-gltf-test-' , UUID new asString36 ).
+	folder := FileLocator temp asFileReference / 'rudesheim-scene-gltf-document-test'.
+	folder ensureDeleteAll.
 	folder ensureCreateDirectory.
-
-	bytes :=
-		ByteArray
-			new:	aNumberArray size * 4.
-
-	aNumberArray
-		doWithIndex:
-		[ :each :index |
-			bytes
-				float32AtOffset:	( index - 1 ) * 4
-				put:	each.
-		].
 
 	folder / 'data.bin'
 		binaryWriteStreamDo:
 		[ :stream |
 			stream
-				nextPutAll:	bytes.
+				nextPutAll:
+				(
+					Rudesheim Scene Bytes
+						bytesOfFloats:	aNumberArray
+				).
 		].
 
 	file := folder / 'test.gltf'.
@@ -299,12 +265,14 @@ GltfSceneRudesheimTest >> testCubicSplineFollowsItsTangents [
 GltfSceneRudesheimTest >> testOcclusionAndSurfacePicturesAreJoined [
 	|
 		textureClass
+		ormClass
 		occlusion
 		surface
 		joined
 	|
 
 	textureClass := Rudesheim Scene Texture.
+	ormClass := Rudesheim Scene Gltf OrmTexture.
 
 	occlusion :=
 		textureClass
@@ -322,7 +290,7 @@ GltfSceneRudesheimTest >> testOcclusionAndSurfacePicturesAreJoined [
 
 	joined :=
 	(
-		Rudesheim Scene Gltf OrmTexture
+		ormClass
 			occlusions:
 			{
 				occlusion
@@ -339,7 +307,7 @@ GltfSceneRudesheimTest >> testOcclusionAndSurfacePicturesAreJoined [
 
 	joined :=
 	(
-		Rudesheim Scene Gltf OrmTexture
+		ormClass
 			occlusions:	#(  )
 			metallicRoughnesses:
 			{
@@ -357,6 +325,7 @@ GltfSceneRudesheimTest >> testBonesOfTwoSkinsFollowEachOther [
 	|
 		reader
 		skin
+		bones
 	|
 
 	reader := Rudesheim Scene Gltf Reader new.
@@ -371,10 +340,12 @@ GltfSceneRudesheimTest >> testBonesOfTwoSkinsFollowEachOther [
 				floats:	#(  )
 		).
 
+	bones := reader bones.
+
 	self
 		assert:
 		(
-			reader bones
+			bones
 				collect:	#name
 		) asArray
 		equals:	#( 'hip' 'knee' 'tail' ).
@@ -382,7 +353,7 @@ GltfSceneRudesheimTest >> testBonesOfTwoSkinsFollowEachOther [
 	self
 		assert:
 		(
-			reader bones
+			bones
 				collect:	#parent
 		) asArray
 		equals:	#( -1 0 -1 ).

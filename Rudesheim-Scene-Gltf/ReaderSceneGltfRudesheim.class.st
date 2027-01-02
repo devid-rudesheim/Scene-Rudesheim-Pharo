@@ -361,10 +361,7 @@ ReaderSceneGltfRudesheim >> parentOfNode: anInteger [
 ReaderSceneGltfRudesheim >> joints [
 	"the nodes of all skins, in the order of the bones"
 	^ self skins
-		flatCollect:
-		[ :each |
-			each joints.
-		]
+		flatCollect:	#joints
 		as:	Array.
 ]
 

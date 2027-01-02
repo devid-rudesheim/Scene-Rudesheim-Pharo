@@ -104,24 +104,23 @@ jointOffset: anOffsetInteger [
 SkinSceneGltfRudesheim >> numberedJoints: aByteArray [
 	"the indices of a mesh count within its skin: the bones count through all skins"
 	|
-		numbered
+		bytesClass
+		offset
 	|
 
-	numbered := aByteArray copy.
+	bytesClass := Rudesheim Scene Bytes.
+	offset := self jointOffset.
 
-	0
-		to:	numbered size - 2
-		by:	2
-		do:
-		[ :offset |
-			numbered
-				uint16AtOffset:	offset
-				put:
-				(
-					numbered
-						uint16AtOffset:	offset
-				) + self jointOffset.
-		].
-
-	^ numbered.
+	^ bytesClass
+		bytesOfShorts:
+		(
+			(
+				bytesClass
+					unsignedShortsOf:	aByteArray
+			)
+				collect:
+				[ :each |
+					each + offset.
+				]
+		).
 ]

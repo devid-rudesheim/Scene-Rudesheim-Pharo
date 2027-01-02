@@ -136,10 +136,15 @@ ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
 		previous
 		start
 		duration
+		keyTimes
+		keyValues
 	|
 
+	keyTimes := self times.
+	keyValues := self values.
+
 	next :=
-		self times
+		keyTimes
 			findFirst:
 			[ :each |
 				aSecondsNumber < each.
@@ -149,37 +154,37 @@ ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
 		ifTrue:
 		[
 			^ self interpolation
-				valueOfKey:	self values last.
+				valueOfKey:	keyValues last.
 		].
 
 	1 = next
 		ifTrue:
 		[
 			^ self interpolation
-				valueOfKey:	self values first.
+				valueOfKey:	keyValues first.
 		].
 
 	previous := next - 1.
 
 	start :=
-		self times
+		keyTimes
 			at:	previous.
 
 	duration :=
 	(
-		self times
+		keyTimes
 			at:	next
 	) - start.
 
 	^ self interpolation
 		from:
 		(
-			self values
+			keyValues
 				at:	previous
 		)
 		to:
 		(
-			self values
+			keyValues
 				at:	next
 		)
 		by:	( aSecondsNumber - start ) / duration
