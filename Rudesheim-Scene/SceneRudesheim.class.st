@@ -74,6 +74,16 @@ SceneRudesheim class >> Motion [
 ]
 
 { #category : 'namespace' }
+SceneRudesheim class >> Path [
+	^ PathSceneRudesheim.
+]
+
+{ #category : 'namespace' }
+SceneRudesheim class >> Placement [
+	^ PlacementSceneRudesheim.
+]
+
+{ #category : 'namespace' }
 SceneRudesheim class >> Pose [
 	^ PoseSceneRudesheim.
 ]
@@ -91,6 +101,11 @@ SceneRudesheim class >> Skeleton [
 { #category : 'namespace' }
 SceneRudesheim class >> SphericalDeform [
 	^ SphericalDeformSceneRudesheim.
+]
+
+{ #category : 'namespace' }
+SceneRudesheim class >> Stage [
+	^ StageSceneRudesheim.
 ]
 
 { #category : 'namespace' }

@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'graphicsModelsByName',
 		'texturesByHash',
-		'motionsByName'
+		'motionsByName',
+		'stagesByName'
 	],
 	#category : 'Rudesheim-Scene-Store',
 	#package : 'Rudesheim-Scene',
@@ -68,16 +69,6 @@ CatalogSceneRudesheim >> shareTextures: anArray [
 
 { #category : 'adding' }
 CatalogSceneRudesheim >> add: aGraphicsModelSceneRudesheim [
-	(
-		self graphicsModelsByName
-			includesKey:	aGraphicsModelSceneRudesheim name
-	)
-		ifTrue:
-		[
-			self
-				error:	'two graphics models are named ' , aGraphicsModelSceneRudesheim name.
-		].
-
 	aGraphicsModelSceneRudesheim materials
 		do:
 		[ :each |
@@ -104,8 +95,8 @@ CatalogSceneRudesheim >> add: aGraphicsModelSceneRudesheim [
 		].
 
 	self graphicsModelsByName
-		at:	aGraphicsModelSceneRudesheim name
-		put:	aGraphicsModelSceneRudesheim.
+		addRudesheim:	aGraphicsModelSceneRudesheim
+		kind:	'graphics models'.
 ]
 
 { #category : 'accessing' }
@@ -158,19 +149,9 @@ CatalogSceneRudesheim >> motionsByName: aDictionary [
 
 { #category : 'adding' }
 CatalogSceneRudesheim >> addMotion: aMotionSceneRudesheim [
-	(
-		self motionsByName
-			includesKey:	aMotionSceneRudesheim name
-	)
-		ifTrue:
-		[
-			self
-				error:	'two motions are named ' , aMotionSceneRudesheim name.
-		].
-
 	self motionsByName
-		at:	aMotionSceneRudesheim name
-		put:	aMotionSceneRudesheim.
+		addRudesheim:	aMotionSceneRudesheim
+		kind:	'motions'.
 ]
 
 { #category : 'accessing' }
@@ -181,5 +162,37 @@ CatalogSceneRudesheim >> motionNames [
 { #category : 'accessing' }
 CatalogSceneRudesheim >> motionNamed: aString [
 	^ self motionsByName
+		at:	aString.
+]
+
+{ #category : 'defaults' }
+CatalogSceneRudesheim >> defaultStagesByName [
+	^ OrderedDictionary new.
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> stagesByName [
+	^ stagesByName
+		ifNil:
+		[
+			stagesByName := self defaultStagesByName.
+		].
+]
+
+{ #category : 'adding' }
+CatalogSceneRudesheim >> addStage: aStageSceneRudesheim [
+	self stagesByName
+		addRudesheim:	aStageSceneRudesheim
+		kind:	'stages'.
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> stageNames [
+	^ self stagesByName keys asArray.
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> stageNamed: aString [
+	^ self stagesByName
 		at:	aString.
 ]

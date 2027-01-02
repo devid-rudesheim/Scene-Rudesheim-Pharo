@@ -126,3 +126,70 @@ GltfSceneRudesheimTest >> testReadsAPlacedTriangle [
 				assert:	( found - wanted ) abs < 1.0e-6.
 		].
 ]
+
+{ #category : 'private' }
+GltfSceneRudesheimTest >> motionErrorWithInterpolation: aString [
+	"reads an animation that moves a node outside any skeleton and answers what the reader says"
+	|
+		folder
+		bytes
+		file
+	|
+
+	folder := FileLocator temp asFileReference / ( 'rudesheim-scene-gltf-test-' , UUID new asString36 ).
+	folder ensureCreateDirectory.
+
+	"two times and two translations"
+	bytes := ByteArray new: 32.
+	#( 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 )
+		doWithIndex: [ :each :index | bytes float32AtOffset: ( index - 1 ) * 4 put: each. ].
+	folder / 'move.bin' binaryWriteStreamDo: [ :stream | stream nextPutAll: bytes. ].
+
+	file := folder / 'move.gltf'.
+
+	file
+		writeStreamDo:
+		[ :stream |
+			stream
+				nextPutAll: '{"asset":{"version":"2.0"},"nodes":[{}],
+"buffers":[{"uri":"move.bin","byteLength":32}],
+"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":8},{"buffer":0,"byteOffset":8,"byteLength":24}],
+"accessors":[{"bufferView":0,"componentType":5126,"count":2,"type":"SCALAR"},{"bufferView":1,"componentType":5126,"count":2,"type":"VEC3"}],
+"animations":[{"channels":[{"sampler":0,"target":{"node":0,"path":"translation"}}],
+"samplers":[{"input":0,"output":1,"interpolation":"' , aString , '"}]}]}'.
+		].
+
+	^ [
+		[
+			( Rudesheim Scene Reader for: file )
+				readMotion: file
+				entry: Rudesheim Scene ManifestMotionEntry new.
+			'no error'.
+		]
+			on: Error
+			do: [ :error | error messageText. ].
+	]
+		ensure: [ folder ensureDeleteAll. ].
+]
+
+{ #category : 'tests' }
+GltfSceneRudesheimTest >> testCubicSplineMotionIsRejected [
+	self
+		assert:
+		(
+			self
+				motionErrorWithInterpolation:	'CUBICSPLINE'
+		)
+		equals:	'unsupported interpolation: CUBICSPLINE'.
+]
+
+{ #category : 'tests' }
+GltfSceneRudesheimTest >> testMotionOutsideTheSkeletonIsRejected [
+	self
+		assert:
+		(
+			self
+				motionErrorWithInterpolation:	'LINEAR'
+		)
+		equals:	'an animation moves a node outside the skeleton: 0'.
+]
