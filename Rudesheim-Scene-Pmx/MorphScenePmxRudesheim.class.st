@@ -22,8 +22,8 @@ MorphScenePmxRudesheim class >> readFrom: aDocumentScenePmxRudesheim [
 ]
 
 { #category : 'instance creation' }
-MorphScenePmxRudesheim class >> named: aNameString [
-offsets: anOffsetCollection
+MorphScenePmxRudesheim class >> named: aNameString
+offsets: anOffsetCollection [
 	^ self new
 		setName:	aNameString
 		offsets:	anOffsetCollection;
@@ -98,8 +98,8 @@ MorphScenePmxRudesheim >> offsets [
 ]
 
 { #category : 'initialization' }
-MorphScenePmxRudesheim >> setName: aNameString [
-offsets: anOffsetCollection
+MorphScenePmxRudesheim >> setName: aNameString
+offsets: anOffsetCollection [
 	name := aNameString.
 	offsets := anOffsetCollection.
 ]

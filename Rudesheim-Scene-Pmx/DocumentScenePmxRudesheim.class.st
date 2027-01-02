@@ -28,8 +28,8 @@ Class {
 }
 
 { #category : 'instance creation' }
-DocumentScenePmxRudesheim class >> onFile: aFileReference [
-appliedMorphNames: aNameArray
+DocumentScenePmxRudesheim class >> onFile: aFileReference
+appliedMorphNames: aNameArray [
 	^ self
 		onBytes:
 		(
@@ -44,9 +44,9 @@ appliedMorphNames: aNameArray
 ]
 
 { #category : 'instance creation' }
-DocumentScenePmxRudesheim class >> onBytes: aByteArray [
+DocumentScenePmxRudesheim class >> onBytes: aByteArray
 folder: aFileReference
-appliedMorphNames: aNameArray
+appliedMorphNames: aNameArray [
 	^ self new
 		setBytes:	aByteArray
 		folder:	aFileReference
@@ -55,9 +55,9 @@ appliedMorphNames: aNameArray
 ]
 
 { #category : 'initialization' }
-DocumentScenePmxRudesheim >> setBytes: aByteArray [
+DocumentScenePmxRudesheim >> setBytes: aByteArray
 folder: aFileReference
-appliedMorphNames: aNameArray
+appliedMorphNames: aNameArray [
 	bytes := aByteArray.
 	folder := aFileReference.
 	appliedMorphNames := aNameArray.

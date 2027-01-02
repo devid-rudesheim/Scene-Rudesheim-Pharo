@@ -12,9 +12,9 @@ Class {
 }
 
 { #category : 'reading' }
-QuadDeformScenePmxRudesheim class >> readFrom: aDocumentScenePmxRudesheim [
+QuadDeformScenePmxRudesheim class >> readFrom: aDocumentScenePmxRudesheim
 into: aVerticesScenePmxRudesheim
-at: anIndexInteger
+at: anIndexInteger [
 	aVerticesScenePmxRudesheim
 		bones:
 		(

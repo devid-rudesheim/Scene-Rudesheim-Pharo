@@ -10,9 +10,9 @@ Class {
 }
 
 { #category : 'reading' }
-SphericalDeformScenePmxRudesheim class >> readFrom: aDocumentScenePmxRudesheim [
+SphericalDeformScenePmxRudesheim class >> readFrom: aDocumentScenePmxRudesheim
 into: aVerticesScenePmxRudesheim
-at: anIndexInteger
+at: anIndexInteger [
 	super
 		readFrom:	aDocumentScenePmxRudesheim
 		into:	aVerticesScenePmxRudesheim

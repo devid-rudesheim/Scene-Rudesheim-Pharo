@@ -12,8 +12,8 @@ Class {
 }
 
 { #category : 'reading' }
-CoordinateElementScenePmxRudesheim class >> readInto: aMorphScenePmxRudesheim [
-from: aDocumentScenePmxRudesheim
+CoordinateElementScenePmxRudesheim class >> readInto: aMorphScenePmxRudesheim
+from: aDocumentScenePmxRudesheim [
 	aDocumentScenePmxRudesheim nextVertexIndex.
 
 	aDocumentScenePmxRudesheim

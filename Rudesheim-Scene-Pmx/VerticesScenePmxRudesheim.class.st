@@ -188,10 +188,10 @@ VerticesScenePmxRudesheim >> deformTypes [
 ]
 
 { #category : 'reading' }
-VerticesScenePmxRudesheim >> copy: aSizeInteger [
+VerticesScenePmxRudesheim >> copy: aSizeInteger
 from: aDocumentScenePmxRudesheim
 into: aTargetByteArray
-at: anIndexInteger
+at: anIndexInteger [
 	"the next record of a column, as it is in the file"
 	aTargetByteArray
 		replaceFrom:	anIndexInteger * aSizeInteger + 1
@@ -248,9 +248,9 @@ at: anIndexInteger [
 ]
 
 { #category : 'building' }
-VerticesScenePmxRudesheim >> bones: aBoneArray [
+VerticesScenePmxRudesheim >> bones: aBoneArray
 weights: aWeightArray
-at: anIndexInteger
+at: anIndexInteger [
 	"up to four of each; the rest stay zero, as does a bone numbered -1"
 	aBoneArray
 		doWithIndex:
@@ -274,8 +274,8 @@ at: anIndexInteger
 ]
 
 { #category : 'building' }
-VerticesScenePmxRudesheim >> addSphericalVertex: anIndexInteger [
-parameters: aParameterArray
+VerticesScenePmxRudesheim >> addSphericalVertex: anIndexInteger
+parameters: aParameterArray [
 	self sphericalIndices
 		add:	anIndexInteger.
 

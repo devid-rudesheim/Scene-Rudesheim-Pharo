@@ -88,8 +88,8 @@ ReaderScenePmxRudesheim >> physics [
 ]
 
 { #category : 'reading' }
-ReaderScenePmxRudesheim >> read: aSourceFileReference [
-entry: aSourceManifestEntrySceneRudesheim
+ReaderScenePmxRudesheim >> read: aSourceFileReference
+entry: aSourceManifestEntrySceneRudesheim [
 	appliedMorphNames := aSourceManifestEntrySceneRudesheim appliedMorphNames.
 
 	^ super

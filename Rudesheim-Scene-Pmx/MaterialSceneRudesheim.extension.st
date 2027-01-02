@@ -1,8 +1,8 @@
 Extension { #name : 'MaterialSceneRudesheim' }
 
 { #category : '*Rudesheim-Scene-Pmx' }
-MaterialSceneRudesheim class >> fromPmxDocument: aDocumentScenePmxRudesheim [
-indexStart: aStartInteger
+MaterialSceneRudesheim class >> fromPmxDocument: aDocumentScenePmxRudesheim
+indexStart: aStartInteger [
 	^ self new
 		setFromPmxDocument:	aDocumentScenePmxRudesheim
 		indexStart:	aStartInteger;
@@ -113,8 +113,8 @@ values: aValueArray [
 ]
 
 { #category : '*Rudesheim-Scene-Pmx' }
-MaterialSceneRudesheim >> pmxTexturesAt: anIndexInteger [
-in: aTextureArray
+MaterialSceneRudesheim >> pmxTexturesAt: anIndexInteger
+in: aTextureArray [
 	"none for -1"
 	-1 < anIndexInteger
 		ifTrue:

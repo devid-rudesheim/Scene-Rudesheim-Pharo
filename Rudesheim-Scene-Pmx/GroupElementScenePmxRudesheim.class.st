@@ -12,8 +12,8 @@ Class {
 }
 
 { #category : 'reading' }
-GroupElementScenePmxRudesheim class >> readInto: aMorphScenePmxRudesheim [
-from: aDocumentScenePmxRudesheim
+GroupElementScenePmxRudesheim class >> readInto: aMorphScenePmxRudesheim
+from: aDocumentScenePmxRudesheim [
 	aMorphScenePmxRudesheim groupEntries
 		add:
 		{

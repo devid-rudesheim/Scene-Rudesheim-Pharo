@@ -30,8 +30,8 @@ TextureSceneRudesheim class >> fromPmxImage: aByteArray [
 ]
 
 { #category : '*Rudesheim-Scene-Pmx' }
-TextureSceneRudesheim class >> pmxExtent: anExtentPoint [
-pixels: aByteArray
+TextureSceneRudesheim class >> pmxExtent: anExtentPoint
+pixels: aByteArray [
 	^ self new
 		setPmxExtent:	anExtentPoint
 		pixels:	aByteArray;
