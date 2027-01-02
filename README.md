@@ -49,6 +49,10 @@ catalog graphicsModelNames. "#('CesiumMan')"
 catalog motionNames. "#('CesiumMan walk')"
 ```
 
+### glTF files
+
+Triangle meshes with up to four joints per vertex, morph targets, any number of skins and the metallic roughness materials (base colour, metallic, roughness, normal, occlusion, emission, alpha mode) are read. Animations may step, be linear or follow a cubic spline. Files that require an extension are rejected.
+
 ### FBX models
 
 A binary FBX file (version before 7500) is read as a still model: the manifest entry is the same as for glTF.

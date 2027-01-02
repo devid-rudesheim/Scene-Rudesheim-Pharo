@@ -1,5 +1,5 @@
 "
-glTF 2.0. Cameras, lights and the metallic roughness values are not read.
+glTF 2.0. Cameras and lights are not read.
 "
 Class {
 	#name : 'ReaderSceneGltfRudesheim',
@@ -7,7 +7,7 @@ Class {
 	#instVars : [
 		'document',
 		'globals',
-		'bindPlacement'
+		'skins'
 	],
 	#category : 'Rudesheim-Scene-Gltf-Reading',
 	#package : 'Rudesheim-Scene-Gltf',
@@ -49,16 +49,16 @@ ReaderSceneGltfRudesheim >> globals [
 ]
 
 { #category : 'defaults' }
-ReaderSceneGltfRudesheim >> defaultBindPlacement [
-	^ self collectBindPlacement.
+ReaderSceneGltfRudesheim >> defaultSkins [
+	^ self collectSkins.
 ]
 
 { #category : 'accessing' }
-ReaderSceneGltfRudesheim >> bindPlacement [
-	^ bindPlacement
+ReaderSceneGltfRudesheim >> skins [
+	^ skins
 		ifNil:
 		[
-			bindPlacement := self defaultBindPlacement.
+			skins := self defaultSkins.
 		].
 ]
 
@@ -232,17 +232,9 @@ ReaderSceneGltfRudesheim >> collectGlobals [
 		globalsOfNodes:	self nodes.
 ]
 
-{ #category : 'accessing' }
-ReaderSceneGltfRudesheim >> skin [
-	^
-	(
-		self document
-			list:	'skins'
-	) first.
-]
 
-{ #category : 'accessing' }
-ReaderSceneGltfRudesheim >> inverseBinds [
+{ #category : 'converting' }
+ReaderSceneGltfRudesheim >> inverseBindsOf: aSkinDictionary [
 	|
 		values
 		affineClass
@@ -251,14 +243,14 @@ ReaderSceneGltfRudesheim >> inverseBinds [
 	affineClass := Rudesheim Scene Affine.
 
 	(
-		self skin
+		aSkinDictionary
 			includesKey:	'inverseBindMatrices'
 	)
 		ifFalse:
 		[
 			^
 			(
-				self skin
+				aSkinDictionary
 					at:	'joints'
 			)
 				collect:
@@ -271,7 +263,7 @@ ReaderSceneGltfRudesheim >> inverseBinds [
 		self document
 			valuesOfAccessor:
 			(
-				self skin
+				aSkinDictionary
 					at:	'inverseBindMatrices'
 			).
 
@@ -293,17 +285,53 @@ ReaderSceneGltfRudesheim >> inverseBinds [
 ]
 
 { #category : 'converting' }
-ReaderSceneGltfRudesheim >> collectBindPlacement [
+ReaderSceneGltfRudesheim >> collectSkins [
+	|
+		offset
+		skinClass
+	|
+
+	offset := 0.
+	skinClass := Rudesheim Scene Gltf Skin.
+
 	^
 	(
-		self globals
-			at:
-			(
-				self skin
-					at:	'joints'
-			) first
-	)
-		composedWith:	self inverseBinds first.
+		self document
+			list:	'skins'
+	) asArray
+		collect:
+		[ :each |
+			|
+				joints
+				inverses
+				skin
+			|
+
+			joints :=
+				each
+					at:	'joints'.
+
+			inverses :=
+				self
+					inverseBindsOf:	each.
+
+			skin :=
+				skinClass
+					joints:	joints
+					inverseBinds:	inverses
+					bindPlacement:
+					(
+						(
+							self globals
+								at:	joints first
+						)
+							composedWith:	inverses first
+					)
+					jointOffset:	offset.
+
+			offset := offset + joints size.
+			skin.
+		].
 ]
 
 { #category : 'accessing' }
@@ -330,6 +358,17 @@ ReaderSceneGltfRudesheim >> parentOfNode: anInteger [
 ]
 
 { #category : 'accessing' }
+ReaderSceneGltfRudesheim >> joints [
+	"the nodes of all skins, in the order of the bones"
+	^ self skins
+		flatCollect:
+		[ :each |
+			each joints.
+		]
+		as:	Array.
+]
+
+{ #category : 'accessing' }
 ReaderSceneGltfRudesheim >> jointParentOf: anInteger [
 	|
 		parents
@@ -347,11 +386,8 @@ ReaderSceneGltfRudesheim >> jointParentOf: anInteger [
 		].
 
 	slot :=
-	(
-		self skin
-			at:	'joints'
-	)
-		indexOf:	parents first.
+		self joints
+			indexOf:	parents first.
 
 	0 < slot
 		ifTrue:
@@ -366,69 +402,47 @@ ReaderSceneGltfRudesheim >> jointParentOf: anInteger [
 { #category : 'converting' }
 ReaderSceneGltfRudesheim >> bones [
 	|
-		inverses
 		sourceBoneClass
 	|
 
 	sourceBoneClass := Rudesheim Scene SourceBone.
 
-	(
-		self document
-			list:	'skins'
-	) isEmpty
-		ifTrue:
-		[
-			^ #(  ).
-		].
-
-	1 <
-	(
-		self document
-			list:	'skins'
-	) size
-		ifTrue:
-		[
-			self
-				error:	'more than one skin is not supported'.
-		].
-
-	inverses := self inverseBinds.
-
-	^
-	(
-		self skin
-			at:	'joints'
-	)
-		collectWithIndex:
-		[ :node :index |
-			sourceBoneClass
-				name:
-				(
-					(
-						self nodes
-							at:	node + 1
-					)
-						at:	'name'
-						ifAbsent:
-						[
-							'joint' , ( index - 1 ) printString.
-						]
-				)
-				parent:
-				(
-					self
-						jointParentOf:	node
-				)
-				rest:
-				(
-					self bindPlacement
-						composedWith:
+	^ self skins
+		flatCollect:
+		[ :skin |
+			skin joints asArray
+				collectWithIndex:
+				[ :node :index |
+					sourceBoneClass
+						name:
 						(
-							inverses
-								at:	index
-						) inverse
-				).
-		].
+							(
+								self nodes
+									at:	node + 1
+							)
+								at:	'name'
+								ifAbsent:
+								[
+									'joint' , ( skin jointOffset + index - 1 ) printString.
+								]
+						)
+						parent:
+						(
+							self
+								jointParentOf:	node
+						)
+						rest:
+						(
+							skin bindPlacement
+								composedWith:
+								(
+									skin inverseBinds
+										at:	index
+								) inverse
+						).
+				].
+		]
+		as:	Array.
 ]
 
 { #category : 'reading' }
@@ -551,6 +565,9 @@ node: aNodeInteger [
 		attributes
 		indices
 		sceneNamespace
+		nodeDefinition
+		skinned
+		skin
 	|
 
 	sceneNamespace := Rudesheim Scene.
@@ -581,17 +598,27 @@ node: aNodeInteger [
 
 	attributes := Rudesheim Scene Attribute geometric.
 
-	(
-		(
-			self nodes
-				at:	aNodeInteger + 1
-		)
-			includesKey:	'skin'
-	)
+	nodeDefinition :=
+		self nodes
+			at:	aNodeInteger + 1.
+
+	skinned :=
+		nodeDefinition
+			includesKey:	'skin'.
+
+	skinned
 		ifTrue:
 		[
+			skin :=
+				self skins
+					at:
+					(
+						nodeDefinition
+							at:	'skin'
+					) + 1.
+
 			part
-				placement:	self bindPlacement.
+				placement:	skin bindPlacement.
 
 			attributes := Rudesheim Scene Attribute all.
 		].
@@ -607,6 +634,17 @@ node: aNodeInteger [
 						at:	'attributes'
 				)
 				in:	self document.
+		].
+
+	skinned
+		ifTrue:
+		[
+			part
+				jointIndices:
+				(
+					skin
+						numberedJoints:	part jointIndices
+				).
 		].
 
 	indices :=
@@ -933,4 +971,70 @@ key: aKeyString [
 			aDictionary
 				at:	aKeyString
 		) + 1.
+]
+
+{ #category : 'reading' }
+ReaderSceneGltfRudesheim >> texturesOf: aDictionary
+key: aKeyString [
+	"empty or one element"
+	(
+		aDictionary
+			includesKey:	aKeyString
+	)
+		ifFalse:
+		[
+			^ #(  ).
+		].
+
+	^
+	{
+		self
+			texture:
+			(
+				(
+					aDictionary
+						at:	aKeyString
+				)
+					at:	'index'
+			)
+	}.
+]
+
+{ #category : 'reading' }
+ReaderSceneGltfRudesheim >> ormTexturesOf: aDefinitionDictionary
+physical: aPhysicalDictionary [
+	"one picture holding both is taken as it is"
+	|
+		occlusions
+		surfaces
+	|
+
+	occlusions :=
+		self
+			texturesOf:	aDefinitionDictionary
+			key:	'occlusionTexture'.
+
+	surfaces :=
+		self
+			texturesOf:	aPhysicalDictionary
+			key:	'metallicRoughnessTexture'.
+
+	occlusions , surfaces
+		ifEmpty:
+		[
+			^ #(  ).
+		].
+
+	occlusions = surfaces
+		ifTrue:
+		[
+			^ surfaces.
+		].
+
+	^
+	{
+		Rudesheim Scene Gltf OrmTexture
+			occlusions:	occlusions
+			metallicRoughnesses:	surfaces
+	}.
 ]

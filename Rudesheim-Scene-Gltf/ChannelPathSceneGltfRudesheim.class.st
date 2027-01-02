@@ -68,3 +68,8 @@ to: aTargetValueArray
 by: aFractionNumber [
 	^ ( ( aTargetValueArray - aValueArray ) ) * aFractionNumber + aValueArray.
 ]
+
+{ #category : 'sampling' }
+ChannelPathSceneGltfRudesheim class >> valueFromSpline: aValueArray [
+	^ aValueArray.
+]

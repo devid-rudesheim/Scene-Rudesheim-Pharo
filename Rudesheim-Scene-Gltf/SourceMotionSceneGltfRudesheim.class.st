@@ -196,11 +196,7 @@ SourceMotionSceneGltfRudesheim >> boneTransformsAt: aSecondsNumber [
 					nodesAt:	aSecondsNumber
 			).
 
-	^
-	(
-		self reader skin
-			at:	'joints'
-	) asArray
+	^ self reader joints
 		collect:
 		[ :each |
 			globals

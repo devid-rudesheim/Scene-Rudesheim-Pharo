@@ -17,6 +17,7 @@ definition: aDefinitionDictionary
 indexCount: aSizeInteger [
 	|
 		physical
+		alphaMode
 	|
 
 	physical :=
@@ -53,23 +54,80 @@ indexCount: aSizeInteger [
 				false.
 			].
 
-	(
+	baseTextures :=
+		aReaderSceneGltfRudesheim
+			texturesOf:	physical
+			key:	'baseColorTexture'.
+
+	normalTextures :=
+		aReaderSceneGltfRudesheim
+			texturesOf:	aDefinitionDictionary
+			key:	'normalTexture'.
+
+	emissiveTextures :=
+		aReaderSceneGltfRudesheim
+			texturesOf:	aDefinitionDictionary
+			key:	'emissiveTexture'.
+
+	ormTextures :=
+		aReaderSceneGltfRudesheim
+			ormTexturesOf:	aDefinitionDictionary
+			physical:	physical.
+
+	metallic :=
 		physical
-			includesKey:	'baseColorTexture'
+			at:	'metallicFactor'
+			ifAbsent:
+			[
+				1.
+			].
+
+	roughness :=
+		physical
+			at:	'roughnessFactor'
+			ifAbsent:
+			[
+				1.
+			].
+
+	emissive :=
+		aDefinitionDictionary
+			at:	'emissiveFactor'
+			ifAbsent:
+			[
+				#( 0 0 0 ).
+			].
+
+	emissiveStrength :=
+	(
+		(
+			aDefinitionDictionary
+				at:	'extensions'
+				ifAbsent:
+				[
+					Dictionary new.
+				]
+		)
+			at:	'KHR_materials_emissive_strength'
+			ifAbsent:
+			[
+				Dictionary new.
+			]
 	)
-		ifTrue:
+		at:	'emissiveStrength'
+		ifAbsent:
 		[
-			baseTextures :=
-			{
-				aReaderSceneGltfRudesheim
-					texture:
-					(
-						(
-							physical
-								at:	'baseColorTexture'
-						)
-							at:	'index'
-					)
-			}.
+			1.
 		].
+
+	alphaMode :=
+		aDefinitionDictionary
+			at:	'alphaMode'
+			ifAbsent:
+			[
+				'OPAQUE'.
+			].
+
+	isMasked := 'MASK' = alphaMode.
+	isBlended := 'BLEND' = alphaMode.
 ]
