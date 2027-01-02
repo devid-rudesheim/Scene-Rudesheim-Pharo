@@ -5,7 +5,8 @@ Class {
 	#name : 'DocumentSceneFbxRudesheim',
 	#superclass : 'ByteStreamSceneRudesheim',
 	#instVars : [
-		'root'
+		'root',
+		'source'
 	],
 	#category : 'Rudesheim-Scene-Fbx-Document',
 	#package : 'Rudesheim-Scene-Fbx',
@@ -13,7 +14,8 @@ Class {
 }
 
 { #category : 'instance creation' }
-DocumentSceneFbxRudesheim class >> onFile: aFileReference [
+DocumentSceneFbxRudesheim class >> onFile: aFileReference
+source: aSourceReaderSceneFbxRudesheim [
 	^ self
 		onBytes:
 		(
@@ -22,19 +24,39 @@ DocumentSceneFbxRudesheim class >> onFile: aFileReference [
 				[ :stream |
 					stream upToEnd.
 				]
-		).
+		)
+		source:	aSourceReaderSceneFbxRudesheim.
 ]
 
 { #category : 'instance creation' }
-DocumentSceneFbxRudesheim class >> onBytes: aByteArray [
+DocumentSceneFbxRudesheim class >> onBytes: aByteArray
+source: aSourceReaderSceneFbxRudesheim [
 	^ self new
-		setBytes:	aByteArray;
+		setBytes:	aByteArray
+		source:	aSourceReaderSceneFbxRudesheim;
 		yourself.
 ]
 
 { #category : 'initialization' }
-DocumentSceneFbxRudesheim >> setBytes: aByteArray [
+DocumentSceneFbxRudesheim >> setBytes: aByteArray
+source: aSourceReaderSceneFbxRudesheim [
 	bytes := aByteArray.
+	source := aSourceReaderSceneFbxRudesheim.
+]
+
+{ #category : 'accessing' }
+DocumentSceneFbxRudesheim >> defaultSource [
+	^ self
+		error:	'source is not set'.
+]
+
+{ #category : 'accessing' }
+DocumentSceneFbxRudesheim >> source [
+	^ source
+		ifNil:
+		[
+			source := self defaultSource.
+		].
 ]
 
 { #category : 'defaults' }
@@ -183,14 +205,9 @@ DocumentSceneFbxRudesheim >> nextNodeInto: anOrderedCollection [
 		whileFalse:
 		[
 			properties :=
-			(
-				1
-					to:	count
-			) asArray
-				collect:
-				[ :each |
-					self nextProperty.
-				].
+				self
+					nextProperties:	count
+					named:	name.
 
 			children := OrderedCollection new.
 
@@ -211,6 +228,49 @@ DocumentSceneFbxRudesheim >> nextNodeInto: anOrderedCollection [
 						properties:	properties
 						children:	children
 				).
+		].
+]
+
+{ #category : 'reading' }
+DocumentSceneFbxRudesheim >> nextProperties: anInteger
+named: aNameString [
+	"the strings of a record that has values in the source are replaced by them"
+	|
+		properties
+		source
+		values
+	|
+
+	properties :=
+	(
+		1
+			to:	anInteger
+	) asArray
+		collect:
+		[ :each |
+			self nextProperty.
+		].
+
+	source := self source.
+
+	values :=
+		source values
+			at:	aNameString
+			ifAbsent:
+			[
+				^ properties.
+			].
+
+	^ properties
+		collect:
+		[ :each |
+			values
+				at:	each
+				ifAbsent:
+				[
+					source unsupported
+						text:	each.
+				].
 		].
 ]
 

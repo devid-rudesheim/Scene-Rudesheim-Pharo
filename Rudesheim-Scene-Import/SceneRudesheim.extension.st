@@ -94,3 +94,13 @@ SceneRudesheim class >> ByteStream [
 SceneRudesheim class >> Polygon [
 	^ PolygonSceneRudesheim.
 ]
+
+{ #category : '*Rudesheim-Scene-Import' }
+SceneRudesheim class >> Mapping [
+	^ MappingSceneRudesheim.
+]
+
+{ #category : '*Rudesheim-Scene-Import' }
+SceneRudesheim class >> Reference [
+	^ ReferenceSceneRudesheim.
+]

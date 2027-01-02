@@ -390,7 +390,10 @@ FbxSceneRudesheimTest >> geometry [
 				{
 					self
 						record:	'Materials'
-						values:	#( #(0) )
+						values:	#( #(0) ).
+					self
+						record:	'MappingInformationType'
+						values:	#( 'AllSame' )
 				}
 		}.
 ]
@@ -1000,4 +1003,56 @@ FbxSceneRudesheimTest >> testDatabaseKeepsPicturesEmissionAndCollisionBoxes [
 				) asArray
 				equals:	#( 0.0 0.0 0.0 1.0 ).
 		].
+]
+
+{ #category : 'tests' }
+FbxSceneRudesheimTest >> testUnknownLayerValueKeepsItsTextAndFailsWhenUsed [
+	|
+		smoothing
+		document
+		value
+	|
+
+	smoothing :=
+		self
+			record:	'MappingInformationType'
+			values:	#( 'ByEdge' ).
+
+	document :=
+		Rudesheim Scene Fbx Document
+			onBytes:
+			(
+				self
+					fileOf:
+					(
+						self
+							record:	'Objects'
+							values:	#(  )
+							children:
+							{
+								smoothing
+							}
+					)
+					connections:	#(  )
+			)
+			source:	Rudesheim Scene Fbx Reader new.
+
+	value :=
+	(
+		document
+			objectsNamed:	'MappingInformationType'
+	) first properties first.
+
+	self
+		assert:	value text
+		equals:	'ByEdge'.
+
+	self
+		should:
+		[
+			value Fbx
+				polygonNumbers:	#( 0 )
+				count:	1.
+		]
+		raise:	Error.
 ]
