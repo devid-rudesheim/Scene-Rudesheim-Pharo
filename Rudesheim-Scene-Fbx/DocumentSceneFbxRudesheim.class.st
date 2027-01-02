@@ -6,6 +6,7 @@ Class {
 	#superclass : 'ByteStreamSceneRudesheim',
 	#instVars : [
 		'root',
+		'propertyTypes',
 		'source'
 	],
 	#category : 'Rudesheim-Scene-Fbx-Document',
@@ -56,6 +57,20 @@ DocumentSceneFbxRudesheim >> source [
 		ifNil:
 		[
 			source := self defaultSource.
+		].
+]
+
+{ #category : 'defaults' }
+DocumentSceneFbxRudesheim >> defaultPropertyTypes [
+	^ Rudesheim Scene Fbx Property byCode.
+]
+
+{ #category : 'accessing' }
+DocumentSceneFbxRudesheim >> propertyTypes [
+	^ propertyTypes
+		ifNil:
+		[
+			propertyTypes := self defaultPropertyTypes.
 		].
 ]
 
@@ -277,216 +292,25 @@ named: aNameString [
 { #category : 'private' }
 DocumentSceneFbxRudesheim >> nextProperty [
 	|
+		code
 		type
 	|
 
-	type :=
+	code :=
 	(
 		self
 			nextUnsigned:	1
 	) asCharacter.
 
-	type = $C
-		ifTrue:
-		[
-			^
-			(
+	type :=
+		self propertyTypes
+			at:	code
+			ifAbsent:
+			[
 				self
-					nextUnsigned:	1
-			) ~= 0.
-		].
+					error:	'unknown FBX property type ' , code asString.
+			].
 
-	type = $Y
-		ifTrue:
-		[
-			^
-			(
-				self
-					next:	2
-			)
-				signedShortAt:	1.
-		].
-
-	type = $I
-		ifTrue:
-		[
-			^
-			(
-				self
-					next:	4
-			)
-				signedLongAt:	1.
-		].
-
-	type = $L
-		ifTrue:
-		[
-			^
-			(
-				self
-					next:	8
-			)
-				signedLongLongAt:	1.
-		].
-
-	type = $F
-		ifTrue:
-		[
-			^
-			(
-				self
-					next:	4
-			)
-				float32AtOffset:	0.
-		].
-
-	type = $D
-		ifTrue:
-		[
-			^
-			(
-				self
-					next:	8
-			)
-				doubleAt:	1.
-		].
-
-	type = $S
-		ifTrue:
-		[
-			^
-			(
-				self
-					next:
-					(
-						self
-							nextUnsigned:	4
-					)
-			) asString.
-		].
-
-	type = $R
-		ifTrue:
-		[
-			^ self
-				next:
-				(
-					self
-						nextUnsigned:	4
-				).
-		].
-
-	type = $d
-		ifTrue:
-		[
-			^ self
-				nextArrayOfSize:	8
-				read:
-				[ :data :offset |
-					data
-						doubleAt:	offset + 1.
-				].
-		].
-
-	type = $f
-		ifTrue:
-		[
-			^ self
-				nextArrayOfSize:	4
-				read:
-				[ :data :offset |
-					data
-						float32AtOffset:	offset.
-				].
-		].
-
-	type = $i
-		ifTrue:
-		[
-			^ self
-				nextArrayOfSize:	4
-				read:
-				[ :data :offset |
-					data
-						signedLongAt:	offset + 1.
-				].
-		].
-
-	type = $l
-		ifTrue:
-		[
-			^ self
-				nextArrayOfSize:	8
-				read:
-				[ :data :offset |
-					data
-						signedLongLongAt:	offset + 1.
-				].
-		].
-
-	type = $b
-		ifTrue:
-		[
-			^ self
-				nextArrayOfSize:	1
-				read:
-				[ :data :offset |
-					data
-						at:	offset + 1.
-				].
-		].
-
-	^ self
-		error:	'unknown FBX property type ' , type asString.
+	^ type
+		valueFrom:	self.
 ]
-
-{ #category : 'private' }
-DocumentSceneFbxRudesheim >> nextArrayOfSize: aSizeInteger
-read: aBlockClosure [
-	|
-		count
-		isDeflated
-		data
-	|
-
-	count :=
-		self
-			nextUnsigned:	4.
-
-	isDeflated :=
-	(
-		self
-			nextUnsigned:	4
-	) = 1.
-
-	data :=
-		self
-			next:
-			(
-				self
-					nextUnsigned:	4
-			).
-
-	isDeflated
-		ifTrue:
-		[
-			data :=
-			(
-				ZLibReadStream
-					on:	data
-			) upToEnd asByteArray.
-		].
-
-	^
-	(
-		0
-			to:	count - 1
-	) asArray
-		collect:
-		[ :each |
-			aBlockClosure
-				value:	data
-				value:	each * aSizeInteger.
-		].
-]
-

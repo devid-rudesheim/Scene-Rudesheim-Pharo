@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'document',
 		'file',
-		'values'
+		'values',
+		'textureFiles'
 	],
 	#category : 'Rudesheim-Scene-Fbx-Reader',
 	#package : 'Rudesheim-Scene-Fbx',
@@ -46,6 +47,21 @@ ReaderSceneFbxRudesheim >> file [
 		ifNil:
 		[
 			file := self defaultFile.
+		].
+]
+
+{ #category : 'defaults' }
+ReaderSceneFbxRudesheim >> defaultTextureFiles [
+	^ Rudesheim Scene Fbx TextureFiles
+		on:	self file.
+]
+
+{ #category : 'accessing' }
+ReaderSceneFbxRudesheim >> textureFiles [
+	^ textureFiles
+		ifNil:
+		[
+			textureFiles := self defaultTextureFiles.
 		].
 ]
 
@@ -509,8 +525,8 @@ ReaderSceneFbxRudesheim >> ormTexturesOf: aNodeSceneFbxRudesheim [
 		select:
 		[ :each |
 			(
-				self
-					textureFilesNamed:	each
+				self textureFiles
+					allNamed:	each
 			) isEmpty not.
 		]
 		thenCollect:
@@ -543,8 +559,8 @@ ReaderSceneFbxRudesheim >> textureAt: aString [
 				bytes:
 				(
 					(
-						self
-							textureFileNamed:	aString
+						self textureFiles
+							fileNamed:	aString
 					)
 						binaryReadStreamDo:
 						[ :stream |
@@ -553,36 +569,6 @@ ReaderSceneFbxRudesheim >> textureAt: aString [
 				)
 				isClamped:	false
 				isMipmapped:	true.
-		].
-]
-
-{ #category : 'private' }
-ReaderSceneFbxRudesheim >> textureFilesNamed: aString [
-	"the files of that name beside the model or in a Textures folder"
-	^
-	{
-		( self file parent / aString ).
-		( self file parent / 'Textures' / aString ).
-		( self file parent parent / 'Textures' / aString )
-	}
-		select:
-		[ :each |
-			each isFile.
-		].
-]
-
-{ #category : 'private' }
-ReaderSceneFbxRudesheim >> textureFileNamed: aString [
-	^
-	(
-		self
-			textureFilesNamed:	aString
-	)
-		at:	1
-		ifAbsent:
-		[
-			self
-				error:	'no picture ' , aString , ' for ' , self file basename.
 		].
 ]
 

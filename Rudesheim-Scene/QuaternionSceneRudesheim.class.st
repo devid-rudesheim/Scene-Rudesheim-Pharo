@@ -396,6 +396,25 @@ angle: anAngleNumber [
 		w:	half cos.
 ]
 
+{ #category : 'instance creation' }
+QuaternionSceneRudesheim class >> axisNumber: anAxisInteger
+angle: anAngleNumber [
+	"the rotation about the x, y or z axis: 1, 2 or 3"
+	|
+		axis
+	|
+
+	axis := #( 0 0 0 ) copy.
+
+	axis
+		at:	anAxisInteger
+		put:	1.
+
+	^ self
+		axis:	axis
+		angle:	anAngleNumber.
+]
+
 { #category : 'transforming' }
 QuaternionSceneRudesheim >> scaledBy: aNumber [
 	"the same axis, aNumber times the angle of the shorter turn"

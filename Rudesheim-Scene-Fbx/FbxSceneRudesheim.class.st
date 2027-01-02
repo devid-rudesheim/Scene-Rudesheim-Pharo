@@ -27,8 +27,18 @@ FbxSceneRudesheim class >> Node [
 ]
 
 { #category : 'namespace' }
+FbxSceneRudesheim class >> Property [
+	^ PropertySceneFbxRudesheim.
+]
+
+{ #category : 'namespace' }
 FbxSceneRudesheim class >> Reader [
 	^ ReaderSceneFbxRudesheim.
+]
+
+{ #category : 'namespace' }
+FbxSceneRudesheim class >> TextureFiles [
+	^ TextureFilesSceneFbxRudesheim.
 ]
 
 { #category : 'namespace' }

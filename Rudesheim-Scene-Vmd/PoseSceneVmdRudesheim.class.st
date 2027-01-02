@@ -155,37 +155,6 @@ PoseSceneVmdRudesheim class >> on: anArray [
 		yourself.
 ]
 
-{ #category : 'private' }
-PoseSceneVmdRudesheim >> key: aFirstInteger
-precedes: aSecondInteger [
-	|
-		first
-		second
-	|
-
-	first :=
-		self bones
-			at:	aFirstInteger.
-
-	second :=
-		self bones
-			at:	aSecondInteger.
-
-	first isAfterPhysics = second isAfterPhysics
-		ifFalse:
-		[
-			^ second isAfterPhysics.
-		].
-
-	first level = second level
-		ifFalse:
-		[
-			^ first level < second level.
-		].
-
-	^ aFirstInteger <= aSecondInteger.
-]
-
 { #category : 'accessing' }
 PoseSceneVmdRudesheim >> offsetOf: anIndexInteger [
 	"from the parent in the rest pose"
@@ -647,9 +616,8 @@ planes: aPlaneDictionary [
 		angle:
 		(
 			(
-				self
-					angleBetween:	found
-					and:	wanted
+				found
+					angleRudesheim:	wanted
 			)
 				min:	aSolverInverseKinematicsSceneVmdRudesheim unitAngle
 		).
@@ -664,19 +632,6 @@ PoseSceneVmdRudesheim >> isSingleAxis: aLinkSceneVmdRudesheim [
 		].
 
 	^ 0 < aLinkSceneVmdRudesheim singleAxis.
-]
-
-{ #category : 'private' }
-PoseSceneVmdRudesheim >> angleBetween: aFirstArray
-and: aSecondArray [
-	^
-	(
-		(
-			( aFirstArray * aSecondArray ) sum
-				max:	-1
-		)
-			min:	1
-	) arcCos.
 ]
 
 { #category : 'solving' }
@@ -720,24 +675,6 @@ angle: anAngleNumber [
 		put:	turned * key conjugate.
 ]
 
-{ #category : 'private' }
-PoseSceneVmdRudesheim >> axisRotation: anAxisInteger
-angle: anAngleNumber [
-	|
-		axis
-	|
-
-	axis := #( 0 0 0 ) copy.
-
-	axis
-		at:	anAxisInteger
-		put:	1.
-
-	^ Rudesheim Scene Quaternion
-		axis:	axis
-		angle:	anAngleNumber.
-]
-
 { #category : 'solving' }
 PoseSceneVmdRudesheim >> limited: aQuaternionSceneRudesheim
 by: aLinkSceneVmdRudesheim [
@@ -746,7 +683,10 @@ by: aLinkSceneVmdRudesheim [
 		matrix
 		angles
 		held
+		quaternionClass
 	|
+
+	quaternionClass := Rudesheim Scene Quaternion.
 
 	matrix :=
 		aQuaternionSceneRudesheim
@@ -793,8 +733,8 @@ by: aLinkSceneVmdRudesheim [
 		#( 1 2 3 )
 			collect:
 			[ :each |
-				self
-					axisRotation:	each
+				quaternionClass
+					axisNumber:	each
 					angle:
 					(
 						(
@@ -836,48 +776,43 @@ planes: aPlaneDictionary [
 		backward
 		previous
 		next
-		lower
-		upper
 		middle
+		quaternionClass
 	|
 
+	quaternionClass := Rudesheim Scene Quaternion.
 	link := aLinkSceneVmdRudesheim.
 	index := link bone + 1.
 	axis := link singleAxis.
 
 	angle :=
 	(
-		self
-			angleBetween:	aFoundArray
-			and:	aWantedArray
+		aFoundArray
+			angleRudesheim:	aWantedArray
 	)
 		min:	aStepNumber.
 
 	forward :=
-		self
-			angleBetween:
-			(
-				(
-					self
-						axisRotation:	axis
-						angle:	angle
-				)
-					rotate:	aFoundArray
-			)
-			and:	aWantedArray.
+	(
+		(
+			quaternionClass
+				axisNumber:	axis
+				angle:	angle
+		)
+			rotate:	aFoundArray
+	)
+		angleRudesheim:	aWantedArray.
 
 	backward :=
-		self
-			angleBetween:
-			(
-				(
-					self
-						axisRotation:	axis
-						angle:	angle negated
-				)
-					rotate:	aFoundArray
-			)
-			and:	aWantedArray.
+	(
+		(
+			quaternionClass
+				axisNumber:	axis
+				angle:	angle negated
+		)
+			rotate:	aFoundArray
+	)
+		angleRudesheim:	aWantedArray.
 
 	backward < forward
 		ifTrue:
@@ -895,38 +830,37 @@ planes: aPlaneDictionary [
 
 	next := previous + angle.
 
-	lower :=
-		link lower
-			at:	axis.
-
-	upper :=
-		link upper
-			at:	axis.
-
 	anIterationInteger = 1
 		ifTrue:
 		[
 			next :=
-				self
+				link
 					side:	next
-					lower:	lower
-					upper:	upper.
+					onAxis:	axis.
 		].
 
 	next :=
 	(
 		next
-			max:	lower
+			max:
+			(
+				link lower
+					at:	axis
+			)
 	)
-		min:	upper.
+		min:
+		(
+			link upper
+				at:	axis
+		).
 
 	aPlaneDictionary
 		at:	index
 		put:	next.
 
 	middle :=
-		self
-			axisRotation:	axis
+		quaternionClass
+			axisNumber:	axis
 			angle:	next.
 
 	self ikRotations
@@ -937,47 +871,6 @@ planes: aPlaneDictionary [
 				self rotations
 					at:	index
 			) conjugate.
-]
-
-{ #category : 'private' }
-PoseSceneVmdRudesheim >> side: anAngleNumber
-lower: aLowerNumber
-upper: anUpperNumber [
-	"the angle or its opposite, whichever suits the range"
-	|
-		middle
-	|
-
-	(
-		anAngleNumber
-			between:	aLowerNumber
-			and:	anUpperNumber
-	)
-		ifTrue:
-		[
-			^ anAngleNumber.
-		].
-
-	(
-		anAngleNumber negated
-			between:	aLowerNumber
-			and:	anUpperNumber
-	)
-		ifTrue:
-		[
-			^ anAngleNumber negated.
-		].
-
-	middle :=
-	( ( aLowerNumber + anUpperNumber ) ) / 2.
-
-	( middle - anAngleNumber ) abs > ( middle + anAngleNumber ) abs
-		ifTrue:
-		[
-			^ anAngleNumber negated.
-		].
-
-	^ anAngleNumber.
 ]
 
 { #category : 'defaults' }
@@ -1009,9 +902,19 @@ PoseSceneVmdRudesheim >> collectOrder [
 		) asArray
 			asSortedCollection:
 			[ :first :second |
-				self
-					key:	first
-					precedes:	second.
+				(
+					self bones
+						at:	first
+				)
+					precedes:
+					(
+						self bones
+							at:	second
+					)
+					ifTied:
+					[
+						first <= second.
+					].
 			]
 	) asArray.
 ]
