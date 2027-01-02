@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'graphicsModelsByName',
 		'texturesByHash',
-		'motionsByName'
+		'motionsByName',
+		'stagesByName'
 	],
 	#category : 'Rudesheim-Scene-Store',
 	#package : 'Rudesheim-Scene',
@@ -181,5 +182,52 @@ CatalogSceneRudesheim >> motionNames [
 { #category : 'accessing' }
 CatalogSceneRudesheim >> motionNamed: aString [
 	^ self motionsByName
+		at:	aString.
+]
+
+{ #category : 'defaults' }
+CatalogSceneRudesheim >> defaultStagesByName [
+	^ OrderedDictionary new.
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> stagesByName [
+	^ stagesByName
+		ifNil:
+		[
+			stagesByName := self defaultStagesByName.
+		].
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> stagesByName: aDictionary [
+	stagesByName := aDictionary.
+]
+
+{ #category : 'adding' }
+CatalogSceneRudesheim >> addStage: aStageSceneRudesheim [
+	(
+		self stagesByName
+			includesKey:	aStageSceneRudesheim name
+	)
+		ifTrue:
+		[
+			self
+				error:	'two stages are named ' , aStageSceneRudesheim name.
+		].
+
+	self stagesByName
+		at:	aStageSceneRudesheim name
+		put:	aStageSceneRudesheim.
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> stageNames [
+	^ self stagesByName keys asArray.
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> stageNamed: aString [
+	^ self stagesByName
 		at:	aString.
 ]

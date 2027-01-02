@@ -137,3 +137,18 @@ weights := motion morphWeightsAt: seconds. "morph name -> weight, for the morphs
 `paletteAt:` moves the joints only; applying the morph weights to the vertices is left to the renderer.
 
 The database is generated from the source files and is rebuilt as a whole. Do not commit it.
+
+## Stage
+
+Where things start and how the ground lies, written by hand in STON and kept in a catalog beside the models.
+
+```smalltalk
+catalog := Rudesheim Scene Catalog new.
+catalog addStage: (Rudesheim Scene Stage read: aStageFile).
+(Rudesheim Scene Store onPath: aDirectory) write: catalog.
+
+(Rudesheim Scene Store onPath: aDirectory) readDo: [ :stored |
+	(stored stageNamed: 'beach') placementsOfKind: #start ].
+```
+
+A stage holds placements (`kind`, `position`, `yaw`, `properties`) and named paths (lists of points).
