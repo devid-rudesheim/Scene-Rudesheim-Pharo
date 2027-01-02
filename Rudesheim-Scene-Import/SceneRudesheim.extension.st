@@ -1,6 +1,11 @@
 Extension { #name : 'SceneRudesheim' }
 
 { #category : '*Rudesheim-Scene-Import' }
+SceneRudesheim class >> NoAttachment [
+	^ NoAttachmentSceneRudesheim.
+]
+
+{ #category : '*Rudesheim-Scene-Import' }
 SceneRudesheim class >> Builder [
 	^ BuilderSceneRudesheim.
 ]

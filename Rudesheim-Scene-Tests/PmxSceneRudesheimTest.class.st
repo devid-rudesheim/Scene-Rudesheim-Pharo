@@ -909,6 +909,73 @@ PmxSceneRudesheimTest >> testReadsTheRig [
 ]
 
 { #category : 'tests' }
+PmxSceneRudesheimTest >> testKeepsWhatTheApplicationAttaches [
+	|
+		sceneNamespace
+		folder
+		manifest
+		database
+	|
+
+	sceneNamespace := Rudesheim Scene.
+
+	folder :=
+	(
+		self
+			write:	self bytes
+	) parent.
+
+	manifest := folder / 'manifest.ston'.
+	database := folder / 'assets.soil'.
+
+	manifest
+		writeStreamDo:
+		[ :stream |
+			stream
+				nextPutAll:	'[ ManifestEntrySceneRudesheim { #name : ''shape'', #path : ''model.pmx'', #license : ''test'' } ]'.
+		].
+
+	(
+		sceneNamespace Builder
+			onManifest:	manifest
+			attachments:	self
+	)
+		buildInto:	database.
+
+	(
+		sceneNamespace Store
+			onPath:	database
+	)
+		readDo:
+		[ :catalog |
+			self
+				assert:	catalog attachmentNames
+				equals:	#( 'skin' ).
+
+			self
+				assert:
+				(
+					catalog
+						attachmentNamed:	'skin'
+				) indexCount
+				equals:
+				(
+					catalog
+						graphicsModelNamed:	'shape'
+				) materials first indexCount.
+		].
+]
+
+{ #category : 'private' }
+PmxSceneRudesheimTest >> attachmentsFor: aGraphicsModel [
+	"stands in for an application: anything with a name can be kept, here a copy of the first material"
+	^
+	{
+		aGraphicsModel materials first copy
+	}.
+]
+
+{ #category : 'tests' }
 PmxSceneRudesheimTest >> testBuildsADatabase [
 	|
 		sceneNamespace

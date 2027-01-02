@@ -49,6 +49,14 @@ catalog graphicsModelNames. "#('CesiumMan')"
 catalog motionNames. "#('CesiumMan walk')"
 ```
 
+### Objects of the application
+
+A builder can be given an object that answers `attachmentsFor:` a graphics model with the objects the application wants made once, while the database is built. Each answers its `name`; they are read back with `attachmentNamed:`. Their classes must be loaded to read them.
+
+```smalltalk
+(Rudesheim Scene Builder onManifest: manifest attachments: myRigBook) buildInto: database.
+```
+
 ### glTF files
 
 Triangle meshes with up to four joints per vertex, morph targets, any number of skins and the metallic roughness materials (base colour, metallic, roughness, normal, occlusion, emission, alpha mode) are read. Animations may step, be linear or follow a cubic spline. Files that require an extension are rejected.
