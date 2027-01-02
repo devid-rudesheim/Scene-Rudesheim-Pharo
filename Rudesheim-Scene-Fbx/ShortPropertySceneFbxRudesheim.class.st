@@ -3,7 +3,9 @@ A signed number of two bytes.
 "
 Class {
 	#name : 'ShortPropertySceneFbxRudesheim',
-	#superclass : 'NumberPropertySceneFbxRudesheim',
+	#superclass : 'Object',
+	#traits : 'TNumberPropertySceneFbxRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TNumberPropertySceneFbxRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Fbx-Property',
 	#package : 'Rudesheim-Scene-Fbx',
 	#tag : 'Property'

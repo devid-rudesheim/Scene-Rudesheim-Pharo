@@ -3,7 +3,9 @@ A float of four bytes.
 "
 Class {
 	#name : 'FloatPropertySceneFbxRudesheim',
-	#superclass : 'NumberPropertySceneFbxRudesheim',
+	#superclass : 'Object',
+	#traits : 'TNumberPropertySceneFbxRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TNumberPropertySceneFbxRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Fbx-Property',
 	#package : 'Rudesheim-Scene-Fbx',
 	#tag : 'Property'
