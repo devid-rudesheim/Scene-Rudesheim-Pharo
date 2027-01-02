@@ -72,14 +72,14 @@ BaselineOfRudesheimScene >> baseline: spec [
 				with:
 				[
 					spec
-						requires:	#( 'Rudesheim-Scene-Gltf' 'Rudesheim-Scene-Vmd' 'Rudesheim-Scene-Fbx' ).
+						requires:	#( 'Rudesheim-Scene-Gltf' 'Rudesheim-Scene-Vmd' 'Rudesheim-Scene-Fbx' 'Rudesheim-Scene-Pmx' ).
 				];
 				group:	#core
 				with:	#( 'Rudesheim-Scene' );
 				group:	#import
-				with:	#( #core 'Rudesheim-Scene-Import' 'Rudesheim-Scene-Gltf' 'Rudesheim-Scene-Vmd' 'Rudesheim-Scene-Fbx' );
+				with:	#( #core 'Rudesheim-Scene-Import' 'Rudesheim-Scene-Gltf' 'Rudesheim-Scene-Vmd' 'Rudesheim-Scene-Fbx' 'Rudesheim-Scene-Pmx' );
 				group:	#pmx
-				with:	#( #import 'Rudesheim-Scene-Pmx' );
+				with:	#( #import );
 				group:	#tests
 				with:	#( #core 'Rudesheim-Scene-Tests' );
 				group:	#default

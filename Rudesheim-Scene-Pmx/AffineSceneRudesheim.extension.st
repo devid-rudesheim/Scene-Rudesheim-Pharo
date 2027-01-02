@@ -2,7 +2,7 @@ Extension { #name : 'AffineSceneRudesheim' }
 
 { #category : '*Rudesheim-Scene-Pmx' }
 AffineSceneRudesheim class >> fromPmxHead: aHeadArray [
-	"the head was mirrored by the reader of the viewer"
+	"the translation of a bone head, in file coordinates"
 	^ self
 		rows:
 		{
@@ -17,6 +17,6 @@ AffineSceneRudesheim class >> fromPmxHead: aHeadArray [
 			0.
 			0.
 			1.
-			aHeadArray third negated
+			aHeadArray third
 		}.
 ]

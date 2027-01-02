@@ -1,3 +1,6 @@
+"
+The JointIndex column of the vertices of a PMX file. PMX has no names for its attributes, so there is no key.
+"
 Class {
 	#name : 'PmxJointIndexAttributeSceneRudesheim',
 	#superclass : 'Object',
@@ -9,33 +12,6 @@ Class {
 }
 
 { #category : 'reading' }
-PmxJointIndexAttributeSceneRudesheim class >> read: aMikuSurfModel [
-	|
-		bytes
-	|
-
-	bytes :=
-		ByteArray
-			new:	aMikuSurfModel skins size * 8.
-
-	aMikuSurfModel skins
-		doWithIndex:
-		[ :skin :vertex |
-			skin boneIndices
-				doWithIndex:
-				[ :bone :index |
-					bytes
-						unsignedShortAt:
-						(
-							( ( vertex - 1 ) ) * 4 + index - 1
-						) * 2 + 1
-						put:
-						(
-							bone
-								max:	0
-						).
-				].
-		].
-
-	^ bytes.
+PmxJointIndexAttributeSceneRudesheim class >> read: aVerticesScenePmxRudesheim [
+	^ aVerticesScenePmxRudesheim jointIndices.
 ]
