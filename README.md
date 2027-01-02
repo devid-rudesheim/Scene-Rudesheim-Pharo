@@ -12,13 +12,13 @@ Metacello new
 | group | packages | use |
 |---|---|---|
 | `core` (default) | Rudesheim-Scene | asset classes, catalog, store, posing. Needed at run time |
-| `import` | + Rudesheim-Scene-Import, Rudesheim-Scene-Gltf, Rudesheim-Scene-Fbx, Rudesheim-Scene-Vmd | building a database from glTF and FBX files and VMD motions |
-| `pmx` | + Rudesheim-Scene-Pmx | PMX files. Needs the `MikuSurf` package (`MikuSurfPmxReader`), which is not part of this repository: load it first |
-| `tests` | core, Rudesheim-Scene-Import, Rudesheim-Scene-Gltf, Rudesheim-Scene-Fbx, Rudesheim-Scene-Vmd, Rudesheim-Scene-Tests | |
+| `import` | + Rudesheim-Scene-Import, Rudesheim-Scene-Gltf, Rudesheim-Scene-Fbx, Rudesheim-Scene-Vmd, Rudesheim-Scene-Pmx | building a database from glTF, FBX and PMX files and VMD motions |
+| `pmx` | same as `import` | kept for scripts that ask for it |
+| `tests` | core, Rudesheim-Scene-Import, Rudesheim-Scene-Gltf, Rudesheim-Scene-Fbx, Rudesheim-Scene-Vmd, Rudesheim-Scene-Pmx, Rudesheim-Scene-Tests | |
 
 ## Converting: building a database
 
-Done once, on the development side, with the `import` group (`pmx` for PMX files).
+Done once, on the development side, with the `import` group.
 
 A manifest (STON) lists the sources. Paths are relative to the manifest. The manifest is data, so it names the entry classes directly: STON cannot go through the namespace.
 
@@ -63,9 +63,13 @@ ManifestEntrySceneRudesheim {
 
 Meshes and materials are read with their base colour, normal and emission pictures, and `T_X_ORM.png` (occlusion, roughness, metallic) when it lies beside `T_X_BaseColor.png`. Pictures are looked for beside the file, in a `Textures` folder beside it, or in one next to its folder (the path stored in the file is not used). Objects named `UBX_...` are collision boxes: they are not drawn but kept as still box bodies in `model bodies` (shape 1, sizes are half extents); a box that does not lie along the axes is rejected. Only Y up, +Z front files without pivots or pre-rotations are supported; skeletons and animation are not read. Pictures are stored at full size, so large ones make a large database.
 
+### PMX models
+
+A PMX 2.0 file is read with its pictures (BMP and TGA, from paths inside the model folder), rigid bodies and joints. Vertex and group morphs are kept; material morphs named in `appliedMorphNames` of the manifest entry are applied while reading. Bone and texture coordinate morphs are not read, and 2.1 soft bodies are rejected.
+
 ### VMD motions
 
-A VMD motion names the model it moves with `modelPath` (needs the `pmx` group to read that model):
+A VMD motion names the model it moves with `modelPath` (PMX):
 
 ```smalltalk
 ManifestMotionEntrySceneRudesheim {

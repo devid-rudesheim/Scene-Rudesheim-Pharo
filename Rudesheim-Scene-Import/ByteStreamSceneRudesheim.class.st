@@ -78,3 +78,70 @@ ByteStreamSceneRudesheim >> nextUnsigned: aSizeInteger [
 		size:	aSizeInteger
 		signed:	false.
 ]
+
+{ #category : 'instance creation' }
+ByteStreamSceneRudesheim class >> on: aByteArray [
+	^ self new
+		setBytes:	aByteArray;
+		yourself.
+]
+
+{ #category : 'initialization' }
+ByteStreamSceneRudesheim >> setBytes: aByteArray [
+	bytes := aByteArray.
+]
+
+{ #category : 'testing' }
+ByteStreamSceneRudesheim >> isAtEnd [
+	^ self position = self bytes size.
+]
+
+{ #category : 'reading' }
+ByteStreamSceneRudesheim >> skip: aCountInteger [
+	position := self position + aCountInteger.
+]
+
+{ #category : 'reading' }
+ByteStreamSceneRudesheim >> nextSigned: aSizeInteger [
+	"little endian"
+	^
+	(
+		self
+			next:	aSizeInteger
+	)
+		integerAt:	1
+		size:	aSizeInteger
+		signed:	true.
+]
+
+{ #category : 'reading' }
+ByteStreamSceneRudesheim >> nextFloat [
+	^
+	(
+		self
+			next:	4
+	)
+		float32AtOffset:	0.
+]
+
+{ #category : 'reading' }
+ByteStreamSceneRudesheim >> nextFloats: aCountInteger [
+	|
+		read
+	|
+
+	read :=
+		self
+			next:	aCountInteger * 4.
+
+	^
+	(
+		0
+			to:	aCountInteger - 1
+	) asArray
+		collect:
+		[ :each |
+			read
+				float32AtOffset:	each * 4.
+		].
+]

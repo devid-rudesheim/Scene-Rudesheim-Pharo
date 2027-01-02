@@ -1,7 +1,7 @@
 Extension { #name : 'SphericalDeformSceneRudesheim' }
 
 { #category : '*Rudesheim-Scene-Pmx' }
-SphericalDeformSceneRudesheim class >> fromPmxFile: aReaderPmxFileScenePmxRudesheim [
+SphericalDeformSceneRudesheim class >> fromPmxVertices: aVerticesScenePmxRudesheim [
 	|
 		bytesClass
 	|
@@ -12,11 +12,11 @@ SphericalDeformSceneRudesheim class >> fromPmxFile: aReaderPmxFileScenePmxRudesh
 		vertexIndices:
 		(
 			bytesClass
-				bytesOfIntegers:	aReaderPmxFileScenePmxRudesheim sphericalIndices
+				bytesOfIntegers:	aVerticesScenePmxRudesheim sphericalIndices
 		)
 		parameters:
 		(
 			bytesClass
-				bytesOfFloats:	aReaderPmxFileScenePmxRudesheim sphericalParameters
+				bytesOfFloats:	aVerticesScenePmxRudesheim sphericalParameters
 		).
 ]
