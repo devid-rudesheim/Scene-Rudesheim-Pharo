@@ -187,10 +187,7 @@ SourceModelSceneRudesheim >> unusedBoneName [
 	names :=
 	(
 		self bones
-			collect:
-			[ :each |
-				each name.
-			]
+			collect:	#name
 	) asSet.
 
 	name := 'modelRoot'.

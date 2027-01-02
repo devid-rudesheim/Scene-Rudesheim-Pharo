@@ -97,10 +97,7 @@ GeometryConverterSceneRudesheim >> collectUsedBones [
 					[ :each |
 						0 < each key.
 					]
-					thenCollect:
-					[ :each |
-						each value.
-					].
+					thenCollect:	#value.
 			]
 	) asSet.
 
@@ -359,10 +356,7 @@ GeometryConverterSceneRudesheim >> texturesOf: anArray [
 { #category : 'converting' }
 GeometryConverterSceneRudesheim class >> texturesOf: anArray [
 	^ anArray
-		collect:
-		[ :each |
-			each asTextureSceneRudesheim.
-		].
+		collect:	#asTextureSceneRudesheim.
 ]
 
 { #category : 'converting' }

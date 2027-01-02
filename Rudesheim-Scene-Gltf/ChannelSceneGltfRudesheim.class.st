@@ -9,7 +9,7 @@ Class {
 		'path',
 		'times',
 		'values',
-		'isStep'
+		'interpolation'
 	],
 	#category : 'Rudesheim-Scene-Gltf-Animation',
 	#package : 'Rudesheim-Scene-Gltf',
@@ -77,16 +77,16 @@ ChannelSceneGltfRudesheim >> values [
 ]
 
 { #category : 'defaults' }
-ChannelSceneGltfRudesheim >> defaultIsStep [
-	^ false.
+ChannelSceneGltfRudesheim >> defaultInterpolation [
+	^ Rudesheim Scene Gltf LinearInterpolation.
 ]
 
 { #category : 'accessing' }
-ChannelSceneGltfRudesheim >> isStep [
-	^ isStep
+ChannelSceneGltfRudesheim >> interpolation [
+	^ interpolation
 		ifNil:
 		[
-			isStep := self defaultIsStep.
+			interpolation := self defaultInterpolation.
 		].
 ]
 
@@ -135,12 +135,16 @@ ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
 		next
 		previous
 		start
-		from
-		fraction
+		duration
+		keyTimes
+		keyValues
 	|
 
+	keyTimes := self times.
+	keyValues := self values.
+
 	next :=
-		self times
+		keyTimes
 			findFirst:
 			[ :each |
 				aSecondsNumber < each.
@@ -149,48 +153,43 @@ ChannelSceneGltfRudesheim >> valueAt: aSecondsNumber [
 	0 = next
 		ifTrue:
 		[
-			^ self values last.
+			^ self interpolation
+				valueOfKey:	keyValues last.
 		].
 
 	1 = next
 		ifTrue:
 		[
-			^ self values first.
+			^ self interpolation
+				valueOfKey:	keyValues first.
 		].
 
 	previous := next - 1.
 
-	from :=
-		self values
-			at:	previous.
-
-	self isStep
-		ifTrue:
-		[
-			^ from.
-		].
-
 	start :=
-		self times
+		keyTimes
 			at:	previous.
 
-	fraction :=
-		aSecondsNumber - start /
-		(
-			(
-				self times
-					at:	next
-			) - start
-		).
+	duration :=
+	(
+		keyTimes
+			at:	next
+	) - start.
 
-	^ self path
-		interpolate:	from
+	^ self interpolation
+		from:
+		(
+			keyValues
+				at:	previous
+		)
 		to:
 		(
-			self values
+			keyValues
 				at:	next
 		)
-		by:	fraction.
+		by:	( aSecondsNumber - start ) / duration
+		over:	duration
+		path:	self path.
 ]
 
 { #category : 'initialization' }
@@ -198,29 +197,25 @@ ChannelSceneGltfRudesheim >> setFromChannel: aChannelDictionary
 sampler: aSamplerDictionary
 in: aDocumentSceneGltfRudesheim [
 	|
-		interpolation
 		outputs
 		width
 		target
+		gltfClass
 	|
 
-	interpolation :=
-		aSamplerDictionary
-			at:	'interpolation'
-			ifAbsent:
-			[
-				'LINEAR'.
-			].
+	gltfClass := Rudesheim Scene Gltf.
 
-	(
-		#( 'LINEAR' 'STEP' )
-			includes:	interpolation
-	)
-		ifFalse:
-		[
-			self
-				error:	'unsupported interpolation: ' , interpolation.
-		].
+	interpolation :=
+		gltfClass Interpolation
+			forKey:
+			(
+				aSamplerDictionary
+					at:	'interpolation'
+					ifAbsent:
+					[
+						gltfClass LinearInterpolation key.
+					]
+			).
 
 	times :=
 		aDocumentSceneGltfRudesheim
@@ -249,7 +244,7 @@ in: aDocumentSceneGltfRudesheim [
 			at:	'node'.
 
 	path :=
-		Rudesheim Scene Gltf ChannelPath
+		gltfClass ChannelPath
 			forKey:
 			(
 				target
@@ -269,6 +264,4 @@ in: aDocumentSceneGltfRudesheim [
 					to:	each * width
 			) asArray.
 		].
-
-	isStep := interpolation = 'STEP'.
 ]

@@ -65,10 +65,7 @@ entry: aSourceManifestMotionEntrySceneRudesheim [
 			on:
 			(
 				aSourceFileReference
-					binaryReadStreamDo:
-					[ :stream |
-						stream upToEnd.
-					]
+					binaryReadStreamDo:	#upToEnd
 			).
 
 	motion :=

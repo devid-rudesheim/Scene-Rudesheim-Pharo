@@ -152,10 +152,7 @@ DocumentSceneGltfRudesheim >> bytesOfUri: aString [
 		self file parent
 			resolveString:	aString urlDecoded
 	)
-		binaryReadStreamDo:
-		[ :stream |
-			stream upToEnd.
-		].
+		binaryReadStreamDo:	#upToEnd.
 ]
 
 { #category : 'accessing' }
@@ -534,10 +531,7 @@ DocumentSceneGltfRudesheim >> setFromFile: aFileReference [
 
 	bytes :=
 		aFileReference
-			binaryReadStreamDo:
-			[ :stream |
-				stream upToEnd.
-			].
+			binaryReadStreamDo:	#upToEnd.
 
 	(
 		bytes

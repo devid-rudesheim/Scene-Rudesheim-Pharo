@@ -133,21 +133,26 @@ VmdSceneRudesheimTest >> testShiftJisEncodesNames [
 
 	shiftJisVmdClass := Rudesheim Scene Vmd ShiftJis.
 
-	self
-		assert:
-		(
-			shiftJisVmdClass
-				encode:	'センター'
-		)
-		equals:	#[131 90 131 147 131 94 129 91].
-
-	self
-		assert:
-		(
-			shiftJisVmdClass
-				encode:	'ab'
-		)
-		equals:	#[97 98].
+	{
+		{
+			'センター'.
+			#[131 90 131 147 131 94 129 91]
+		}.
+		{
+			'ab'.
+			#[97 98]
+		}
+	}
+		do:
+		[ :each |
+			self
+				assert:
+				(
+					shiftJisVmdClass
+						encode:	each first
+				)
+				equals:	each last.
+		].
 ]
 
 { #category : 'tests' }
