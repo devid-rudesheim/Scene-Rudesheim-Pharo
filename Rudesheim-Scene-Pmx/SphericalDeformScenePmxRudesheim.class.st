@@ -10,19 +10,28 @@ Class {
 }
 
 { #category : 'reading' }
-SphericalDeformScenePmxRudesheim class >> readFrom: aDocumentScenePmxRudesheim
-into: aVerticesScenePmxRudesheim
+SphericalDeformScenePmxRudesheim class >> read: aDocumentScenePmxRudesheim [
+	^
+	(
+		super
+			read:	aDocumentScenePmxRudesheim
+	) ,
+	{
+		aDocumentScenePmxRudesheim
+			nextFloats:	9
+	}.
+]
+
+{ #category : 'writing' }
+SphericalDeformScenePmxRudesheim class >> write: aDeformArray
+to: aVerticesScenePmxRudesheim
 at: anIndexInteger [
 	super
-		readFrom:	aDocumentScenePmxRudesheim
-		into:	aVerticesScenePmxRudesheim
+		write:	aDeformArray
+		to:	aVerticesScenePmxRudesheim
 		at:	anIndexInteger.
 
 	aVerticesScenePmxRudesheim
 		addSphericalVertex:	anIndexInteger
-		parameters:
-		(
-			aDocumentScenePmxRudesheim
-				nextFloats:	9
-		).
+		parameters:	aDeformArray third.
 ]

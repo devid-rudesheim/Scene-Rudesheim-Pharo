@@ -151,6 +151,7 @@ BoneScenePmxRudesheim >> isLocalAppended [
 BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 	|
 		bits
+		tailSize
 	|
 
 	name := aDocumentScenePmxRudesheim nextText.
@@ -171,10 +172,21 @@ BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 		aDocumentScenePmxRudesheim
 			nextUnsigned:	2.
 
-	self
-		skipTailFrom:	aDocumentScenePmxRudesheim.
-
 	bits := self flags.
+	"the tail is a bone or an offset"
+	tailSize := 12.
+
+	(
+		bits
+			anyMask:	1
+	)
+		ifTrue:
+		[
+			tailSize := aDocumentScenePmxRudesheim boneIndexSize.
+		].
+
+	aDocumentScenePmxRudesheim
+		skip:	tailSize.
 
 	(
 		bits
@@ -218,19 +230,3 @@ BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 		].
 ]
 
-{ #category : 'reading' }
-BoneScenePmxRudesheim >> skipTailFrom: aDocumentScenePmxRudesheim [
-	"the tail is a bone or an offset"
-	(
-		self flags
-			anyMask:	1
-	)
-		ifTrue:
-		[
-			^ aDocumentScenePmxRudesheim
-				skip:	aDocumentScenePmxRudesheim boneIndexSize.
-		].
-
-	aDocumentScenePmxRudesheim
-		skip:	12.
-]

@@ -129,7 +129,7 @@ BitmapDecoderScenePmxRudesheim class >> decode: aByteArray [
 						].
 
 					self
-						copyColour:	aByteArray
+						readFrom:	aByteArray
 						at:	source
 						into:	pixels
 						at:	target.

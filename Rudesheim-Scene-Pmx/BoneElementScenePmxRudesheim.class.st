@@ -12,8 +12,8 @@ Class {
 }
 
 { #category : 'reading' }
-BoneElementScenePmxRudesheim class >> readInto: aMorphScenePmxRudesheim
-from: aDocumentScenePmxRudesheim [
+BoneElementScenePmxRudesheim class >> readFrom: aDocumentScenePmxRudesheim
+into: aMorphScenePmxRudesheim [
 	aDocumentScenePmxRudesheim
 		skip:	aDocumentScenePmxRudesheim boneIndexSize + 28.
 ]

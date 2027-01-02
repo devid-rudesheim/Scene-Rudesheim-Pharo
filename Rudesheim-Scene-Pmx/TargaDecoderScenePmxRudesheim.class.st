@@ -189,7 +189,7 @@ TargaDecoderScenePmxRudesheim class >> decode: aByteArray [
 			target := each * 4.
 
 			self
-				copyColour:	raw
+				readFrom:	raw
 				at:	source
 				into:	pixels
 				at:	target.

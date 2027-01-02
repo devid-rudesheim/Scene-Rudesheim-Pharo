@@ -4,8 +4,8 @@ The Position column of the vertices of a PMX file. PMX has no names for its attr
 Class {
 	#name : 'PmxPositionAttributeSceneRudesheim',
 	#superclass : 'Object',
-	#traits : 'TShouldntNewRudesheim',
-	#classTraits : 'TShouldntNewRudesheim classTrait',
+	#traits : 'TPmxRecordAttributeSceneRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TPmxRecordAttributeSceneRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Pmx-Attributes',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Attributes'
@@ -14,4 +14,9 @@ Class {
 { #category : 'reading' }
 PmxPositionAttributeSceneRudesheim class >> read: aVerticesScenePmxRudesheim [
 	^ aVerticesScenePmxRudesheim positions.
+]
+
+{ #category : 'accessing' }
+PmxPositionAttributeSceneRudesheim class >> recordSize [
+	^ 12.
 ]

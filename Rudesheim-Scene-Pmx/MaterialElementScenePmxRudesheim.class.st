@@ -4,20 +4,19 @@ Changes material colours. Applied once while reading, for the morphs the manifes
 Class {
 	#name : 'MaterialElementScenePmxRudesheim',
 	#superclass : 'Object',
-	#traits : 'TShouldntNewRudesheim',
-	#classTraits : 'TShouldntNewRudesheim classTrait',
+	#traits : 'TReadWriteSceneRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TReadWriteSceneRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Pmx-Reading',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Reading'
 }
 
 { #category : 'reading' }
-MaterialElementScenePmxRudesheim class >> readInto: aMorphScenePmxRudesheim
-from: aDocumentScenePmxRudesheim [
+MaterialElementScenePmxRudesheim class >> read: aDocumentScenePmxRudesheim [
+	"{ names of the morphs to apply. the materials it changes. operator. values }"
 	|
 		material
 		operator
-		values
 		targets
 	|
 
@@ -31,19 +30,6 @@ from: aDocumentScenePmxRudesheim [
 					nextUnsigned:	1
 			) + 1.
 
-	values :=
-		aDocumentScenePmxRudesheim
-			nextFloats:	28.
-
-	(
-		aDocumentScenePmxRudesheim appliedMorphNames
-			includes:	aMorphScenePmxRudesheim name
-	)
-		ifFalse:
-		[
-			^ self.
-		].
-
 	targets := aDocumentScenePmxRudesheim materials.
 
 	0 > material
@@ -56,11 +42,33 @@ from: aDocumentScenePmxRudesheim [
 			}.
 		].
 
-	targets
+	^
+	{
+		aDocumentScenePmxRudesheim appliedMorphNames.
+		targets.
+		operator.
+		aDocumentScenePmxRudesheim
+			nextFloats:	28
+	}.
+]
+
+{ #category : 'writing' }
+MaterialElementScenePmxRudesheim class >> write: aChangeArray
+to: aMorphScenePmxRudesheim [
+	(
+		aChangeArray first
+			includes:	aMorphScenePmxRudesheim name
+	)
+		ifFalse:
+		[
+			^ self.
+		].
+
+	aChangeArray second
 		do:
 		[ :each |
 			each
-				applyPmxOperator:	operator
-				values:	values.
+				applyPmxOperator:	aChangeArray third
+				values:	aChangeArray fourth.
 		].
 ]

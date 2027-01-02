@@ -8,19 +8,13 @@ Class {
 		'folder',
 		'appliedMorphNames',
 		'textEncoder',
-		'vertexIndexSize',
-		'textureIndexSize',
-		'materialIndexSize',
-		'boneIndexSize',
-		'morphIndexSize',
-		'rigidBodyIndexSize',
-		'additionalCoordinateCount',
 		'vertices',
 		'indices',
 		'textures',
 		'materials',
 		'bones',
-		'morphs'
+		'morphs',
+		'settings'
 	],
 	#category : 'Rudesheim-Scene-Pmx-Reading',
 	#package : 'Rudesheim-Scene-Pmx',
@@ -92,8 +86,16 @@ DocumentScenePmxRudesheim >> appliedMorphNames [
 
 { #category : 'defaults' }
 DocumentScenePmxRudesheim >> defaultTextEncoder [
-	^ self
-		error:	'textEncoder is not set'.
+	^ ZnCharacterEncoder
+		newForEncoding:
+		(
+			#( 'utf-16le' 'utf-8' )
+				at:
+				(
+					self settings
+						at:	1
+				) + 1
+		).
 ]
 
 { #category : 'accessing' }
@@ -105,109 +107,46 @@ DocumentScenePmxRudesheim >> textEncoder [
 		].
 ]
 
-{ #category : 'defaults' }
-DocumentScenePmxRudesheim >> defaultVertexIndexSize [
-	^ self
-		error:	'vertexIndexSize is not set'.
-]
-
 { #category : 'accessing' }
 DocumentScenePmxRudesheim >> vertexIndexSize [
-	^ vertexIndexSize
-		ifNil:
-		[
-			vertexIndexSize := self defaultVertexIndexSize.
-		].
-]
-
-{ #category : 'defaults' }
-DocumentScenePmxRudesheim >> defaultTextureIndexSize [
-	^ self
-		error:	'textureIndexSize is not set'.
+	^ self settings
+		at:	3.
 ]
 
 { #category : 'accessing' }
 DocumentScenePmxRudesheim >> textureIndexSize [
-	^ textureIndexSize
-		ifNil:
-		[
-			textureIndexSize := self defaultTextureIndexSize.
-		].
-]
-
-{ #category : 'defaults' }
-DocumentScenePmxRudesheim >> defaultMaterialIndexSize [
-	^ self
-		error:	'materialIndexSize is not set'.
+	^ self settings
+		at:	4.
 ]
 
 { #category : 'accessing' }
 DocumentScenePmxRudesheim >> materialIndexSize [
-	^ materialIndexSize
-		ifNil:
-		[
-			materialIndexSize := self defaultMaterialIndexSize.
-		].
-]
-
-{ #category : 'defaults' }
-DocumentScenePmxRudesheim >> defaultBoneIndexSize [
-	^ self
-		error:	'boneIndexSize is not set'.
+	^ self settings
+		at:	5.
 ]
 
 { #category : 'accessing' }
 DocumentScenePmxRudesheim >> boneIndexSize [
-	^ boneIndexSize
-		ifNil:
-		[
-			boneIndexSize := self defaultBoneIndexSize.
-		].
-]
-
-{ #category : 'defaults' }
-DocumentScenePmxRudesheim >> defaultMorphIndexSize [
-	^ self
-		error:	'morphIndexSize is not set'.
+	^ self settings
+		at:	6.
 ]
 
 { #category : 'accessing' }
 DocumentScenePmxRudesheim >> morphIndexSize [
-	^ morphIndexSize
-		ifNil:
-		[
-			morphIndexSize := self defaultMorphIndexSize.
-		].
-]
-
-{ #category : 'defaults' }
-DocumentScenePmxRudesheim >> defaultRigidBodyIndexSize [
-	^ self
-		error:	'rigidBodyIndexSize is not set'.
+	^ self settings
+		at:	7.
 ]
 
 { #category : 'accessing' }
 DocumentScenePmxRudesheim >> rigidBodyIndexSize [
-	^ rigidBodyIndexSize
-		ifNil:
-		[
-			rigidBodyIndexSize := self defaultRigidBodyIndexSize.
-		].
-]
-
-{ #category : 'defaults' }
-DocumentScenePmxRudesheim >> defaultAdditionalCoordinateCount [
-	^ self
-		error:	'additionalCoordinateCount is not set'.
+	^ self settings
+		at:	8.
 ]
 
 { #category : 'accessing' }
 DocumentScenePmxRudesheim >> additionalCoordinateCount [
-	^ additionalCoordinateCount
-		ifNil:
-		[
-			additionalCoordinateCount := self defaultAdditionalCoordinateCount.
-		].
+	^ self settings
+		at:	2.
 ]
 
 { #category : 'defaults' }
@@ -387,271 +326,118 @@ DocumentScenePmxRudesheim >> nextToonTextureIndex [
 ]
 
 { #category : 'reading' }
-DocumentScenePmxRudesheim >> readHeader [
-	|
-		settings
-	|
-
-	(
-		self
-			next:	4
-	) asString = 'PMX '
-		ifFalse:
-		[
-			self
-				error:	'not a PMX file'.
-		].
-
-	self
-		skip:	4.
-
-	settings :=
-		self
-			next:
-			(
-				self
-					nextUnsigned:	1
-			).
-
-	textEncoder :=
-		ZnCharacterEncoder
-			newForEncoding:
-			(
-				#( 'utf-16le' 'utf-8' )
-					at:
-					(
-						settings
-							at:	1
-					) + 1
-			).
-
-	additionalCoordinateCount :=
-		settings
-			at:	2.
-
-	vertexIndexSize :=
-		settings
-			at:	3.
-
-	textureIndexSize :=
-		settings
-			at:	4.
-
-	materialIndexSize :=
-		settings
-			at:	5.
-
-	boneIndexSize :=
-		settings
-			at:	6.
-
-	morphIndexSize :=
-		settings
-			at:	7.
-
-	rigidBodyIndexSize :=
-		settings
-			at:	8.
-
-	"names and comments of the model"
-	4
-		timesRepeat:
-		[
-			self nextText.
-		].
-]
-
-{ #category : 'reading' }
-DocumentScenePmxRudesheim >> readVertices [
-	|
-		count
-		columns
-	|
-
-	count :=
-		self
-			nextSigned:	4.
-
-	columns :=
-		Rudesheim Scene PMX Vertices
-			count:	count.
-
-	0
-		to:	count - 1
-		do:
-		[ :each |
-			columns
-				readFrom:	self
-				at:	each.
-		].
-
-	vertices := columns.
-]
-
-{ #category : 'reading' }
-DocumentScenePmxRudesheim >> readIndices [
-	|
-		count
-		data
-	|
-
-	count :=
-		self
-			nextSigned:	4.
-
-	data :=
-		ByteArray
-			new:	count * 4.
-
-	0
-		to:	count - 1
-		do:
-		[ :each |
-			data
-				unsignedLongAt:	each * 4 + 1
-				put:	self nextVertexIndex.
-		].
-
-	indices := data.
-]
-
-{ #category : 'reading' }
-DocumentScenePmxRudesheim >> textureAt: aString [
-	|
-		parts
-	|
-
-	parts :=
-		aString
-			splitOn:	$/.
-
-	(
-		parts
-			includesAny:	#( '' '..' )
-	)
-		ifTrue:
-		[
-			self
-				error:	'texture outside the model folder'.
-		].
-
-	^ Rudesheim Scene Texture
-		fromPmxImage:
-		(
-			(
-				parts
-					inject:	self folder
-					into:
-					[ :parent :each |
-						parent / each.
-					]
-			)
-				binaryReadStreamDo:	#upToEnd
-		).
-]
-
-{ #category : 'reading' }
-DocumentScenePmxRudesheim >> readTextures [
-	textures :=
-		self
-			nextCounted:
-			[ :each |
-				self
-					textureAt:
-					(
-						self nextText
-							copyReplaceAll:	'\'
-							with:	'/'
-					).
-			].
-]
-
-{ #category : 'reading' }
-DocumentScenePmxRudesheim >> readMaterials [
-	|
-		start
-		materialClass
-	|
-
-	materialClass := Rudesheim Scene Material.
-	start := 0.
-
-	materials :=
-		self
-			nextCounted:
-			[ :each |
-				|
-					material
-				|
-
-				material :=
-					materialClass
-						fromPmxDocument:	self
-						indexStart:	start.
-
-				start := start + material indexCount.
-				material.
-			].
-]
-
-{ #category : 'reading' }
-DocumentScenePmxRudesheim >> readBones [
-	|
-		boneClass
-	|
-
-	boneClass := Rudesheim Scene PMX Bone.
-
-	bones :=
-		self
-			nextCounted:
-			[ :each |
-				boneClass
-					readFrom:	self.
-			].
-]
-
-{ #category : 'reading' }
-DocumentScenePmxRudesheim >> readMorphs [
-	"group morphs become the vertex moves they drive; morphs that move nothing are left out"
-	|
-		morphClass
-		read
-	|
-
-	morphClass := Rudesheim Scene PMX Morph.
-
-	read :=
-		self
-			nextCounted:
-			[ :each |
-				morphClass
-					readFrom:	self.
-			].
-
-	morphs :=
-	(
-		read
-			collect:
-			[ :each |
-				each
-					expandedAmong:	read.
-			]
-	)
-		reject:
-		[ :each |
-			each offsets isEmpty.
-		].
-]
-
-{ #category : 'reading' }
 DocumentScenePmxRudesheim >> read [
 	"up to the morphs; what follows belongs to PhysicsReaderScenePmxRudesheim"
-	self readHeader.
-	self readVertices.
-	self readIndices.
-	self readTextures.
-	self readMaterials.
-	self readBones.
-	self readMorphs.
+	Rudesheim Scene Section allPMX
+		do:
+		[ :each |
+			each PMX
+				readFrom:	self
+				into:	self.
+		].
+]
+
+{ #category : 'defaults' }
+DocumentScenePmxRudesheim >> defaultSettings [
+	^ self
+		error:	'settings is not set'.
+]
+
+{ #category : 'accessing' }
+DocumentScenePmxRudesheim >> settings [
+	^ settings
+		ifNil:
+		[
+			settings := self defaultSettings.
+		].
+]
+
+{ #category : 'accessing' }
+DocumentScenePmxRudesheim >> settings: aByteArray [
+	settings := aByteArray.
+]
+
+{ #category : 'accessing' }
+DocumentScenePmxRudesheim >> vertices: aVerticesScenePmxRudesheim [
+	vertices := aVerticesScenePmxRudesheim.
+]
+
+{ #category : 'accessing' }
+DocumentScenePmxRudesheim >> indices: aByteArray [
+	indices := aByteArray.
+]
+
+{ #category : 'accessing' }
+DocumentScenePmxRudesheim >> textures: aTextureArray [
+	textures := aTextureArray.
+]
+
+{ #category : 'accessing' }
+DocumentScenePmxRudesheim >> materials: aMaterialArray [
+	materials := aMaterialArray.
+]
+
+{ #category : 'accessing' }
+DocumentScenePmxRudesheim >> bones: aBoneArray [
+	bones := aBoneArray.
+]
+
+{ #category : 'accessing' }
+DocumentScenePmxRudesheim >> morphs: aMorphArray [
+	morphs := aMorphArray.
+]
+
+{ #category : 'reading' }
+DocumentScenePmxRudesheim >> nextQuaternion [
+	|
+		angles
+		about
+	|
+
+	angles :=
+		self
+			nextFloats:	3.
+
+	about :=
+	[ :axis :angle |
+		|
+			half
+		|
+
+		half := angle / 2.
+
+		Rudesheim Scene Quaternion
+			normalized:
+			(
+				axis
+					collect:
+					[ :each |
+						each * half sin.
+					]
+			) ,
+			{
+				half cos
+			}.
+	].
+
+	^
+	(
+		(
+			(
+				about
+					value:	#( 0 1 0 )
+					value:	angles second
+			) *
+			(
+				about
+					value:	#( 1 0 0 )
+					value:	angles first
+			)
+		) *
+		(
+			about
+				value:	#( 0 0 1 )
+				value:	angles third
+		)
+	) asArray.
 ]

@@ -4,20 +4,25 @@ Drives another morph.
 Class {
 	#name : 'GroupElementScenePmxRudesheim',
 	#superclass : 'Object',
-	#traits : 'TShouldntNewRudesheim',
-	#classTraits : 'TShouldntNewRudesheim classTrait',
+	#traits : 'TReadWriteSceneRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TReadWriteSceneRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Pmx-Reading',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Reading'
 }
 
 { #category : 'reading' }
-GroupElementScenePmxRudesheim class >> readInto: aMorphScenePmxRudesheim
-from: aDocumentScenePmxRudesheim [
+GroupElementScenePmxRudesheim class >> read: aDocumentScenePmxRudesheim [
+	^
+	{
+		aDocumentScenePmxRudesheim nextMorphIndex.
+		aDocumentScenePmxRudesheim nextFloat
+	}.
+]
+
+{ #category : 'writing' }
+GroupElementScenePmxRudesheim class >> write: anEntryArray
+to: aMorphScenePmxRudesheim [
 	aMorphScenePmxRudesheim groupEntries
-		add:
-		{
-			aDocumentScenePmxRudesheim nextMorphIndex.
-			aDocumentScenePmxRudesheim nextFloat
-		}.
+		add:	anEntryArray.
 ]

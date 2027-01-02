@@ -4,17 +4,15 @@ BDEF2: two bones and the weight of the first.
 Class {
 	#name : 'PairDeformScenePmxRudesheim',
 	#superclass : 'Object',
-	#traits : 'TShouldntNewRudesheim',
-	#classTraits : 'TShouldntNewRudesheim classTrait',
+	#traits : 'TPmxDeformSceneRudesheim + TShouldntNewRudesheim',
+	#classTraits : 'TPmxDeformSceneRudesheim classTrait + TShouldntNewRudesheim classTrait',
 	#category : 'Rudesheim-Scene-Pmx-Reading',
 	#package : 'Rudesheim-Scene-Pmx',
 	#tag : 'Reading'
 }
 
 { #category : 'reading' }
-PairDeformScenePmxRudesheim class >> readFrom: aDocumentScenePmxRudesheim
-into: aVerticesScenePmxRudesheim
-at: anIndexInteger [
+PairDeformScenePmxRudesheim class >> read: aDocumentScenePmxRudesheim [
 	|
 		bones
 		weight
@@ -28,12 +26,12 @@ at: anIndexInteger [
 
 	weight := aDocumentScenePmxRudesheim nextFloat.
 
-	aVerticesScenePmxRudesheim
-		bones:	bones
-		weights:
+	^
+	{
+		bones.
 		{
 			weight.
 			( 1 - weight )
 		}
-		at:	anIndexInteger.
+	}.
 ]

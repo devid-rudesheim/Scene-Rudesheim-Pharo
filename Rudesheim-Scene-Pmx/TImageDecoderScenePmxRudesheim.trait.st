@@ -51,21 +51,43 @@ height: aHeightInteger [
 ]
 
 { #category : 'decoding' }
-TImageDecoderScenePmxRudesheim classSide >> copyColour: aSourceByteArray
+TImageDecoderScenePmxRudesheim classSide >> read: aByteArray
+at: anOffsetInteger [
+	"red, green, blue of a colour that the file holds as blue, green, red"
+	^
+	{
+		aByteArray
+			at:	anOffsetInteger + 3.
+		aByteArray
+			at:	anOffsetInteger + 2.
+		aByteArray
+			at:	anOffsetInteger + 1
+	}.
+]
+
+{ #category : 'decoding' }
+TImageDecoderScenePmxRudesheim classSide >> write: aColourArray
+to: aByteArray
+at: anOffsetInteger [
+	aByteArray
+		replaceFrom:	anOffsetInteger + 1
+		to:	anOffsetInteger + 3
+		with:	aColourArray
+		startingAt:	1.
+]
+
+{ #category : 'decoding' }
+TImageDecoderScenePmxRudesheim classSide >> readFrom: aSourceByteArray
 at: aSourceInteger
 into: aTargetByteArray
 at: aTargetInteger [
-	"blue, green, red in the file, from an offset into the red, green, blue of a pixel"
-	1
-		to:	3
-		do:
-		[ :each |
-			aTargetByteArray
-				at:	aTargetInteger + each
-				put:
-				(
-					aSourceByteArray
-						at:	aSourceInteger + 4 - each
-				).
-		].
+	self
+		write:
+		(
+			self
+				read:	aSourceByteArray
+				at:	aSourceInteger
+		)
+		to:	aTargetByteArray
+		at:	aTargetInteger.
 ]

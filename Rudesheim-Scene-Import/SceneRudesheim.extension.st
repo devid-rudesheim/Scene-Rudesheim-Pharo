@@ -104,3 +104,8 @@ SceneRudesheim class >> Mapping [
 SceneRudesheim class >> Reference [
 	^ ReferenceSceneRudesheim.
 ]
+
+{ #category : '*Rudesheim-Scene-Import' }
+SceneRudesheim class >> Section [
+	^ SectionSceneRudesheim.
+]

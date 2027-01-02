@@ -132,8 +132,8 @@ MorphScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 		timesRepeat:
 		[
 			elementType
-				readInto:	self
-				from:	aDocumentScenePmxRudesheim.
+				readFrom:	aDocumentScenePmxRudesheim
+				into:	self.
 		].
 ]
 
