@@ -8,7 +8,8 @@ Class {
 		'graphicsModelsByName',
 		'texturesByHash',
 		'motionsByName',
-		'stagesByName'
+		'stagesByName',
+		'attachmentsByName'
 	],
 	#category : 'Rudesheim-Scene-Store',
 	#package : 'Rudesheim-Scene',
@@ -112,7 +113,7 @@ CatalogSceneRudesheim >> sharedObjects [
 	(
 		self graphicsModelsByName values
 			flatCollect:	#sharedObjects
-	) asIdentitySet asArray , self motionsByName values asArray.
+	) asIdentitySet asArray , self motionsByName values asArray , self attachmentsByName values asArray.
 ]
 
 { #category : 'defaults' }
@@ -176,5 +177,38 @@ CatalogSceneRudesheim >> stageNames [
 { #category : 'accessing' }
 CatalogSceneRudesheim >> stageNamed: aString [
 	^ self stagesByName
+		at:	aString.
+]
+
+{ #category : 'defaults' }
+CatalogSceneRudesheim >> defaultAttachmentsByName [
+	^ OrderedDictionary new.
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> attachmentsByName [
+	^ attachmentsByName
+		ifNil:
+		[
+			attachmentsByName := self defaultAttachmentsByName.
+		].
+]
+
+{ #category : 'adding' }
+CatalogSceneRudesheim >> addAttachment: anAttachmentObject [
+	"an object of the application made while the database is built. It answers its name"
+	self attachmentsByName
+		addRudesheim:	anAttachmentObject
+		kind:	'attachments'.
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> attachmentNames [
+	^ self attachmentsByName keys asArray.
+]
+
+{ #category : 'accessing' }
+CatalogSceneRudesheim >> attachmentNamed: aString [
+	^ self attachmentsByName
 		at:	aString.
 ]
