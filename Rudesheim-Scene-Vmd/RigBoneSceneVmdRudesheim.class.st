@@ -145,3 +145,22 @@ RigBoneSceneVmdRudesheim >> inverseKinematics [
 RigBoneSceneVmdRudesheim >> inverseKinematics: anArray [
 	inverseKinematics := anArray.
 ]
+
+{ #category : 'testing' }
+RigBoneSceneVmdRudesheim >> precedes: aRigBoneSceneVmdRudesheim
+ifTied: aBlockClosure [
+	"the order of evaluation. Bones of the same rank are left to aBlockClosure"
+	self isAfterPhysics = aRigBoneSceneVmdRudesheim isAfterPhysics
+		ifFalse:
+		[
+			^ aRigBoneSceneVmdRudesheim isAfterPhysics.
+		].
+
+	self level = aRigBoneSceneVmdRudesheim level
+		ifFalse:
+		[
+			^ self level < aRigBoneSceneVmdRudesheim level.
+		].
+
+	^ aBlockClosure value.
+]

@@ -132,3 +132,53 @@ LinkSceneVmdRudesheim class >> bone: aBoneInteger [
 LinkSceneVmdRudesheim >> setBone: aBoneInteger [
 	bone := aBoneInteger.
 ]
+
+{ #category : 'accessing' }
+LinkSceneVmdRudesheim >> side: anAngleNumber
+onAxis: anAxisInteger [
+	"the angle or its opposite, whichever suits the range of the axis"
+	|
+		lower
+		upper
+		middle
+	|
+
+	lower :=
+		self lower
+			at:	anAxisInteger.
+
+	upper :=
+		self upper
+			at:	anAxisInteger.
+
+	(
+		anAngleNumber
+			between:	lower
+			and:	upper
+	)
+		ifTrue:
+		[
+			^ anAngleNumber.
+		].
+
+	(
+		anAngleNumber negated
+			between:	lower
+			and:	upper
+	)
+		ifTrue:
+		[
+			^ anAngleNumber negated.
+		].
+
+	middle :=
+	( ( lower + upper ) ) / 2.
+
+	( middle - anAngleNumber ) abs > ( middle + anAngleNumber ) abs
+		ifTrue:
+		[
+			^ anAngleNumber negated.
+		].
+
+	^ anAngleNumber.
+]

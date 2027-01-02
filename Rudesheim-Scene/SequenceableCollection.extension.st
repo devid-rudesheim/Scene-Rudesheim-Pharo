@@ -34,3 +34,16 @@ SequenceableCollection >> normalizedRudesheim [
 
 	^ self / length.
 ]
+
+{ #category : '*Rudesheim-Scene' }
+SequenceableCollection >> angleRudesheim: anArray [
+	"the angle in radians between two unit vectors"
+	^
+	(
+		(
+			( self * anArray ) sum
+				max:	-1
+		)
+			min:	1
+	) arcCos.
+]

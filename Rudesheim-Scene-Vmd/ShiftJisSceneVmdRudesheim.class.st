@@ -99,6 +99,26 @@ ShiftJisSceneVmdRudesheim class >> encode: aString [
 		].
 ]
 
+{ #category : 'converting' }
+ShiftJisSceneVmdRudesheim class >> encode: aString
+limit: aLengthInteger [
+	"the name as a VMD file holds it: cut to the length of the field"
+	|
+		bytes
+	|
+
+	bytes :=
+		self
+			encode:	aString.
+
+	^ bytes
+		first:
+		(
+			bytes size
+				min:	aLengthInteger
+		).
+]
+
 { #category : 'private' }
 ShiftJisSceneVmdRudesheim class >> put: aCodeInteger
 on: aWriteStream [

@@ -94,48 +94,40 @@ rig: aRigSceneVmdRudesheim [
 ]
 
 { #category : 'private' }
-SourceMotionSceneVmdRudesheim >> frameNameOf: aString
-length: aLengthInteger [
-	"the name as a VMD file holds it: Shift-JIS cut to the length of the field"
-	|
-		bytes
-	|
-
-	bytes :=
-		Rudesheim Scene Vmd ShiftJis
-			encode:	aString.
-
-	^ bytes
-		first:
-		(
-			bytes size
-				min:	aLengthInteger
-		).
-]
-
-{ #category : 'private' }
 SourceMotionSceneVmdRudesheim >> collectBoneNames [
+	|
+		shiftJisClass
+	|
+
+	shiftJisClass := Rudesheim Scene Vmd ShiftJis.
+
 	^ self rig bones
 		collect:
 		[ :each |
-			self
-				frameNameOf:	each name
-				length:	15.
+			shiftJisClass
+				encode:	each name
+				limit:	15.
 		].
 ]
 
 { #category : 'private' }
 SourceMotionSceneVmdRudesheim >> collectMorphNames [
 	"name in the VMD file -> name in the model. Reversed, so that the first of two names sharing a frame name wins."
+	|
+		shiftJisClass
+	|
+
+	shiftJisClass := Rudesheim Scene Vmd ShiftJis.
+
 	^
 	(
 		self rig morphNames asArray reversed
 			collect:
 			[ :each |
 				(
-					self
-						frameNameOf:	each
-						length:	15
+					shiftJisClass
+						encode:	each
+						limit:	15
 				) -> each.
 			]
 	) asDictionary.
@@ -289,13 +281,13 @@ at: aFrameNumber [
 		self document switchKeys
 			at:
 			(
-				self
-					frameNameOf:
+				Rudesheim Scene Vmd ShiftJis
+					encode:
 					(
 						self bones
 							at:	anIndexInteger
 					) name
-					length:	20
+					limit:	20
 			)
 			ifAbsent:
 			[
