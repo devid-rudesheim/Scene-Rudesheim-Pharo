@@ -26,11 +26,6 @@ KeysSceneVmdRudesheim >> keys [
 		].
 ]
 
-{ #category : 'accessing' }
-KeysSceneVmdRudesheim >> keys: anOrderedCollection [
-	keys := anOrderedCollection.
-]
-
 { #category : 'building' }
 KeysSceneVmdRudesheim >> add: aKeyObject [
 	self keys
