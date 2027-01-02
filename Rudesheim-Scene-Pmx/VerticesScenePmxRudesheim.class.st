@@ -235,23 +235,29 @@ at: anIndexInteger [
 
 	verticesClass := self class.
 
-	verticesClass
-		copy:	12
-		from:	aDocumentScenePmxRudesheim
-		into:	self positions
-		at:	anIndexInteger.
-
-	verticesClass
-		copy:	12
-		from:	aDocumentScenePmxRudesheim
-		into:	self normals
-		at:	anIndexInteger.
-
-	verticesClass
-		copy:	8
-		from:	aDocumentScenePmxRudesheim
-		into:	self textureCoordinates
-		at:	anIndexInteger.
+	"{ bytes of a record. column }"
+	{
+		{
+			12.
+			self positions
+		}.
+		{
+			12.
+			self normals
+		}.
+		{
+			8.
+			self textureCoordinates
+		}
+	}
+		do:
+		[ :each |
+			verticesClass
+				copy:	each first
+				from:	aDocumentScenePmxRudesheim
+				into:	each second
+				at:	anIndexInteger.
+		].
 
 	aDocumentScenePmxRudesheim
 		skip:	16 * aDocumentScenePmxRudesheim additionalCoordinateCount.

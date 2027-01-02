@@ -191,35 +191,17 @@ BoneScenePmxRudesheim >> setFromDocument: aDocumentScenePmxRudesheim [
 			}.
 		].
 
-	"fixed axis, local axes and external parent"
-	(
-		bits
-			anyMask:	16r400
-	)
-		ifTrue:
-		[
+	"fixed axis, local axes and external parent: { flag. bytes to pass over }"
+	#( #(16r400 12) #(16r800 24) #(16r2000 4) )
+		select:
+		[ :each |
+			bits
+				anyMask:	each first.
+		]
+		thenDo:
+		[ :each |
 			aDocumentScenePmxRudesheim
-				skip:	12.
-		].
-
-	(
-		bits
-			anyMask:	16r800
-	)
-		ifTrue:
-		[
-			aDocumentScenePmxRudesheim
-				skip:	24.
-		].
-
-	(
-		bits
-			anyMask:	16r2000
-	)
-		ifTrue:
-		[
-			aDocumentScenePmxRudesheim
-				skip:	4.
+				skip:	each second.
 		].
 
 	(

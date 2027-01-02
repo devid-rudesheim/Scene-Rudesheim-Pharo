@@ -100,8 +100,12 @@ PhysicsReaderScenePmxRudesheim >> skipDisplayFrames [
 	)
 		timesRepeat:
 		[
-			source nextText.
-			source nextText.
+			"the name and the English name"
+			2
+				timesRepeat:
+				[
+					source nextText.
+				].
 
 			source
 				skip:	1.

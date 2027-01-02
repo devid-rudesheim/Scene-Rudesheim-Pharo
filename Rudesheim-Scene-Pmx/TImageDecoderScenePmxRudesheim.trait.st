@@ -56,27 +56,16 @@ at: aSourceInteger
 into: aTargetByteArray
 at: aTargetInteger [
 	"blue, green, red in the file, from an offset into the red, green, blue of a pixel"
-	aTargetByteArray
-		at:	aTargetInteger + 1
-		put:
-		(
-			aSourceByteArray
-				at:	aSourceInteger + 3
-		).
-
-	aTargetByteArray
-		at:	aTargetInteger + 2
-		put:
-		(
-			aSourceByteArray
-				at:	aSourceInteger + 2
-		).
-
-	aTargetByteArray
-		at:	aTargetInteger + 3
-		put:
-		(
-			aSourceByteArray
-				at:	aSourceInteger + 1
-		).
+	1
+		to:	3
+		do:
+		[ :each |
+			aTargetByteArray
+				at:	aTargetInteger + each
+				put:
+				(
+					aSourceByteArray
+						at:	aSourceInteger + 4 - each
+				).
+		].
 ]
